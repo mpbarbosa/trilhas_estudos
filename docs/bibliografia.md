@@ -2282,6 +2282,25 @@ ISBN desta trilha, e não apenas campos faltando como nas fichas anteriores — 
   publicou o *Psychophysiology Primer* da trilha de fisiologia: são coisas diferentes
   com nomes parecidos.
 
+### The Glass Cage: Automation and Us
+
+A única ficha da trilha `trilha:ihc/automacao-e-supervisao` (2026-11-28): o resto da
+trilha é artigo, relatório e post, e está em §O que não tem ficha.
+
+- **Autoria** — Nicholas Carr
+- **Edição** — W. W. Norton & Company, 29 set. 2014, 276 p., en-US. Nenhuma tradução
+  brasileira encontrada. Edição numerada não informada pela loja.
+- **Identificadores** — ISBN-10 `0393240762`, ISBN-13 `9780393240764` (capa dura)
+- **Amazon** — https://www.amazon.com.br/dp/0393240762, lida por
+  `scripts/ficha-livro.sh` em 2026-11-28. A página é a da capa dura, R$ 526,40 novo,
+  e lista na mesma linha Kindle a **R$ 83,31**, audiolivro a R$ 46,41 e capa comum a
+  partir de R$ 99,22 (outro ISBN, não conferido). O `custo` é o do Kindle: a forma
+  mais barata de ter o texto, e o audiolivro não serve a uma etapa de leitura cobrada.
+- **Citada por** — `rec:ihc/carr-the-glass-cage` — declara `obra: carr-the-glass-cage`
+- **Nota** — ensaio de divulgação, e a etapa é **opcional** por isso: a resenha da
+  *Publishers Weekly* que a pesquisa de origem leu aponta que o autor às vezes exagera.
+  Na trilha, ele é leitura de aprofundamento ao lado de Bainbridge, não evidência.
+
 ## Línguas
 
 ### Introducing English Syntax: A Basic Guide for Students of English
@@ -2497,6 +2516,26 @@ inacessível: o Kreibig de 2010 (acesso fechado), o *Psychophysiology Primer* co
 — o fato vai para a `descricao` da etapa, a obra não vai para o catálogo, e o motivo
 vem para cá. `custo: 0` com acesso incerto, ou `url` de cópia não autorizada, seriam
 piores que a ausência: o catálogo passaria a prometer o que não entrega.
+
+**Trilha de automação e supervisão (2026-11-28).** `trilha:ihc/automacao-e-supervisao`
+tem um livro só — o Carr, com ficha em §IHC — e dezessete recursos que não são
+exemplares: artigos (Bainbridge, Simkute e colegas, Parasuraman e Riley, Skitka e
+colegas, Lee e See, Parasuraman, Sheridan e Wickens, Zhang e colegas, METR, Perry e
+colegas, Shen e Tamkin), relatórios e páginas de pesquisa (NTSB, Hitzig e colegas,
+McCain e colegas), uma norma (SAE J3016, US$ 0 no download digital), uma transcrição
+de podcast, um post de blog e o post do caso de fecho. Cinco desses artigos são de
+acesso pago no periódico e entraram pela cópia que o autor ou uma disciplina
+universitária hospedava, quatro delas pelo Wayback Machine. **A mesma regra do padrão
+acima decidiu dois casos.** O *Ironies of Automation* de Bainbridge circula em
+fac-símile do PDF da Elsevier (gwern.net, ckrybus.com), mas o recurso aponta a versão
+web que a própria autora publicava — texto integral, conferido. E Endsley e Kiris,
+"The Out-of-the-Loop Performance Problem and Level of Control in Automation" (*Human
+Factors*, 1995), não tem cópia aberta conferida: a única pista é um link do
+ResearchGate que devolveu 403. O artigo está nomeado na `descricao` de
+`etapa:ihc/tempo-de-retomada`, e a etapa própria que ele teria foi fundida nessa.
+O experimento de Eriksson e Stanton (2017) ficou do mesmo jeito, nomeado na
+`descricao`: o manuscrito aceito está em Southampton, mas em .doc e atrás de
+verificação de robô.
 
 ## Divergências
 

@@ -1,0 +1,435 @@
+versao_schema: 1
+trilha:
+  id: trilha:ihc/automacao-e-supervisao
+  titulo: Automação e supervisão humana — das ironias da automação ao agente de código
+  rev: 1
+  status: ativo
+  objetivo_declarado:
+    - competencia: comp:ihc/ironias-da-automacao
+      nivel: intermediario
+    - competencia: comp:ihc/niveis-de-automacao
+      nivel: intermediario
+    - competencia: comp:ihc/confianca-calibrada
+      nivel: avancado
+    - competencia: comp:ihc/fora-do-circuito
+      nivel: intermediario
+    - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+      nivel: intermediario
+    - competencia: comp:ihc/supervisao-de-agente-de-codigo
+      nivel: avancado
+  relacionadas:
+    - trilha: trilha:ia/claude-do-chat-ao-agente
+      nota: >
+        Levar um modelo do chat ao agente em produção ensina a construir e operar o
+        agente; o estudo de automação e supervisão humana pergunta o que acontece com
+        quem o supervisiona — que papel sobra, que confiança se forma, que habilidade
+        se perde. Uma é a engenharia do sistema, a outra é a relação da pessoa com
+        ele, e nenhuma exige a outra.
+
+  # Nasce em 2026-11-28 da bibliografia de um artigo do estudante, no repositório
+  # `articles` (hackertube-workflow/bibliografia.md): uma resposta ao post "HackerTube"
+  # de Andrej Karpathy (31 out 2026) que compara programar com agente de IA a "dirigir"
+  # um Tesla em que só se diz o destino. É o movimento de
+  # trilha:filosofia/pos-humano-transumano-e-ciborgue e de
+  # trilha:politica/desinformacao-e-resistencia: lista de referências vira trilha.
+  #
+  # **O que entrou e o que não.** A bibliografia tem 45 entradas; entram aqui as que
+  # **ensinam** alguma coisa e têm texto acessível. Ficaram de fora, de propósito:
+  # notícias e documentos de caso que só datam um fato (decisão do DMV da Califórnia
+  # sobre o "Autopilot", a pausa da Waymo em nov/2026, as investigações da NHTSA, os
+  # incidentes Replit e PocketOS) — são exemplos para a `verificacao`, não leitura; os
+  # quadros de "níveis de autonomia para agentes de código" (Sourcegraph, Shapiro, MIT
+  # Media Lab), que repetem a J3016 com outra roupa; e Gold et al. (2013), cujos
+  # números não se conferiram. Os artigos clássicos de acesso fechado que não tinham
+  # cópia aberta conferida estão nomeados na `descricao` da etapa a que pertencem:
+  # Endsley e Kiris (1995), o texto de origem do problema fora do circuito, é o caso.
+  #
+  # **A forma do grafo: quatro raízes clássicas e um fecho aplicado.** Ironias
+  # (Bainbridge), níveis (J3016), confiança (Parasuraman e Riley) abrem em paralelo,
+  # com `requires` vazio. Fora do circuito sai das ironias, porque é a mesma estrutura
+  # medida — numa etapa só, a de retomada, porque o texto que separaria o mecanismo da
+  # medida é de acesso fechado. A evidência sobre código exige o vocabulário de confiança, sem o qual um
+  # estudo de produtividade percebida não se lê. O fecho é um caso — o próprio post do
+  # Karpathy — e cobra tudo, porque a competência final é uma decisão, e uma decisão se
+  # toma com o quadro inteiro.
+  #
+  # LIMITE DE VERIFICAÇÃO. Os resumos de conteúdo vêm da pesquisa de 2026-11-27 (ver a
+  # bibliografia de origem, que marca cada item como conferido, conferido em parte ou
+  # de memória). As URLs foram conferidas por `curl` em 2026-11-28. As durações são
+  # estimativa de leitura, não medida.
+  etapas:
+    # --- Raiz 1: as ironias -------------------------------------------------
+    - id: etapa:ihc/ironias-da-automacao
+      titulo: "Bainbridge, \"Ironies of Automation\" (1983) — o que a automação deixa ao operador"
+      rev: 1
+      status: ativo
+      descricao: >
+        Quatro páginas que fundam o campo: quem automatiza deixa ao operador o que não
+        soube automatizar, pede-lhe vigilância sobre um sistema em que quase nada
+        acontece e lhe retira a prática de que a retomada depende. O corte é sair com a
+        estrutura do argumento e com a ressalva que a autora faz no fecho — pessoas sem
+        pressão de tempo resolvem bem problemas —, que é exatamente onde a analogia
+        com o código vai se apoiar e se quebrar.
+      esforco_estimado_min: 60
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_resultante: iniciante
+
+    # --- Das ironias: a releitura para IA generativa --------------------------
+    - id: etapa:ihc/ironias-da-ia-generativa
+      titulo: "Simkute et al., \"Ironies of Generative AI\" (2025) — Bainbridge relido para quem usa IA"
+      rev: 1
+      status: ativo
+      descricao: >
+        A aplicação publicada das ironias à IA generativa: o papel do usuário passa de
+        produzir a avaliar, o fluxo de trabalho se reorganiza, as interrupções
+        aumentam, e tarefas fáceis ficam mais fáceis enquanto as difíceis ficam mais
+        difíceis. O corte é ler o texto como transferência deliberada de um quadro de
+        sala de controle para trabalho de conhecimento e dizer, para cada ironia, se a
+        transferência é argumento ou só analogia.
+      esforco_estimado_min: 120
+      opcional: false
+      requires:
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_resultante: intermediario
+
+    - id: etapa:ihc/jaula-de-vidro
+      titulo: "Carr, The Glass Cage (2014) — o ensaio sobre automação e perda de perícia"
+      rev: 1
+      status: ativo
+      descricao: >
+        Ensaio de divulgação sobre como a automação desqualifica pilotos, médicos e
+        arquitetos e muda a relação com o mundo. Opcional e ensaístico: a resenha que o
+        apresenta já aponta que o autor às vezes exagera. O corte é ler o livro como
+        argumento a ser cobrado, separando os casos documentados das extrapolações.
+      esforco_estimado_min: 600
+      opcional: true
+      requires:
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_resultante: intermediario
+
+    # --- Raiz 2: níveis -------------------------------------------------------
+    - id: etapa:ihc/niveis-sae-j3016
+      titulo: "SAE J3016 (2021) — os níveis de direção automatizada e quem monitora"
+      rev: 1
+      status: ativo
+      descricao: >
+        A norma que todo mundo cita e pouca gente lê. O que importa nela não é a escada
+        de 0 a 5, mas a tabela de quem faz o quê: no nível 2 o motorista supervisiona o
+        tempo todo; no 3 o humano só precisa estar receptivo a um pedido de retomada, o
+        que a norma distingue de monitorar; no 4 o sistema faz o plano B dentro do seu
+        domínio. O corte inclui as ressalvas da própria norma — níveis nominais, não
+        ordinais, e intenção de projeto, não medida — e a ausência de qualquer
+        taxonomia equivalente para software.
+      esforco_estimado_min: 120
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:ihc/niveis-de-automacao
+          nivel_resultante: iniciante
+
+    - id: etapa:ihc/estagios-e-niveis-de-automacao
+      titulo: "Parasuraman, Sheridan e Wickens (2000) — um nível de automação por estágio"
+      rev: 1
+      status: ativo
+      descricao: >
+        O modelo que desmonta o "nível de autonomia" único: captar informação,
+        analisá-la, escolher a decisão e executar a ação são quatro estágios, e a
+        automação pode ser alta num e baixa noutro. Um agente de código que escreve
+        tudo e deixa ao humano a aprovação do merge é alto em ação e baixo em decisão.
+        O corte é aplicar o modelo a um sistema e dizer o que a classificação única
+        apagava.
+      esforco_estimado_min: 120
+      opcional: false
+      requires:
+        - competencia: comp:ihc/niveis-de-automacao
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/niveis-de-automacao
+          nivel_resultante: intermediario
+
+    - id: etapa:ihc/karpathy-marcha-dos-noves
+      titulo: "Karpathy no podcast de Dwarkesh Patel (2025) — a marcha dos noves e a demo que não é produto"
+      rev: 1
+      status: ativo
+      descricao: >
+        O ex-diretor de IA do Autopilot da Tesla sobre agentes, um ano antes de dizer
+        que já não faz engenharia tradicional: a demo é fácil e o produto é difícil,
+        cada "nove" de confiabilidade custa o mesmo trabalho, e software tem custo de
+        falha comparável ao da direção. Opcional, e datado de propósito: o corte é ler a
+        entrevista contra o post "HackerTube" do mesmo autor e dizer o que mudou — a
+        ferramenta, o caso ou o critério.
+      esforco_estimado_min: 150
+      opcional: true
+      requires:
+        - competencia: comp:ihc/niveis-de-automacao
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/niveis-de-automacao
+          nivel_resultante: intermediario
+
+    # --- Raiz 3: confiança ----------------------------------------------------
+    - id: etapa:ihc/uso-mau-uso-desuso-abuso
+      titulo: "Parasuraman e Riley (1997) — uso, mau uso, desuso e abuso da automação"
+      rev: 1
+      status: ativo
+      descricao: >
+        As quatro relações com a automação, com o detalhe que impede o sermão: desuso
+        também é falha, muitas vezes causada por alarme falso. O corte é sair sabendo
+        classificar um caso real sem cair no "confie menos", que é só trocar mau uso por
+        desuso.
+      esforco_estimado_min: 120
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_resultante: iniciante
+
+    - id: etapa:ihc/vies-de-automacao
+      titulo: "Skitka, Mosier e Burdick (1999) — viés de automação, comissão e omissão"
+      rev: 1
+      status: ativo
+      descricao: >
+        O viés de automação em dois erros: seguir a ordem errada do sistema (comissão)
+        e não ver o problema que o sistema não sinalizou (omissão). O segundo é o que
+        interessa a quem revisa código gerado, porque o defeito latente é por definição
+        o que ninguém sinalizou. O corte inclui o achado correlato do grupo: quem se
+        sentia responsável pela decisão conferia mais a automação.
+      esforco_estimado_min: 90
+      opcional: false
+      requires:
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_resultante: intermediario
+
+    - id: etapa:ihc/confianca-na-medida
+      titulo: "Lee e See (2004) — confiança calibrada como objetivo de projeto"
+      rev: 1
+      status: ativo
+      descricao: >
+        A revisão que define o alvo: nem confiança demais nem de menos, mas confiança
+        ajustada à capacidade real do sistema naquele contexto — e por isso um problema
+        de projeto da informação que o sistema mostra, não de atitude do operador. O
+        corte é dizer, para um sistema, que informação calibraria a confiança de quem o
+        usa e por que ela costuma faltar.
+      esforco_estimado_min: 180
+      opcional: false
+      requires:
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_resultante: avancado
+
+    # --- Das ironias: fora do circuito ----------------------------------------
+    - id: etapa:ihc/tempo-de-retomada
+      titulo: "Fora do circuito e tempo de retomada — a meta-análise de Zhang et al. (2019) sobre 129 estudos de direção automatizada"
+      rev: 1
+      status: ativo
+      descricao: >
+        A ironia de Bainbridge medida em segundos: quanto tempo o motorista leva para
+        voltar a dirigir quando o sistema devolve o controle, e do que isso depende —
+        urgência, tarefa secundária, aparelho na mão, modalidade do alerta, experiência
+        prévia. O mecanismo por trás é o problema fora do circuito de Endsley e Kiris
+        (Human Factors, 1995): quem só vigia processa de forma passiva e perde a
+        consciência situacional de que vai precisar; o artigo é de acesso fechado e não
+        tem cópia aberta conferida, por isso não é recurso. O experimento de Eriksson e
+        Stanton (Human Factors, 2017), com retomadas de 1,9 a 25,7 segundos no mesmo
+        grupo de 26 motoristas, tem o manuscrito aceito no repositório da Universidade
+        de Southampton (eprints.soton.ac.uk/403717), em .doc. O corte é sair projetando
+        pela distribuição, não pela média, e sabendo que tudo isso é simulador.
+      esforco_estimado_min: 180
+      opcional: false
+      requires:
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/fora-do-circuito
+          nivel_resultante: intermediario
+
+    - id: etapa:ihc/complacencia-investigada
+      titulo: "NTSB, relatório do acidente de Tempe (2018) — complacência com automação num caso investigado"
+      rev: 1
+      status: ativo
+      descricao: >
+        O relatório do Conselho Nacional de Segurança nos Transportes dos EUA sobre o
+        carro de testes da Uber que atropelou uma pedestre: a operadora deixou de
+        monitorar, e a empresa não tinha mecanismos contra a complacência dos seus
+        operadores. Opcional e pesado: o corte é ler a seção de fatores humanos e
+        separar o que o relatório atribui à pessoa e o que atribui à organização.
+      esforco_estimado_min: 240
+      opcional: true
+      requires:
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_minimo: iniciante
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/fora-do-circuito
+          nivel_resultante: intermediario
+
+    # --- Evidência sobre código -----------------------------------------------
+    - id: etapa:ihc/produtividade-percebida-e-medida
+      titulo: "METR (2025) — produtividade percebida contra medida em desenvolvedores experientes"
+      rev: 1
+      status: ativo
+      descricao: >
+        O experimento com 16 desenvolvedores de código aberto em 246 tarefas reais: com
+        IA, as tarefas levaram 19% mais tempo, e os participantes acharam ter ficado
+        20% mais rápidos. Leia junto a revisão do próprio METR de 24 fev 2026
+        (metr.org/blog/2026-02-24-uplift-update), que muda o desenho porque os
+        desenvolvedores já recusam trabalhar sem IA e chama os dados novos de evidência
+        fraca. O corte é guardar o descompasso entre sentir e medir, não o número.
+      esforco_estimado_min: 180
+      opcional: false
+      requires:
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+          nivel_resultante: iniciante
+
+    - id: etapa:ihc/seguranca-e-excesso-de-confianca
+      titulo: "Perry et al. (2023) — código menos seguro e mais confiança com assistente de IA"
+      rev: 1
+      status: ativo
+      descricao: >
+        O experimento de Stanford com 47 participantes: quem usou assistente escreveu
+        código significativamente menos seguro e saiu mais convencido de que estava
+        seguro; quem desconfiava mais e iterava mais errou menos. É o erro de omissão de
+        Skitka num estudo de código. O corte é ler o desenho (modelo de 2022, tarefas de
+        segurança específicas) e dizer o que ainda vale para agentes de 2026.
+      esforco_estimado_min: 150
+      opcional: false
+      requires:
+        - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+          nivel_minimo: iniciante
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+          nivel_resultante: intermediario
+
+    - id: etapa:ihc/formacao-de-habilidade-com-ia
+      titulo: "Shen e Tamkin (2026) — o que a assistência de IA faz com a formação de habilidade em programação"
+      rev: 1
+      status: ativo
+      descricao: >
+        Experimento da Anthropic com 52 engenheiros aprendendo uma biblioteca nova: o
+        grupo com IA foi pior no teste de compreensão, sobretudo em depuração, sem ganho
+        de tempo significativo; quem fazia perguntas conceituais aprendeu quase tanto
+        quanto quem não usou IA. É a ironia de Bainbridge medida em programação. O corte
+        inclui as ressalvas: subgrupos de duas a sete pessoas, análise de padrões
+        correlacional, e a empresa estudando a categoria do próprio produto.
+      esforco_estimado_min: 120
+      opcional: false
+      requires:
+        - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+          nivel_minimo: iniciante
+        - competencia: comp:ihc/ironias-da-automacao
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+          nivel_resultante: intermediario
+
+    # --- Supervisão do agente -------------------------------------------------
+    - id: etapa:ihc/destino-e-trajeto-numa-sessao
+      titulo: "Hitzig et al. (2026) — quem decide o quê numa sessão com agente de código"
+      rev: 1
+      status: ativo
+      descricao: >
+        Análise da Anthropic sobre sessões do Claude Code: os usuários tomam cerca de 70%
+        das decisões de planejamento e cerca de 20% das de execução, e o sucesso
+        verificado dobra entre iniciantes e usuários com alguma experiência. É a
+        evidência de que "diga o destino" não dispensa perícia, e de que o destino é
+        boa parte do trabalho. O corte é cruzar o achado com os estágios de
+        Parasuraman, Sheridan e Wickens e lembrar quem fez o estudo.
+      esforco_estimado_min: 90
+      opcional: false
+      requires:
+        - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+          nivel_minimo: iniciante
+        - competencia: comp:ihc/niveis-de-automacao
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ihc/supervisao-de-agente-de-codigo
+          nivel_resultante: iniciante
+
+    - id: etapa:ihc/autonomia-medida-na-pratica
+      titulo: "McCain et al. (2026) — como a autonomia concedida ao agente muda com a experiência"
+      rev: 1
+      status: ativo
+      descricao: >
+        Levantamento da Anthropic sobre aprovação e interrupção: com mais sessões, os
+        usuários aprovam automaticamente mais ações do agente e, ao mesmo tempo, o
+        interrompem com mais frequência. Soltam mais o volante e olham mais a estrada.
+        Opcional: o corte é ler o dado como confiança calibrada em ação, e não como
+        prova de que mais autonomia é melhor.
+      esforco_estimado_min: 60
+      opcional: true
+      requires:
+        - competencia: comp:ihc/supervisao-de-agente-de-codigo
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ihc/supervisao-de-agente-de-codigo
+          nivel_resultante: intermediario
+
+    - id: etapa:ihc/normalizacao-do-desvio
+      titulo: "Willison, \"Vibe coding and agentic engineering are getting closer than I'd like\" (2026) — a normalização do desvio de dentro"
+      rev: 1
+      status: ativo
+      descricao: >
+        Um praticante que escreve sobre agentes há anos admite que já não revisa cada
+        linha, nem em produção, e dá ao fenômeno o nome que a análise de acidentes usa:
+        cada sucesso aumenta a confiança até a falha. Lembra também que o agente não tem
+        reputação profissional a perder — não há a quem responsabilizar além de quem o
+        usa. O corte é ler o texto como depoimento, não como pesquisa, e reconhecer nele
+        o mau uso de Parasuraman e Riley no primeiro estágio.
+      esforco_estimado_min: 45
+      opcional: false
+      requires:
+        - competencia: comp:ihc/supervisao-de-agente-de-codigo
+          nivel_minimo: iniciante
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ihc/supervisao-de-agente-de-codigo
+          nivel_resultante: intermediario
+
+    # --- Fecho: o caso ----------------------------------------------------------
+    - id: etapa:ihc/caso-hackertube
+      titulo: "O caso HackerTube (Karpathy, 2026) — decidir quanto soltar o volante"
+      rev: 1
+      status: ativo
+      descricao: >
+        O post que deu origem à trilha: um site construído e publicado em cerca de duas
+        horas, em que o autor diz só conversar com o agente. Projeto, não leitura:
+        aplicar o quadro inteiro ao caso — que decisões de destino foram do autor, o que
+        foi verificado e por quem, onde estaria o erro de omissão, quem responde se der
+        errado, que grau de autonomia o risco justifica — e escrever onde a analogia com
+        a direção autônoma não vale. A resposta do autor no fórum do Hacker News, de que
+        não publicou o código do servidor por ser uma bagunça, faz parte do caso.
+      esforco_estimado_min: 240
+      opcional: false
+      requires:
+        - competencia: comp:ihc/supervisao-de-agente-de-codigo
+          nivel_minimo: intermediario
+        - competencia: comp:ihc/evidencia-sobre-agentes-de-codigo
+          nivel_minimo: intermediario
+        - competencia: comp:ihc/fora-do-circuito
+          nivel_minimo: intermediario
+        - competencia: comp:ihc/confianca-calibrada
+          nivel_minimo: avancado
+      teaches:
+        - competencia: comp:ihc/supervisao-de-agente-de-codigo
+          nivel_resultante: avancado
