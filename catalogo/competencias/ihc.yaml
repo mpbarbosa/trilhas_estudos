@@ -818,3 +818,150 @@ competencias:
       acurácia; separar, numa alegação do sistema, a parte que é sobre sinal observável
       da parte que é sobre estado interno; e nomear um caso em que o sinal é legível e
       nenhuma categoria de emoção é atribuível.
+
+# -------------------------------------------------------------------------
+# trilha:ihc/automacao-e-supervisao
+#
+# Nasce em 2026-11-28 da bibliografia de um artigo do estudante (repo `articles`,
+# pasta hackertube-workflow/bibliografia.md), que compara programar com agente de IA a
+# "dirigir" um Tesla em que só se diz o destino. A bibliografia foi verificada em
+# 2026-11-27 por pesquisa na web; o grau de conferência de cada fonte está lá.
+#
+# A área é `ihc` pelo mesmo critério da captologia: a pergunta é sobre a relação entre
+# a pessoa e o sistema que age por ela, não sobre a técnica do sistema. Fatores
+# humanos e automação são, historicamente, o ramo da IHC que nasceu na sala de
+# controle e na cabine de avião.
+#
+# As seis competências fazem duas coisas que a trilha não deixa separar: as quatro
+# primeiras são o **quadro clássico** (ironias, níveis, confiança, retomada) e as duas
+# últimas são a **transferência** dele para o agente de código. A `verificacao` das
+# quatro primeiras se cobra em qualquer sistema automatizado — piloto automático,
+# painel de usina, corretor ortográfico —; a das duas últimas exige, além disso, dizer
+# **onde a analogia não vale**, porque a evidência sobre código é estreita e quase
+# toda é transferida por analogia.
+# -------------------------------------------------------------------------
+
+  - id: comp:ihc/ironias-da-automacao
+    titulo: Identificar o papel que a automação deixa ao humano e o que ela corrói nele
+    rev: 1
+    status: ativo
+    descricao: >
+      O argumento de Bainbridge: quem automatiza o que sabe automatizar deixa ao
+      operador o resto, e o resto costuma ser o mais difícil — vigiar um sistema que
+      quase nunca erra e assumir justamente quando ele erra —, enquanto a habilidade
+      manual que a retomada exige se perde por desuso. A competência é reconhecer essa
+      estrutura num sistema concreto, inclusive quando ela aparece com outro nome
+      (revisão, aprovação, "humano no circuito"), e distinguir retomada sob pressão de
+      tempo de resolução sem pressa, que a própria Bainbridge separa.
+    verificacao: >
+      Dado um sistema automatizado que não os da trilha — piloto automático,
+      corretor de texto, sistema de despacho, agente que abre pull request: listar as
+      tarefas que ficaram com o humano e dizer quais delas são residuais, isto é,
+      sobraram porque não se soube automatizá-las; dizer que habilidade a retomada
+      exige e por que via ela se mantém ou se perde naquele uso; dizer se a retomada
+      ali é sob pressão de tempo ou sem pressa e que diferença isso faz para o argumento;
+      e nomear uma medida de projeto que reduz a ironia e o custo que ela tem.
+
+  - id: comp:ihc/niveis-de-automacao
+    titulo: Classificar um sistema por nível e estágio de automação e dizer quem responde pela falha
+    rev: 1
+    status: ativo
+    descricao: >
+      Duas escalas que não se substituem: a da SAE J3016 para direção, em que o salto
+      decisivo é quem monitora e quem faz o plano B (nível 2: o motorista; nível 4: o
+      sistema, dentro de um domínio), e o modelo de Parasuraman, Sheridan e Wickens, em
+      que a automação tem um nível próprio em cada estágio — captar, analisar, decidir,
+      agir. A competência é aplicar as duas a um sistema e perceber o que um "nível de
+      autonomia" único esconde, e usar a própria norma contra o uso ingênuo dela: os
+      níveis são nominais, não ordinais, e exprimem a intenção do projeto, não uma
+      medida.
+    verificacao: >
+      Dado um sistema automatizado com descrição pública — assistente de direção,
+      robotáxi, agente de código, piloto automático de avião: atribuir-lhe um nível da
+      J3016 ou dizer por que a escala não se aplica; dizer, para cada um dos quatro
+      estágios de Parasuraman, Sheridan e Wickens, se a automação ali é baixa ou alta;
+      dizer quem executa o plano B quando o sistema falha e quem responde por ele;
+      e apontar uma frase do marketing do sistema que sugere um nível diferente do que a
+      documentação técnica dele declara.
+
+  - id: comp:ihc/confianca-calibrada
+    titulo: Diagnosticar confiança mal calibrada em automação e o tipo de erro que ela produz
+    rev: 1
+    status: ativo
+    descricao: >
+      O vocabulário que separa as falhas da relação com a automação: uso, mau uso
+      (confiança demais, com falha de monitoramento), desuso (confiança de menos, muitas
+      vezes por alarme falso) e abuso (automatizar sem pensar no humano); o viés de
+      automação nos seus dois erros — comissão, seguir a ordem errada, e omissão, não
+      ver o problema que o sistema não sinalizou —; e o alvo de Lee e See, que não é
+      confiar menos, mas confiar na medida do que o sistema faz. A competência é
+      diagnosticar um caso por esses termos e propor calibração, não abstinência.
+    verificacao: >
+      Dado um incidente ou um relato de uso com automação, de qualquer domínio: dizer se
+      houve mau uso, desuso ou abuso, citando o trecho que o mostra; classificar o erro
+      como de comissão ou de omissão e dizer por que o outro tipo não se aplica; dizer
+      que informação sobre o sistema teria calibrado a confiança e como ela chegaria ao
+      operador; e dizer o que aconteceria se a correção proposta exagerasse para o lado
+      oposto, nomeando o custo do desuso naquele caso.
+
+  - id: comp:ihc/fora-do-circuito
+    titulo: Explicar a perda de consciência situacional e o tempo de retomada de controle
+    rev: 1
+    status: ativo
+    descricao: >
+      O problema de estar fora do circuito: quem passa de operar a vigiar processa a
+      informação de forma passiva e perde a consciência situacional de que vai precisar
+      quando o sistema devolver o controle. Os estudos de retomada em direção
+      condicional medem o custo disso em segundos e mostram que a distribuição importa
+      mais que a média — os tempos vão de menos de dois a mais de vinte e cinco segundos
+      no mesmo estudo. A competência é explicar o mecanismo e tirar dele consequência
+      de projeto, sem tratar como lei o que é achado de simulador.
+    verificacao: >
+      Dado um sistema que devolve o controle ao humano em algum momento — direção
+      assistida, alarme de usina, agente que pede aprovação: dizer o que o humano
+      precisa saber no instante da retomada e o que, no uso normal, o afasta disso;
+      dizer que fatores encurtam ou alongam a retomada segundo a literatura de direção
+      (urgência, tarefa secundária, modalidade do alerta, experiência prévia) e quais
+      deles têm equivalente naquele sistema; e dizer por que projetar pela média do
+      tempo de retomada é erro, com o que se projeta no lugar.
+
+  - id: comp:ihc/evidencia-sobre-agentes-de-codigo
+    titulo: Ler e pesar a evidência empírica sobre programar com assistente ou agente de IA
+    rev: 1
+    status: ativo
+    descricao: >
+      A evidência direta sobre IA e código é estreita e se move: amostras pequenas,
+      tarefas controladas, parte autorrelatada, estudos revisados pelos próprios autores
+      e boa parte produzida por quem vende a ferramenta. A competência é ler um estudo
+      desses pelo que ele mede — produtividade percebida contra medida, segurança do
+      código, formação de habilidade, quem decide o quê numa sessão —, dizer o que ele
+      não autoriza concluir e separar o que é evidência sobre código do que é analogia
+      com aviação e direção.
+    verificacao: >
+      Dado um estudo ou relatório sobre desenvolvimento com IA que não os da trilha:
+      dizer o desenho (experimento, observacional, levantamento), o tamanho da amostra
+      e quem a compõe; dizer se a medida principal é de percepção ou de resultado e
+      onde as duas divergem; nomear um viés de seleção ou um conflito de interesse
+      plausível e o sentido em que ele empurraria o resultado; e escrever a conclusão
+      que o estudo sustenta em uma frase com "é consistente com", nunca com "prova".
+
+  - id: comp:ihc/supervisao-de-agente-de-codigo
+    titulo: Decidir o grau de autonomia de um agente de código pelo risco e pela responsabilidade
+    rev: 1
+    status: ativo
+    descricao: >
+      A aplicação do quadro inteiro ao trabalho com agente: no software, dizer o destino
+      é boa parte do trabalho, e chegar não é o mesmo que ter chegado, porque o erro é
+      latente; não há empresa que assuma o plano B, como no robotáxi; e a confiança que
+      cresce a cada sucesso é o caminho da normalização do desvio. Mas o código também
+      tem o que o carro não tem — revisão sem relógio, controle de versão, teste — e a
+      competência inclui dizer onde a analogia com a direção é dura demais. O resultado
+      é uma decisão: quanto soltar o volante, onde, e com que verificação.
+    verificacao: >
+      Dado um caso de trabalho com agente de código, publicado ou próprio: dizer que
+      decisões de destino ficaram com o humano e quais foram ao agente; dizer o que no
+      caso foi verificado, por quem e como, e que erro de omissão ficaria invisível
+      naquele processo; classificar o risco pelo que está em jogo (dados de terceiros,
+      dinheiro, reversibilidade) e dizer quem responde se der errado; propor o grau de
+      autonomia e a verificação proporcional a esse risco; e apontar um ponto em que a
+      analogia com a direção autônoma não vale para aquele caso.

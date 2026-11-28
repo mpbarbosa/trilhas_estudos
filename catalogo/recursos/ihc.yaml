@@ -918,3 +918,300 @@ recursos:
     url: https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK
     disponivel: true
     verificado_em: 2026-11-15
+
+  # ========================================================================
+  # trilha:ihc/automacao-e-supervisao
+  #
+  # Da bibliografia do artigo HackerTube (repo `articles`), verificada em 2026-11-27.
+  # Todas as `url` responderam a `curl` em 2026-11-28. Quase tudo é artigo, relatório
+  # ou post: sem `obra`. A única exceção é o Carr, que é livro e tem ficha em
+  # docs/bibliografia.md §IHC.
+  #
+  # - **Bainbridge aponta para a versão que a própria autora publicava** no site dela
+  #   (bainbrdg.demon.co.uk, "©1997 Lisanne Bainbridge"), pela cópia de 2008 do Wayback
+  #   Machine: na Elsevier o artigo é pago. É texto integral — cerca de 5 mil palavras,
+  #   com as três seções e a ressalva sobre pressão de tempo —, conferido em
+  #   2026-11-28. Os fac-símiles do PDF da revista que circulam (gwern.net,
+  #   ckrybus.com) ficaram de fora por não serem cópia autorizada
+  #   (docs/bibliografia.md §O que não tem ficha).
+  # - **Quatro outras `url` também são do Wayback Machine** — Lee e See, Skitka e
+  #   colegas, Parasuraman, Sheridan e Wickens — porque a página de autor ou de
+  #   disciplina que hospedava o PDF morreu ou recusa o `curl`. Cada recurso diz qual.
+  # - **Três estudos são da Anthropic** (Shen e Tamkin, Hitzig et al., McCain et al.),
+  #   que faz o Claude Code. A `descricao` de cada etapa diz isso; não é motivo para
+  #   tirá-los, é motivo para lê-los com a ressalva.
+  # - **O podcast do Dwarkesh entra como `texto`**: a página traz a transcrição
+  #   completa, e é ela que a etapa pede.
+  # ========================================================================
+
+  # --- etapa:ihc/ironias-da-automacao -------------------------------------
+  - id: rec:ihc/bainbridge-ironies-of-automation
+    etapa: etapa:ihc/ironias-da-automacao
+    titulo: "Ironies of Automation (Lisanne Bainbridge; Automatica, v. 19, n. 6, p. 775-779, 1983) — versão web da autora"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-GB
+    custo: 0
+    duracao_min: 60
+    url: https://web.archive.org/web/20080515133059/http://www.bainbrdg.demon.co.uk/Papers/Ironies.html
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/ironias-da-ia-generativa ---------------------------------
+  - id: rec:ihc/simkute-ironies-of-generative-ai
+    etapa: etapa:ihc/ironias-da-ia-generativa
+    titulo: "Ironies of Generative AI: Understanding and Mitigating Productivity Loss in Human-AI Interaction (Simkute, Tankelevitch, Kewenig, Scott, Sellen e Rintel; IJHCI, 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://arxiv.org/abs/2402.11364
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/jaula-de-vidro -------------------------------------------
+  # Livro: declara `obra`. A página é a da capa dura (ISBN-10 0393240762); o custo é o
+  # do Kindle na mesma página, a forma mais barata de ter o texto. Ver a ficha.
+  - id: rec:ihc/carr-the-glass-cage
+    etapa: etapa:ihc/jaula-de-vidro
+    titulo: "The Glass Cage: Automation and Us (Nicholas Carr; W. W. Norton, 2014)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 83.31
+    duracao_min: 600
+    url: https://www.amazon.com.br/dp/0393240762
+    disponivel: true
+    verificado_em: 2026-11-28
+    obra: carr-the-glass-cage
+
+  # --- etapa:ihc/niveis-sae-j3016 ----------------------------------------
+  # A SAE cobra US$ 0 pelo download digital da J3016_202104 (página lida no navegador
+  # em 2026-11-28); não se conferiu se o carrinho exige conta gratuita. A página marca
+  # esta revisão como histórica e anuncia a J3016_202609, cujo conteúdo e preço não se
+  # conferiram — por isso o recurso fica na de 2021, que a pesquisa de origem leu.
+  - id: rec:ihc/sae-j3016-202104
+    etapa: etapa:ihc/niveis-sae-j3016
+    titulo: "SAE J3016_202104 — Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles (SAE International, 2021)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://www.sae.org/standards/content/j3016_202104/
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/estagios-e-niveis-de-automacao ---------------------------
+  # PDF do publicador na página de leituras de uma disciplina da UMass Lowell. O
+  # servidor original tem cadeia de certificado incompleta e o `curl` o recusa; a url
+  # é a cópia do Wayback Machine da mesma página, conferida (12 p., pp. 286-297).
+  - id: rec:ihc/parasuraman-sheridan-wickens-tipos-e-niveis
+    etapa: etapa:ihc/estagios-e-niveis-de-automacao
+    titulo: "A Model for Types and Levels of Human Interaction with Automation (Parasuraman, Sheridan e Wickens; IEEE Trans. SMC-A, v. 30, n. 3, 2000)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://web.archive.org/web/20210415000421/http://www.cs.uml.edu/~holly/91.549/readings/sheridan-autonomy.pdf
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/uso-mau-uso-desuso-abuso ---------------------------------
+  # Digitalização das páginas do periódico (sem camada de texto) numa página de
+  # disciplina do MIT (16.459).
+  - id: rec:ihc/parasuraman-riley-use-misuse-disuse-abuse
+    etapa: etapa:ihc/uso-mau-uso-desuso-abuso
+    titulo: "Humans and Automation: Use, Misuse, Disuse, Abuse (Raja Parasuraman e Victor Riley; Human Factors, v. 39, n. 2, p. 230-253, 1997)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://web.mit.edu/16.459/www/parasuraman.pdf
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/vies-de-automacao ----------------------------------------
+  # PDF do publicador que a primeira autora hospedava na página dela na UIC; o
+  # servidor não respondeu em 2026-11-28, e a url é a cópia do Wayback Machine.
+  - id: rec:ihc/skitka-mosier-burdick-automation-bias
+    etapa: etapa:ihc/vies-de-automacao
+    titulo: "Does Automation Bias Decision-Making? (Skitka, Mosier e Burdick; International Journal of Human-Computer Studies, v. 51, n. 5, p. 991-1006, 1999)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 90
+    url: https://web.archive.org/web/20190918074633id_/https://lskitka.people.uic.edu/AutomationBias.pdf
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/confianca-na-medida --------------------------------------
+  # PDF da página do laboratório do primeiro autor na Universidade de Iowa, hoje 404;
+  # a url é a cópia do Wayback Machine (31 p., pp. 50-80).
+  - id: rec:ihc/lee-see-trust-in-automation
+    etapa: etapa:ihc/confianca-na-medida
+    titulo: "Trust in Automation: Designing for Appropriate Reliance (John D. Lee e Katrina A. See; Human Factors, v. 46, n. 1, p. 50-80, 2004)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 180
+    url: https://web.archive.org/web/20150911110752id_/http://user.engineering.uiowa.edu/~csl/publications/pdf/leesee04.pdf
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/tempo-de-retomada ----------------------------------------
+  # Versão final publicada, no repositório institucional da TU Delft (projeto
+  # Taverne, que usa a lei de direito autoral holandesa). 27 p., pp. 285-307.
+  - id: rec:ihc/zhang-et-al-meta-analise-retomada
+    etapa: etapa:ihc/tempo-de-retomada
+    titulo: "Determinants of Take-Over Time from Automated Driving: A Meta-Analysis of 129 Studies (Zhang, de Winter, Varotto, Happee e Martens; Transportation Research Part F, v. 64, p. 285-307, 2019)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 180
+    url: https://repository.tudelft.nl/file/File_934cf384-16fd-48c4-9669-579b97ad9ff0
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/karpathy-marcha-dos-noves --------------------------------
+  - id: rec:ihc/dwarkesh-karpathy-agi-decada
+    etapa: etapa:ihc/karpathy-marcha-dos-noves
+    titulo: "Andrej Karpathy — AGI is still a decade away (Dwarkesh Podcast, 17 out 2025) — transcrição"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 150
+    url: https://www.dwarkesh.com/p/andrej-karpathy
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/complacencia-investigada ---------------------------------
+  - id: rec:ihc/ntsb-har-19-03-tempe
+    etapa: etapa:ihc/complacencia-investigada
+    titulo: "Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona, March 18, 2018 (NTSB, HAR-19/03, 2019)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/produtividade-percebida-e-medida -------------------------
+  - id: rec:ihc/metr-produtividade-desenvolvedores-2025
+    etapa: etapa:ihc/produtividade-percebida-e-medida
+    titulo: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (Becker, Rush, Barnes e Rein; METR, 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 180
+    url: https://arxiv.org/abs/2507.09089
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/seguranca-e-excesso-de-confianca -------------------------
+  - id: rec:ihc/perry-insecure-code-ai-assistants
+    etapa: etapa:ihc/seguranca-e-excesso-de-confianca
+    titulo: "Do Users Write More Insecure Code with AI Assistants? (Perry, Srivastava, Kumar e Boneh; ACM CCS, 2023)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 150
+    url: https://arxiv.org/abs/2211.03622
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/formacao-de-habilidade-com-ia ----------------------------
+  - id: rec:ihc/shen-tamkin-formacao-de-habilidade
+    etapa: etapa:ihc/formacao-de-habilidade-com-ia
+    titulo: "How AI Assistance Impacts the Formation of Coding Skills (Judy Hanwen Shen e Alex Tamkin; Anthropic, 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://arxiv.org/abs/2601.20245
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/destino-e-trajeto-numa-sessao ----------------------------
+  - id: rec:ihc/hitzig-agentic-coding-expertise
+    etapa: etapa:ihc/destino-e-trajeto-numa-sessao
+    titulo: "Agentic Coding and Persistent Returns to Expertise (Hitzig et al.; Anthropic, 16 jun 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 90
+    url: https://www.anthropic.com/research/claude-code-expertise
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/autonomia-medida-na-pratica ------------------------------
+  - id: rec:ihc/mccain-autonomia-de-agente-na-pratica
+    etapa: etapa:ihc/autonomia-medida-na-pratica
+    titulo: "Measuring AI Agent Autonomy in Practice (McCain et al.; Anthropic, 18 fev 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 60
+    url: https://www.anthropic.com/research/measuring-agent-autonomy
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/normalizacao-do-desvio -----------------------------------
+  - id: rec:ihc/willison-vibe-coding-e-engenharia-agentica
+    etapa: etapa:ihc/normalizacao-do-desvio
+    titulo: "Vibe coding and agentic engineering are getting closer than I'd like (Simon Willison, 6 mai 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-GB
+    custo: 0
+    duracao_min: 45
+    url: https://simonwillison.net/2026/May/6/vibe-coding-and-agentic-engineering/
+    disponivel: true
+    verificado_em: 2026-11-28
+
+  # --- etapa:ihc/caso-hackertube ------------------------------------------
+  # Projeto, não leitura: o post é o objeto do caso. O fio do Hacker News
+  # (news.ycombinator.com/item?id=50319510) está citado na descrição da etapa.
+  - id: rec:ihc/projeto-caso-hackertube
+    etapa: etapa:ihc/caso-hackertube
+    titulo: "Analisar o caso HackerTube (Andrej Karpathy, 31 out 2026) com o quadro de automação e supervisão"
+    rev: 1
+    status: ativo
+    formato: projeto
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://karpathy.bearblog.dev/hacker-tube/
+    disponivel: true
+    verificado_em: 2026-11-28
