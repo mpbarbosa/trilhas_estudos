@@ -50,6 +50,29 @@ trilha:
         - competencia: comp:engenharia/decisao-arquitetural
           nivel_resultante: iniciante
 
+    # Contraponto opcional à etapa anterior: trade-off pressupõe que se consegue
+    # rastrear causa entre as partes e o atributo. Esta etapa trata do caso em que
+    # não se consegue — sistema complexo, em que estrutura e comportamento emergem —
+    # e da tese de que ali construir é descobrir, não projetar. Fica fora do
+    # objetivo da trilha e não destrava nada: é aprofundamento, não pré-requisito.
+    - id: etapa:engenharia/projetar-ou-descobrir
+      titulo: Projetar ou descobrir — construir quando o sistema é complexo
+      rev: 1
+      status: ativo
+      descricao: >
+        Onde a análise causal da arquitetura deixa de valer: o sistema complexo, cujo
+        comportamento emerge das partes, e a construção por variação, seleção e
+        iteração no lugar da especificação. Contraponto opcional ao trade-off como
+        método.
+      esforco_estimado_min: 900
+      opcional: true
+      requires:
+        - competencia: comp:engenharia/decisao-arquitetural
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:engenharia/construcao-sob-complexidade
+          nivel_resultante: iniciante
+
     - id: etapa:engenharia/decomposicao-de-sistemas
       titulo: Onde cortar — granularidade, acoplamento e coesão
       rev: 1

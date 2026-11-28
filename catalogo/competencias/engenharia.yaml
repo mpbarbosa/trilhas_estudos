@@ -37,6 +37,21 @@ competencias:
       descartadas com o motivo técnico, as consequências aceitas e a condição que
       faria a decisão ser revisitada.
 
+  - id: comp:engenharia/construcao-sob-complexidade
+    titulo: Construção sob complexidade — quando projetar e quando descobrir
+    rev: 1
+    status: ativo
+    descricao: >
+      Distinguir o sistema complicado, cujo comportamento se deduz das partes, do
+      complexo, cujo comportamento emerge delas; e, no segundo caso, trocar a
+      especificação causal por processo de descoberta — variação, seleção e
+      iteração sobre o que funciona, sem exigir explicação de antemão.
+    verificacao: >
+      Diante de um sistema real escolhido pelo estudante, argumentar se ele é
+      complicado ou complexo com base em evidência observável (não em tamanho), e,
+      sendo complexo, propor um processo de construção por descoberta com o critério
+      de seleção explícito e o sinal que mostraria que ele está falhando.
+
   - id: comp:engenharia/decomposicao-de-sistemas
     titulo: Decomposição de sistemas
     rev: 1
