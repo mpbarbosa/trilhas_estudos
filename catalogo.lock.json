@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 81,
-  "gerado_em": "2026-11-21T09:16:14+00:00",
-  "hash": "sha256:a94adcdb7d60614038c6eff6c990f3dbef0fea756730c0d34172f8d03a512f65",
+  "catalogo_versao": 82,
+  "gerado_em": "2026-11-28T02:02:43+00:00",
+  "hash": "sha256:218f3be920f77769de7073c9cc7811c19627133770131009224b97c5f49a5522",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -403,6 +403,14 @@
       "status": "ativo",
       "verificacao": "Dados dois casos reais — uma montadora e uma loja de aplicativos —, classificar a receita de cada um como lucro ou como renda e justificar pelo mecanismo que a produz, não pelo tamanho da empresa.",
       "descricao": "O vocabulário com que a economia política descreve o capitalismo: mercado, capital como relação e não como coisa, mais-valia, lucro, renda (a do senhor da terra) e a diferença entre ganhar produzindo e ganhar cobrando acesso.\n"
+    },
+    {
+      "id": "comp:engenharia/construcao-sob-complexidade",
+      "titulo": "Construção sob complexidade — quando projetar e quando descobrir",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Diante de um sistema real escolhido pelo estudante, argumentar se ele é complicado ou complexo com base em evidência observável (não em tamanho), e, sendo complexo, propor um processo de construção por descoberta com o critério de seleção explícito e o sinal que mostraria que ele está falhando.",
+      "descricao": "Distinguir o sistema complicado, cujo comportamento se deduz das partes, do complexo, cujo comportamento emerge delas; e, no segundo caso, trocar a especificação causal por processo de descoberta — variação, seleção e iteração sobre o que funciona, sem exigir explicação de antemão.\n"
     },
     {
       "id": "comp:engenharia/controle-de-versao",
@@ -3139,6 +3147,28 @@
         {
           "competencia": "comp:engenharia/operacao-e-cultura",
           "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:engenharia/projetar-ou-descobrir",
+      "titulo": "Projetar ou descobrir — construir quando o sistema é complexo",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 900,
+      "descricao": "Onde a análise causal da arquitetura deixa de valer: o sistema complexo, cujo comportamento emerge das partes, e a construção por variação, seleção e iteração no lugar da especificação. Contraponto opcional ao trade-off como método.\n",
+      "trilha": "trilha:engenharia/arquitetura-e-entrega",
+      "opcional": true,
+      "requires": [
+        {
+          "competencia": "comp:engenharia/decisao-arquitetural",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:engenharia/construcao-sob-complexidade",
+          "nivel_resultante": "iniciante"
         }
       ]
     },
@@ -8221,6 +8251,7 @@
       "etapas": [
         "etapa:engenharia/requisitos-e-atributos",
         "etapa:engenharia/trade-off-como-metodo",
+        "etapa:engenharia/projetar-ou-descobrir",
         "etapa:engenharia/decomposicao-de-sistemas",
         "etapa:engenharia/dados-atravessando-fronteiras",
         "etapa:engenharia/registro-de-decisao",
@@ -10803,6 +10834,21 @@
       "disponivel": true,
       "obra": "hathaway-requisitos-nao-funcionais",
       "verificado_em": "2026-10-08"
+    },
+    {
+      "id": "rec:engenharia/mcclure-discovered-not-designed",
+      "titulo": "Discovered, Not Designed: Building Things in the Age of Complexity (Sean McClure)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:engenharia/projetar-ou-descobrir",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 87.0,
+      "duracao_min": 720,
+      "url": "https://www.amazon.com.br/dp/B0D85P7GNN",
+      "disponivel": true,
+      "obra": "mcclure-discovered-not-designed",
+      "verificado_em": "2026-11-28"
     },
     {
       "id": "rec:engenharia/padroes-de-saga-e-contrato",

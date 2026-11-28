@@ -82,6 +82,31 @@ recursos:
     disponivel: true
     verificado_em: 2026-10-08
 
+  # --- etapa:engenharia/projetar-ou-descobrir -----------------------------
+  # *Discovered, Not Designed: Building Things in the Age of Complexity* (Sean
+  # McClure, publicação independente, 2024, 334 p., en). Inteiro numa fatia só,
+  # mas com `obra` declarada, por ser exemplar que se compra (ADR-0020).
+  #
+  # `custo` é o do Kindle, a oferta mais baixa vista na página do produto em
+  # 2026-11-28 (print do estudante): R$ 86,70; a capa dura estava a R$ 155,11 e o
+  # preço da capa comum não aparecia. `url` é a do Kindle, ASIN B0D85P7GNN, tirado
+  # do Goodreads e não conferido na Amazon BR — a loja não cedeu ao `curl`.
+  # LIMITE DE VERIFICAÇÃO: sumário não conferido, por isso não há fatiamento por
+  # capítulo.
+  - id: rec:engenharia/mcclure-discovered-not-designed
+    etapa: etapa:engenharia/projetar-ou-descobrir
+    titulo: "Discovered, Not Designed: Building Things in the Age of Complexity (Sean McClure)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 87
+    duracao_min: 720
+    url: https://www.amazon.com.br/dp/B0D85P7GNN
+    obra: mcclure-discovered-not-designed
+    disponivel: true
+    verificado_em: 2026-11-28
+
   # --- etapa:engenharia/decomposicao-de-sistemas ---------------------------
   - id: rec:engenharia/partes-dificeis-decomposicao
     etapa: etapa:engenharia/decomposicao-de-sistemas

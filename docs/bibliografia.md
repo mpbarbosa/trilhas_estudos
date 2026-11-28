@@ -339,6 +339,20 @@ python3 -c 'import json,pathlib;d=json.load(open("catalogo.lock.json"));b=pathli
 - **Citada por** — `rec:engenharia/partes-dificeis-trade-off`,
   `rec:engenharia/partes-dificeis-decomposicao`, `rec:engenharia/partes-dificeis-dados`
 
+### Discovered, Not Designed: Building Things in the Age of Complexity
+
+- **Autoria** — Sean McClure
+- **Edição** — publicação independente; brochura 24/06/2024, capa dura 26/06/2024,
+  334 p.; Kindle 26/06/2024; en
+- **Identificadores** — ISBN-13 979-8-3293-5460-7 (brochura) · ISBN-13
+  979-8-3295-6861-5 (capa dura) · ASIN `B0D85P7GNN` (Kindle). Prefixo 979, sem
+  ISBN-10. A Booktopia lista outra capa dura, ISBN-13 978-1-0689-4402-4, não
+  conciliada com estas.
+- **Amazon** — https://www.amazon.com.br/dp/B0D85P7GNN (Kindle; ASIN do Goodreads,
+  página não aberta). Na página vista pelo estudante em 2026-11-28: Kindle
+  R$ 86,70, capa dura R$ 155,11, nota 4,8 em 26 avaliações.
+- **Citada por** — `rec:engenharia/mcclure-discovered-not-designed`
+
 ### Effective DevOps: Building a Culture of Collaboration, Affinity, and Tooling at Scale
 
 - **Autoria** — Jennifer Davis, Ryn Daniels
