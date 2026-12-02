@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 82,
-  "gerado_em": "2026-11-28T14:05:13+00:00",
-  "hash": "sha256:baab033fce1c247255487ea69c743a2804a8e2d689750a7c13455a1a5a90dd40",
+  "catalogo_versao": 83,
+  "gerado_em": "2026-12-02T17:28:42+00:00",
+  "hash": "sha256:891855db47d061a73fe28b441e2303ec1bc0bc0ea105f2fc60ce42a85f29ddc4",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -323,6 +323,14 @@
       "status": "ativo",
       "verificacao": "Sobre um esquema dado, apontar as chaves candidatas e justificar a escolha da primária, e dizer, para três operações de escrita propostas, qual regra de integridade cada uma viola e qual ação referencial a resolveria.",
       "descricao": "Relação como conjunto de tuplas sobre domínios — não como arquivo com linhas: chave candidata, primária e estrangeira, as regras de integridade de entidade e referencial, e o que o valor nulo faz com cada uma delas.\n"
+    },
+    {
+      "id": "comp:dados/otimizacao-numerica",
+      "titulo": "Otimização numérica",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Diante de três problemas dados — um diferenciável e sem restrição, um com restrições lineares e um cuja função só se avalia por simulação cara —, escolher um método para cada, justificar a escolha pela informação disponível sobre a função, implementar um deles e explicar, pela trajetória das iterações, por que ele converge, oscila ou para num mínimo local.",
+      "descricao": "Escolher e diagnosticar um método de otimização pelo que se sabe da função objetivo: se há gradiente, se é barata de avaliar, se há restrição, se é convexa. Descida local, métodos de primeira e segunda ordem, métodos diretos, estocásticos e populacionais, restrições e dualidade, programação linear e quadrática, e otimização com modelo substituto quando cada avaliação custa caro.\n"
     },
     {
       "id": "comp:dados/projeto-de-esquema",
@@ -2770,6 +2778,28 @@
         },
         {
           "competencia": "comp:programacao/python-dados",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:dados/otimizacao-numerica",
+      "titulo": "Otimização numérica — escolher o método pelo que se sabe da função",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 2400,
+      "descricao": "Da descida local ao modelo substituto: gradiente, métodos de primeira e segunda ordem, métodos diretos, estocásticos e populacionais, restrições, dualidade, programação linear e quadrática. O corte é a escolha do método pela informação disponível sobre a função, não a demonstração de convergência. Ramo opcional.\n",
+      "trilha": "trilha:dados/analise-de-dados-com-python",
+      "opcional": true,
+      "requires": [
+        {
+          "competencia": "comp:dados/matematica-para-dados",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:dados/otimizacao-numerica",
           "nivel_resultante": "intermediario"
         }
       ]
@@ -8556,6 +8586,7 @@
         "etapa:dados/estatistica-aplicada",
         "etapa:dados/enquadramento-de-problema",
         "etapa:dados/modelagem-preditiva-inicial",
+        "etapa:dados/otimizacao-numerica",
         "etapa:dados/projeto-analise-ponta-a-ponta"
       ],
       "etapas_referenciadas": [
@@ -10685,6 +10716,21 @@
       "disponivel": true,
       "obra": "kline-calculus",
       "verificado_em": "2026-10-08"
+    },
+    {
+      "id": "rec:dados/kochenderfer-algorithms-for-optimization",
+      "titulo": "Algorithms for Optimization, 2ª ed. (Mykel J. Kochenderfer & Tim A. Wheeler) — PDF aberto dos autores",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:dados/otimizacao-numerica",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 2400,
+      "url": "https://algorithmsbook.com/optimization/",
+      "disponivel": true,
+      "obra": "kochenderfer-wheeler-algorithms-for-optimization",
+      "verificado_em": "2026-12-02"
     },
     {
       "id": "rec:dados/lakens-inferencias-estatisticas",

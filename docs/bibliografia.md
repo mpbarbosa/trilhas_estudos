@@ -157,6 +157,22 @@ python3 -c 'import json,pathlib;d=json.load(open("catalogo.lock.json"));b=pathli
   cálculo que a mesma etapa pede (derivada, gradiente, otimização). O comentário em
   `catalogo/recursos/dados.yaml` registra o limite.
 
+### Algorithms for Optimization
+
+- **Autoria** — Mykel J. Kochenderfer, Tim A. Wheeler
+- **Edição** — 2ª ed., MIT Press, 05/01/2027 (pré-venda em 2026-12-02), 634 p., en-US.
+  A 1ª edição é de 2019; a 2ª acrescenta dualidade, programação quadrática e
+  programação convexa disciplinada
+- **Identificadores** — ISBN-13 978-0-262-05816-2 (capa dura) · ISBN-13
+  978-0-262-05818-6 (e-book)
+- **Amazon** — página de produto não confirmada; pré-venda na editora em
+  https://mitpress.mit.edu/9780262058162/algorithms-for-optimization/ (US$ 115,00 a
+  capa dura, segundo a Penguin Random House)
+- **Acesso aberto** — https://algorithmsbook.com/optimization/files/optimization.pdf
+  (2ª ed., CC BY-NC-ND, publicado pelos autores; a 1ª ed. fica em
+  `files/optimization-1e.pdf`)
+- **Citada por** — `rec:dados/kochenderfer-algorithms-for-optimization`
+
 ### An Introduction to Database Systems, vol. I
 
 - **Autoria** — C. J. Date

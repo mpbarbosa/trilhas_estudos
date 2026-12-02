@@ -252,3 +252,20 @@ competencias:
       se sustenta, relatando intervalo da diferença e tamanho de efeito, e demonstrar
       numericamente por que o teste t ingênuo sobre as dobras subestima a variância —
       nomeando a dependência que a correção trata.
+
+  - id: comp:dados/otimizacao-numerica
+    titulo: Otimização numérica
+    rev: 1
+    status: ativo
+    descricao: >
+      Escolher e diagnosticar um método de otimização pelo que se sabe da função
+      objetivo: se há gradiente, se é barata de avaliar, se há restrição, se é convexa.
+      Descida local, métodos de primeira e segunda ordem, métodos diretos, estocásticos
+      e populacionais, restrições e dualidade, programação linear e quadrática, e
+      otimização com modelo substituto quando cada avaliação custa caro.
+    verificacao: >
+      Diante de três problemas dados — um diferenciável e sem restrição, um com
+      restrições lineares e um cuja função só se avalia por simulação cara —, escolher
+      um método para cada, justificar a escolha pela informação disponível sobre a
+      função, implementar um deles e explicar, pela trajetória das iterações, por que
+      ele converge, oscila ou para num mínimo local.
