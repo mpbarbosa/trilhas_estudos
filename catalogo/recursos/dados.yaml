@@ -189,6 +189,28 @@ recursos:
     disponivel: true
     verificado_em: 2026-10-17
 
+  # --- etapa:dados/otimizacao-numerica ------------------------------------
+  # *Algorithms for Optimization*, 2ª ed. (Mykel J. Kochenderfer & Tim A. Wheeler,
+  # MIT Press, 634 p., en). O impresso sai em 2027-01-05 (pré-venda); o PDF completo
+  # da 2ª edição já está publicado pelos autores sob CC BY-NC-ND, por isso
+  # `custo: 0` e `disponivel: true`. Inteiro numa fatia só, mas com `obra` declarada,
+  # por ser exemplar que também se compra (ADR-0020). Os 24 capítulos cobrem a etapa
+  # inteira — sumário conferido na página dos autores em 2026-12-02. As implementações
+  # são em Julia, não em Python: lê-se o algoritmo, não se copia o código.
+  - id: rec:dados/kochenderfer-algorithms-for-optimization
+    etapa: etapa:dados/otimizacao-numerica
+    titulo: "Algorithms for Optimization, 2ª ed. (Mykel J. Kochenderfer & Tim A. Wheeler) — PDF aberto dos autores"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 2400
+    url: https://algorithmsbook.com/optimization/
+    obra: kochenderfer-wheeler-algorithms-for-optimization
+    disponivel: true
+    verificado_em: 2026-12-02
+
   # --- etapa:dados/estatistica-aplicada ------------------------------------
   - id: rec:dados/think-stats
     etapa: etapa:dados/estatistica-aplicada

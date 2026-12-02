@@ -147,6 +147,28 @@ trilha:
         - competencia: comp:dados/modelagem-preditiva
           nivel_resultante: iniciante
 
+    # Contraponto ao "na medida do método" de matematica-para-dados: lá a otimização
+    # é o gradiente que o método usa; aqui ela é o objeto de estudo — como escolher o
+    # método pelo que se sabe da função. Opcional e fora do objetivo da trilha, como a
+    # modelagem preditiva: aprofundamento do caminho do fundamento, não da análise.
+    - id: etapa:dados/otimizacao-numerica
+      titulo: Otimização numérica — escolher o método pelo que se sabe da função
+      rev: 1
+      status: ativo
+      descricao: >
+        Da descida local ao modelo substituto: gradiente, métodos de primeira e segunda
+        ordem, métodos diretos, estocásticos e populacionais, restrições, dualidade,
+        programação linear e quadrática. O corte é a escolha do método pela informação
+        disponível sobre a função, não a demonstração de convergência. Ramo opcional.
+      esforco_estimado_min: 2400
+      opcional: true          # aprofundamento: o objetivo da trilha é análise, não otimização
+      requires:
+        - competencia: comp:dados/matematica-para-dados
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:dados/otimizacao-numerica
+          nivel_resultante: intermediario
+
     - id: etapa:dados/projeto-analise-ponta-a-ponta
       titulo: Projeto — análise ponta a ponta sobre dado real e sujo
       rev: 1
