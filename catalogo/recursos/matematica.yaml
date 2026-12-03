@@ -307,3 +307,381 @@ recursos:
     url: https://www.amazon.com.br/s?k=Programando+em+Pascal+XSC
     disponivel: true
     verificado_em: 2026-11-11
+
+  # =========================================================================
+  # trilha:matematica/prova-formalizada-em-lean — dois livros abertos, em inglês.
+  #
+  #   obra: theorem-proving-in-lean-4 — Jeremy Avigad, Leonardo de Moura, Soonho Kong e
+  #     Sebastian Ullrich, *Theorem Proving in Lean 4*
+  #     (https://lean-lang.org/theorem_proving_in_lean4/). Gratuito. A abertura declara
+  #     que esta versão supõe o Lean 4.33.0 — é a defasagem a vigiar: o livro acompanha
+  #     a linguagem, e `verificado_em` é a data em que a versão declarada foi lida.
+  #     ATENÇÃO, para quem for revisar: esta mesma `obra` tem **outra** fatia fora desta
+  #     área, em catalogo/recursos/programacao.yaml
+  #     (rec:programacao/theorem-proving-in-lean-4), que entra inteira como via de
+  #     consulta na etapa de projeto da trilha de programação funcional em Lean. As duas
+  #     coisas convivem: fatia atende etapa, e `custo` é o mesmo (0) em todas as fatias
+  #     da obra, como a validação 12 exige.
+  #
+  #   obra: avigad-massot-mathematics-in-lean — Jeremy Avigad e Patrick Massot,
+  #     *Mathematics in Lean* (https://leanprover-community.github.io/mathematics_in_lean/).
+  #     Gratuito, texto sob CC BY 4.0, copyright 2020–2025; a página se identifica como
+  #     "v4.34.0 documentation". Os exercícios moram num repositório próprio
+  #     (github.com/leanprover-community/mathematics_in_lean), que é como o livro é
+  #     feito para ser cursado — por isso a fatia de cada capítulo é de leitura **com**
+  #     exercício, e o `duracao_min` conta os dois.
+  #
+  # Nenhum dos dois tem tradução para o português: é a mesma lacuna da trilha de
+  # programação funcional em Lean, e está registrada de propósito.
+  # =========================================================================
+
+  # --- etapa:matematica/lean-teoria-de-tipos-dependentes -------------------
+  - id: rec:matematica/tpil-teoria-de-tipos-dependentes
+    etapa: etapa:matematica/lean-teoria-de-tipos-dependentes
+    titulo: "Theorem Proving in Lean 4 — caps. 1 e 2, Introduction e Dependent Type Theory"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 420
+    url: https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/lean-proposicoes-e-provas --------------------------
+  - id: rec:matematica/tpil-proposicoes-e-provas
+    etapa: etapa:matematica/lean-proposicoes-e-provas
+    titulo: "Theorem Proving in Lean 4 — cap. 3, Propositions and Proofs"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 480
+    url: https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/lean-quantificadores-e-igualdade -------------------
+  - id: rec:matematica/tpil-quantificadores-e-igualdade
+    etapa: etapa:matematica/lean-quantificadores-e-igualdade
+    titulo: "Theorem Proving in Lean 4 — cap. 4, Quantifiers and Equality"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 480
+    url: https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/lean-taticas-e-interacao ---------------------------
+  - id: rec:matematica/tpil-taticas
+    etapa: etapa:matematica/lean-taticas-e-interacao
+    titulo: "Theorem Proving in Lean 4 — cap. 5, Tactics"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 360
+    url: https://lean-lang.org/theorem_proving_in_lean4/Tactics/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/tpil-interacao-com-o-lean
+    etapa: etapa:matematica/lean-taticas-e-interacao
+    titulo: "Theorem Proving in Lean 4 — cap. 6, Interacting with Lean"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 240
+    url: https://lean-lang.org/theorem_proving_in_lean4/Interacting-with-Lean/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/lean-tipos-indutivos-e-recursao --------------------
+  - id: rec:matematica/tpil-tipos-indutivos
+    etapa: etapa:matematica/lean-tipos-indutivos-e-recursao
+    titulo: "Theorem Proving in Lean 4 — cap. 7, Inductive Types"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 360
+    url: https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/tpil-inducao-e-recursao
+    etapa: etapa:matematica/lean-tipos-indutivos-e-recursao
+    titulo: "Theorem Proving in Lean 4 — cap. 8, Induction and Recursion"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 300
+    url: https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/lean-estruturas-registros-e-classes ----------------
+  - id: rec:matematica/tpil-estruturas-e-registros
+    etapa: etapa:matematica/lean-estruturas-registros-e-classes
+    titulo: "Theorem Proving in Lean 4 — cap. 9, Structures and Records"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 240
+    url: https://lean-lang.org/theorem_proving_in_lean4/Structures-and-Records/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/tpil-classes-de-tipo
+    etapa: etapa:matematica/lean-estruturas-registros-e-classes
+    titulo: "Theorem Proving in Lean 4 — cap. 10, Type Classes"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 300
+    url: https://lean-lang.org/theorem_proving_in_lean4/Type-Classes/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/lean-conversao-e-axiomas ---------------------------
+  - id: rec:matematica/tpil-modo-de-conversao
+    etapa: etapa:matematica/lean-conversao-e-axiomas
+    titulo: "Theorem Proving in Lean 4 — cap. 11, The Conversion Tactic Mode"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 180
+    url: https://lean-lang.org/theorem_proving_in_lean4/The-Conversion-Tactic-Mode/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/tpil-axiomas-e-computacao
+    etapa: etapa:matematica/lean-conversao-e-axiomas
+    titulo: "Theorem Proving in Lean 4 — cap. 12, Axioms and Computation"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 240
+    url: https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/mathlib-calculo-e-logica-na-pratica ----------------
+  - id: rec:matematica/mil-basicos
+    etapa: etapa:matematica/mathlib-calculo-e-logica-na-pratica
+    titulo: "Mathematics in Lean (Avigad & Massot) — cap. 2, Basics: calcular, identidades em estrutura algébrica, usar teoremas e lemas, `apply` e `rw`"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 420
+    url: https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-logica
+    etapa: etapa:matematica/mathlib-calculo-e-logica-na-pratica
+    titulo: "Mathematics in Lean — cap. 3, Logic: implicação e universal, existencial, negação, conjunção e equivalência, disjunção, sequências e convergência"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 360
+    url: https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica -------------
+  - id: rec:matematica/mil-conjuntos-e-funcoes
+    etapa: etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica
+    titulo: "Mathematics in Lean — cap. 4, Sets and Functions: conjuntos, funções e o teorema de Schröder-Bernstein"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 300
+    url: https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-teoria-elementar-dos-numeros
+    etapa: etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica
+    titulo: "Mathematics in Lean — cap. 5, Elementary Number Theory: raízes irracionais, indução e recursão, infinitude dos primos"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 240
+    url: https://leanprover-community.github.io/mathematics_in_lean/C05_Elementary_Number_Theory.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-matematica-discreta
+    etapa: etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica
+    titulo: "Mathematics in Lean — cap. 6, Discrete Mathematics: `Finset` e `Fintype`, argumentos de contagem, tipos definidos indutivamente"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 240
+    url: https://leanprover-community.github.io/mathematics_in_lean/C06_Discrete_Mathematics.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/mathlib-estruturas-hierarquias-e-algebra -----------
+  - id: rec:matematica/mil-estruturas
+    etapa: etapa:matematica/mathlib-estruturas-hierarquias-e-algebra
+    titulo: "Mathematics in Lean — cap. 7, Structures: definir estruturas, estruturas algébricas e a construção dos inteiros de Gauss"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 300
+    url: https://leanprover-community.github.io/mathematics_in_lean/C07_Structures.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-hierarquias
+    etapa: etapa:matematica/mathlib-estruturas-hierarquias-e-algebra
+    titulo: "Mathematics in Lean — cap. 8, Hierarchies: a hierarquia de classes, morfismos e subobjetos"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 240
+    url: https://leanprover-community.github.io/mathematics_in_lean/C08_Hierarchies.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-grupos-e-aneis
+    etapa: etapa:matematica/mathlib-estruturas-hierarquias-e-algebra
+    titulo: "Mathematics in Lean — cap. 9, Groups and Rings: monoides e grupos, anéis"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 180
+    url: https://leanprover-community.github.io/mathematics_in_lean/C09_Groups_and_Rings.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-algebra-linear
+    etapa: etapa:matematica/mathlib-estruturas-hierarquias-e-algebra
+    titulo: "Mathematics in Lean — cap. 10, Linear algebra: espaços vetoriais e aplicações lineares, subespaços e quocientes, endomorfismos, matrizes, bases e dimensão"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 300
+    url: https://leanprover-community.github.io/mathematics_in_lean/C10_Linear_Algebra.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/mathlib-topologia-calculo-e-medida -----------------
+  - id: rec:matematica/mil-topologia
+    etapa: etapa:matematica/mathlib-topologia-calculo-e-medida
+    titulo: "Mathematics in Lean — cap. 11, Topology: filtros, espaços métricos, espaços topológicos"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 360
+    url: https://leanprover-community.github.io/mathematics_in_lean/C11_Topology.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-calculo-diferencial
+    etapa: etapa:matematica/mathlib-topologia-calculo-e-medida
+    titulo: "Mathematics in Lean — cap. 12, Differential Calculus: cálculo diferencial elementar e em espaços normados"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 240
+    url: https://leanprover-community.github.io/mathematics_in_lean/C12_Differential_Calculus.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:matematica/mil-integracao-e-medida
+    etapa: etapa:matematica/mathlib-topologia-calculo-e-medida
+    titulo: "Mathematics in Lean — cap. 13, Integration and Measure Theory: integração elementar, teoria da medida, integração"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en
+    custo: 0
+    obra: avigad-massot-mathematics-in-lean
+    duracao_min: 300
+    url: https://leanprover-community.github.io/mathematics_in_lean/C13_Integration_and_Measure_Theory.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:matematica/lean-projeto-formalizacao-propria ------------------
+  # O repositório de exercícios do *Mathematics in Lean* é o esqueleto de projeto que o
+  # livro pressupõe: `lake` configurado com o Mathlib como dependência, que é o trabalho
+  # de preparação que sobra quando se quer formalizar algo próprio. Não é fatia de livro:
+  # é o projeto, e por isso `formato: projeto` e `obra` ausente.
+  - id: rec:matematica/mil-repositorio-de-projeto
+    etapa: etapa:matematica/lean-projeto-formalizacao-propria
+    titulo: "mathematics_in_lean — repositório de exercícios, usado como esqueleto de projeto com o Mathlib por dependência"
+    rev: 1
+    status: ativo
+    formato: projeto
+    idioma: en
+    custo: 0
+    duracao_min: 1200
+    url: https://github.com/leanprover-community/mathematics_in_lean
+    disponivel: true
+    verificado_em: 2026-12-03

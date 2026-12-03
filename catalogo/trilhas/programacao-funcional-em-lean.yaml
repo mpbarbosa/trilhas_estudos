@@ -1,0 +1,350 @@
+# Trilha nascida de um exemplar aberto: *Functional Programming in Lean*, de David
+# Thrane Christiansen (Copyright Microsoft Corporation 2023 e Lean FRO, LLC 2023–2026),
+# publicado em https://lean-lang.org/functional_programming_in_lean/. O livro se
+# declara "a free book on using Lean as a programming language" e diz que todos os
+# exemplos de código são testados com a versão 4.33.0 do Lean — conferido na página de
+# abertura em 2026-12-03.
+#
+# O fatiamento sai do sumário do próprio livro, capítulo por capítulo: 1. Getting to
+# Know Lean, 2. Hello, World!, Interlude: Propositions, Proofs, and Indexing,
+# 3. Overloading and Type Classes, 4. Monads, 5. Functors, Applicative Functors, and
+# Monads, 6. Monad Transformers, 7. Programming with Dependent Types, Interlude:
+# Tactics, Induction, and Proofs, 8. Programming, Proving, and Performance,
+# 9. Next Steps. São onze etapas: as dez do material e uma décima primeira de projeto,
+# que o livro **não** traz — ele termina em indicações de leitura — e que existe aqui
+# porque o objetivo declarado é escrever programa, não ter lido.
+#
+# LIMITE DE VERIFICAÇÃO: os títulos de capítulo e as subseções de cada um foram lidos
+# nas páginas do livro em 2026-12-03 (índice, as onze páginas de capítulo e a de
+# "Next Steps"). As `descricao` de etapa resumem essas subseções. O que **não** foi
+# conferido: o texto interno de cada subseção, e portanto os `duracao_min` são
+# estimativa por quantidade de subseções e por densidade do assunto, não medição. Os
+# recursos da etapa de projeto (manual da linguagem, *Theorem Proving in Lean 4*,
+# *Metaprogramming in Lean 4*) são os que o próprio cap. 9 indica, e tiveram só a URL
+# conferida (HTTP 200), não o conteúdo.
+#
+# Por que trilha nova e não fatia de casa existente. O catálogo não tinha nada de
+# programação funcional: `scripts/onde-cabe.sh lean` e `onde-cabe.sh "functional
+# programming"` não casaram linha nenhuma, no snapshot nem no YAML de autoria.
+# As três vizinhas possíveis têm outro objetivo e ficam onde estão:
+# trilha:matematica/prova-e-calculo é demonstração em papel; trilha:web/typescript-
+# sistema-de-tipos é tipo que o compilador confere sobre JavaScript, sem tipo que
+# dependa de valor nem prova; trilha:programacao/compiladores estuda quem *implementa*
+# verificação de tipos, não quem programa com ela. A relação com as duas primeiras está
+# declarada em `relacionadas` (ADR-0022).
+#
+# Por que `requires: []` na primeira etapa, e nenhuma `etapas_referenciadas`. O livro
+# pressupõe experiência em alguma linguagem — na introdução ele compara com Python,
+# Haskell e JavaScript —, mas não pressupõe nenhuma em particular, e exigir aqui
+# comp:programacao/programacao-de-sistemas ou a trilha de C arrastaria cascata de
+# pré-requisito que a validação 6 cobra a partir de perfil vazio, pela mesma razão
+# registrada em catalogo/trilhas/typescript-sistema-de-tipos.yaml. O esforço declarado
+# na etapa 1 é de quem parte do zero em programação funcional.
+versao_schema: 1
+trilha:
+  id: trilha:programacao/programacao-funcional-em-lean
+  titulo: Programação funcional em Lean — da expressão avaliada ao programa provado
+  rev: 1
+  status: ativo
+  objetivo_declarado:
+    - competencia: comp:programacao/programacao-funcional-pura
+      nivel: avancado
+    - competencia: comp:programacao/monadas-e-transformadores
+      nivel: avancado
+    - competencia: comp:programacao/tipos-dependentes
+      nivel: avancado
+    - competencia: comp:programacao/prova-interativa-em-tatica
+      nivel: avancado
+    - competencia: comp:programacao/projeto-funcional-com-efeito
+      nivel: avancado
+    - competencia: comp:programacao/sobrecarga-por-classe-de-tipo
+      nivel: intermediario
+    - competencia: comp:programacao/desempenho-em-linguagem-funcional
+      nivel: intermediario
+
+  relacionadas:
+    - trilha: trilha:matematica/prova-e-calculo
+      nota: >
+        As duas provam, e a diferença é quem confere. Na trilha de matemática a prova é
+        escrita para um leitor humano e vale pelo argumento; aqui ela é um valor cujo
+        tipo o compilador aceita ou recusa, e serve de pré-condição para o programa
+        rodar sem conferência em tempo de execução. Quem vem de lá já tem indução e
+        quantificador; o que muda é a exigência de que nenhum passo fique implícito.
+    - trilha: trilha:web/typescript-sistema-de-tipos
+      nota: >
+        TypeScript e Lean põem o tipo no centro, mas o selo entre tipo e programa só
+        se rompe de um lado. Lá o tipo é apagado antes de rodar e descreve valor de
+        JavaScript; aqui o tipo contém programa, depende de valor e é computado na
+        compilação. Quem cursou a trilha de TypeScript reconhece união discriminada e
+        estreitamento na família indexada — e descobre o que falta a eles: a prova.
+
+  # A espinha é a do livro, e o grafo é quase uma corrente: cada capítulo supõe o
+  # anterior. Duas aberturas em leque: depois do cap. 2 pode-se seguir para o interlúdio
+  # de proposições ou para as classes de tipo (que precisam dele só por causa de 3.4,
+  # índice de vetor), e depois do cap. 6 a trilha se divide entre tipos dependentes
+  # (cap. 7) e o segundo interlúdio, que se reencontram no cap. 8.
+  etapas:
+    # --- 1. Getting to Know Lean --------------------------------------------
+    - id: etapa:programacao/lean-expressao-tipo-e-dado
+      titulo: Conhecer o Lean — expressão avaliada, tipo, definição e tipo de dado
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 1 inteiro, que é o ambiente e a linguagem antes de qualquer programa:
+        avaliar expressão com `#eval`, pedir tipo com `#check`, definição de função,
+        estrutura, tipo de dado com construtores e casamento de padrão, polimorfismo, e
+        caractere, cadeia e fatia. A prática que o livro põe antes do "Hello, world!" é
+        outra: em vez de REPL, o editor responde dentro do texto do programa, e o aluno
+        aprende lendo a mensagem que o servidor de linguagem devolve enquanto escreve.
+      esforco_estimado_min: 780
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_resultante: iniciante
+
+    # --- 2. Hello, World! ----------------------------------------------------
+    - id: etapa:programacao/lean-programa-no-mundo
+      titulo: Hello, World! — a ação como valor, o projeto compilado e o `cat` reescrito
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 2: sair do editor e produzir executável. Rodar um programa, o passo a
+        passo de como a ação de entrada e saída é um *valor* que descreve o efeito em
+        vez de executá-lo, iniciar um projeto com o `lake`, e o exemplo trabalhado do
+        capítulo — uma reimplementação do `cat` que lê arquivos nomeados ou a entrada
+        padrão e reporta o que não abriu.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:programacao/projeto-funcional-com-efeito
+          nivel_resultante: iniciante
+
+    # --- Interlúdio 1 --------------------------------------------------------
+    - id: etapa:programacao/lean-proposicao-prova-e-indexacao
+      titulo: Interlúdio — proposição, prova e o índice que exige evidência
+      rev: 1
+      status: ativo
+      descricao: >
+        O primeiro interlúdio, que é onde a prova entra por necessidade de programador,
+        não de matemático: proposição e prova, as primeiras táticas, os conectivos
+        lógicos, a evidência passada como argumento de função, e o acesso a lista sem
+        evidência — a operação que devolve opção porque não há prova de que o índice
+        está dentro. Fecha com a leitura das mensagens de erro que esse trecho produz, e
+        com os exercícios do capítulo.
+      esforco_estimado_min: 420
+      opcional: false
+      requires:
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_resultante: iniciante
+
+    # --- 3. Overloading and Type Classes -------------------------------------
+    - id: etapa:programacao/lean-classes-de-tipo
+      titulo: Sobrecarga e classes de tipo — do número positivo à coerção
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 3, que começa pelo problema que a sobrecarga de função não resolve: uma
+        função polimórfica não consegue restringir o parâmetro de tipo aos tipos que têm
+        a implementação. A espinha é a do livro — o tipo dos números positivos, classe
+        de tipo e polimorfismo, controle da busca de instância, vetor e indexação,
+        classes padrão e coerção.
+      esforco_estimado_min: 660
+      opcional: false
+      requires:
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_minimo: iniciante
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:programacao/sobrecarga-por-classe-de-tipo
+          nivel_resultante: intermediario
+
+    # --- 4. Monads -----------------------------------------------------------
+    - id: etapa:programacao/lean-monadas
+      titulo: Mônadas — uma API para muitas aplicações, e a notação `do`
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 4, que chega à mônada pelo que ela unifica: a cadeia de verificações de
+        nulo, a propagação de erro e o registro de log, três conveniências que em outras
+        linguagens o projetista tem de antecipar uma por uma. A classe `Monad`, o exemplo
+        da aritmética em mônadas, a notação `do` como açúcar para o encadeamento, e a
+        mônada `IO` relida como instância do mesmo contrato.
+      esforco_estimado_min: 600
+      opcional: false
+      requires:
+        - competencia: comp:programacao/sobrecarga-por-classe-de-tipo
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/projeto-funcional-com-efeito
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:programacao/monadas-e-transformadores
+          nivel_resultante: iniciante
+
+    # --- 5. Functors, Applicative Functors, and Monads -----------------------
+    - id: etapa:programacao/lean-funtor-aplicativo-e-contrato
+      titulo: Funtor, aplicativo e mônada — o contrato de cada um e os universos
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 5 desfaz a leitura fácil de que funtor é recipiente e mônada é efeito: o
+        mesmo tipo opcional é as duas coisas, e a diferença está em qual perspectiva o
+        programa usa. Estrutura e herança, funtor aplicativo, o contrato que uma
+        instância tem de satisfazer, a classe de alternativa com falha e escolha, os
+        universos de tipos, e as definições completas das três classes como elas
+        realmente são na biblioteca.
+      esforco_estimado_min: 600
+      opcional: false
+      requires:
+        - competencia: comp:programacao/monadas-e-transformadores
+          nivel_minimo: iniciante
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:programacao/monadas-e-transformadores
+          nivel_resultante: intermediario
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_resultante: intermediario
+
+    # --- 6. Monad Transformers -----------------------------------------------
+    - id: etapa:programacao/lean-transformadores-de-monada
+      titulo: Transformadores de mônada — o kit de construção e a ordem da pilha
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 6: em vez de escrever à mão cada mônada com seus efeitos, acrescentar um
+        efeito a uma mônada existente. Combinar `IO` e leitor, o kit de construção de
+        mônadas, a ordenação dos transformadores — duas pilhas com os mesmos
+        componentes dão resultados diferentes —, e os recursos adicionais da notação
+        `do`. É aqui que a forma de aplicação que o capítulo descreve fica inteira:
+        núcleo puro testável, mônada na borda.
+      esforco_estimado_min: 540
+      opcional: false
+      requires:
+        - competencia: comp:programacao/monadas-e-transformadores
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:programacao/monadas-e-transformadores
+          nivel_resultante: avancado
+        - competencia: comp:programacao/projeto-funcional-com-efeito
+          nivel_resultante: intermediario
+
+    # --- 7. Programming with Dependent Types ---------------------------------
+    - id: etapa:programacao/lean-tipos-dependentes
+      titulo: Programar com tipos dependentes — família indexada, universo e consulta tipada
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 7, que derruba o selo entre o mundo dos tipos e o dos programas: em Lean
+        programa computa tipo e tipo contém programa. Família indexada por valor, o
+        padrão de projeto do universo de códigos com intérprete, o exemplo trabalhado
+        das consultas tipadas — um esquema de banco em que a consulta malformada não
+        compila —, índice contra parâmetro e nível de universo, e a seção que o livro
+        reserva para as armadilhas: tipo que não reduz e erro ilegível.
+      esforco_estimado_min: 720
+      opcional: false
+      requires:
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/sobrecarga-por-classe-de-tipo
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:programacao/tipos-dependentes
+          nivel_resultante: intermediario
+
+    # --- Interlúdio 2 --------------------------------------------------------
+    - id: etapa:programacao/lean-tatica-inducao-e-prova
+      titulo: Interlúdio — tática, indução e a prova jogada em poucos golpes
+      rev: 1
+      status: ativo
+      descricao: >
+        O segundo interlúdio, sobre provar de verdade: a nota do autor sobre prova e
+        interface — a prova se escreve conversando com o objetivo que o editor exibe —,
+        recursão e indução como a mesma forma, a tática de indução, o "tactic golf" que
+        reduz a prova escrita, indução sobre outros tipos de dados e a tática `grind`.
+        Termina nos exercícios do capítulo, que é onde se descobre se a tática foi
+        entendida ou copiada.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: iniciante
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_resultante: intermediario
+
+    # --- 8. Programming, Proving, and Performance ----------------------------
+    - id: etapa:programacao/lean-desempenho-com-prova
+      titulo: Programação, prova e desempenho — recursão de cauda, vetor mutado e equivalência
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 8, o mais longo, em que as duas metades do livro se encontram: programa
+        rápido exige prova. Recursão de cauda com acumulador, a prova de que a versão
+        rápida equivale à clara, vetor e terminação de laço que o compilador não
+        presume, mais desigualdades, números limitados, a ordenação por inserção com
+        mutação do vetor no lugar, e os tipos especiais cuja representação em tempo de
+        execução não é a que a definição sugere.
+      esforco_estimado_min: 960
+      opcional: false
+      requires:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/tipos-dependentes
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/monadas-e-transformadores
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_resultante: avancado
+        - competencia: comp:programacao/desempenho-em-linguagem-funcional
+          nivel_resultante: intermediario
+        - competencia: comp:programacao/programacao-funcional-pura
+          nivel_resultante: avancado
+
+    # --- Projeto -------------------------------------------------------------
+    - id: etapa:programacao/lean-projeto-programa-provado
+      titulo: Projeto — um programa Lean com índice provado, efeito na borda e medição
+      rev: 1
+      status: ativo
+      descricao: >
+        A etapa que o livro não tem: ele termina em indicações de leitura, e o objetivo
+        declarado desta trilha é escrever programa. Um projeto próprio, compilado com o
+        `lake` e rodado fora do editor, que leia dado externo, o valide na borda e
+        carregue para dentro uma representação em que o estado inválido não compile —
+        índice limitado por prova, não por conferência em tempo de execução. Fecha-se
+        quando existe a prova de equivalência entre a versão clara e a rápida de pelo
+        menos uma função, com a medição do ganho ao lado. O manual da linguagem,
+        *Theorem Proving in Lean 4* e *Metaprogramming in Lean 4* são as vias que o
+        próprio cap. 9 indica para o que o livro não cobriu.
+      esforco_estimado_min: 1200
+      opcional: false
+      requires:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: avancado
+        - competencia: comp:programacao/tipos-dependentes
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/monadas-e-transformadores
+          nivel_minimo: avancado
+        - competencia: comp:programacao/projeto-funcional-com-efeito
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/desempenho-em-linguagem-funcional
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:programacao/tipos-dependentes
+          nivel_resultante: avancado
+        - competencia: comp:programacao/projeto-funcional-com-efeito
+          nivel_resultante: avancado
+
+  etapas_referenciadas: []

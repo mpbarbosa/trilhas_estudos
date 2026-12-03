@@ -335,3 +335,230 @@ recursos:
     url: https://www.amazon.com.br/dp/8524106395
     disponivel: true
     verificado_em: 2026-11-05
+
+  # =========================================================================
+  # David Thrane Christiansen, *Functional Programming in Lean* — livro gratuito,
+  # publicado em https://lean-lang.org/functional_programming_in_lean/ e com fonte em
+  # https://github.com/leanprover/fp-lean. Uma fatia por etapa de
+  # trilha:programacao/programacao-funcional-em-lean, todas com
+  # `obra: christiansen-fp-in-lean` e `custo: 0` (ADR-0009: a `obra` é a mesma e o
+  # custo é o do exemplar inteiro, que aqui é zero).
+  #
+  # Conferido em 2026-12-03 na página de abertura: "All code samples are tested with
+  # Lean release 4.33.0". Isso é a defasagem a vigiar — o livro acompanha o Lean, e
+  # `verificado_em` é a data em que a versão testada foi lida, não a de publicação.
+  # Nenhum recurso aqui está em português: é a lacuna da trilha, registrada de
+  # propósito.
+  # =========================================================================
+
+  # --- etapa:programacao/lean-expressao-tipo-e-dado -----------------------------
+  - id: rec:programacao/fp-in-lean-conhecer-o-lean
+    etapa: etapa:programacao/lean-expressao-tipo-e-dado
+    titulo: "Functional Programming in Lean (Christiansen) — cap. 1, Getting to Know Lean: expressão, tipo, definição, estrutura, tipo de dado, polimorfismo e cadeias"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 700
+    url: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-programa-no-mundo ---------------------------------
+  - id: rec:programacao/fp-in-lean-hello-world
+    etapa: etapa:programacao/lean-programa-no-mundo
+    titulo: "Functional Programming in Lean — cap. 2, Hello, World!: rodar um programa, passo a passo, iniciar um projeto e o exemplo trabalhado do `cat`"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 420
+    url: https://lean-lang.org/functional_programming_in_lean/Hello___-World___/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-proposicao-prova-e-indexacao ----------------------
+  - id: rec:programacao/fp-in-lean-proposicoes-e-provas
+    etapa: etapa:programacao/lean-proposicao-prova-e-indexacao
+    titulo: "Functional Programming in Lean — Interlude: Propositions, Proofs, and Indexing (proposição, táticas, conectivos, evidência como argumento, indexação sem evidência e exercícios)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 360
+    url: https://lean-lang.org/functional_programming_in_lean/Interlude___-Propositions___-Proofs___-and-Indexing/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-classes-de-tipo -----------------------------------
+  - id: rec:programacao/fp-in-lean-classes-de-tipo
+    etapa: etapa:programacao/lean-classes-de-tipo
+    titulo: "Functional Programming in Lean — cap. 3, Overloading and Type Classes: números positivos, polimorfismo, busca de instância, vetores e indexação, classes padrão e coerções"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 600
+    url: https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-monadas -------------------------------------------
+  - id: rec:programacao/fp-in-lean-monadas
+    etapa: etapa:programacao/lean-monadas
+    titulo: "Functional Programming in Lean — cap. 4, Monads: uma API para muitas aplicações, a classe Monad, aritmética em mônadas, a notação `do` e a mônada IO"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 540
+    url: https://lean-lang.org/functional_programming_in_lean/Monads/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-funtor-aplicativo-e-contrato ----------------------
+  - id: rec:programacao/fp-in-lean-funtor-e-aplicativo
+    etapa: etapa:programacao/lean-funtor-aplicativo-e-contrato
+    titulo: "Functional Programming in Lean — cap. 5, Functors, Applicative Functors, and Monads: estrutura e herança, o contrato do aplicativo, alternativas, universos e as definições completas"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 540
+    url: https://lean-lang.org/functional_programming_in_lean/Functors___-Applicative-Functors___-and-Monads/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-transformadores-de-monada -------------------------
+  - id: rec:programacao/fp-in-lean-transformadores
+    etapa: etapa:programacao/lean-transformadores-de-monada
+    titulo: "Functional Programming in Lean — cap. 6, Monad Transformers: combinar IO e leitor, o kit de construção, a ordem dos transformadores e mais recursos do `do`"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 480
+    url: https://lean-lang.org/functional_programming_in_lean/Monad-Transformers/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-tipos-dependentes ---------------------------------
+  - id: rec:programacao/fp-in-lean-tipos-dependentes
+    etapa: etapa:programacao/lean-tipos-dependentes
+    titulo: "Functional Programming in Lean — cap. 7, Programming with Dependent Types: famílias indexadas, o padrão do universo, consultas tipadas, índice contra parâmetro e as armadilhas"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 660
+    url: https://lean-lang.org/functional_programming_in_lean/Programming-with-Dependent-Types/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-tatica-inducao-e-prova ----------------------------
+  - id: rec:programacao/fp-in-lean-taticas-e-inducao
+    etapa: etapa:programacao/lean-tatica-inducao-e-prova
+    titulo: "Functional Programming in Lean — Interlude: Tactics, Induction, and Proofs (prova e interface, recursão e indução, a tática de indução, tactic golf, outros tipos de dados, a tática grind e exercícios)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 420
+    url: https://lean-lang.org/functional_programming_in_lean/Interlude___-Tactics___-Induction___-and-Proofs/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-desempenho-com-prova ------------------------------
+  - id: rec:programacao/fp-in-lean-desempenho
+    etapa: etapa:programacao/lean-desempenho-com-prova
+    titulo: "Functional Programming in Lean — cap. 8, Programming, Proving, and Performance: recursão de cauda, prova de equivalência, vetores e terminação, desigualdades, números limitados, ordenação por inserção e tipos especiais"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 840
+    url: https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:programacao/lean-projeto-programa-provado --------------------------
+  # Quatro vias para a etapa de projeto: a última fatia do livro (que é a lista de
+  # leituras seguintes do próprio autor) e os três materiais gratuitos que ela indica
+  # para o que o livro não cobre. Os três não são fatias de `christiansen-fp-in-lean`:
+  # são obras próprias, cada uma com seu `obra`, e por isso aparecem como vias
+  # alternativas da mesma etapa — não como partes de um livro só.
+  - id: rec:programacao/fp-in-lean-next-steps
+    etapa: etapa:programacao/lean-projeto-programa-provado
+    titulo: "Functional Programming in Lean — cap. 9, Next Steps: o que o livro não cobriu e onde continuar (aprender Lean, matemática, tipos dependentes em computação)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: christiansen-fp-in-lean
+    duracao_min: 60
+    url: https://lean-lang.org/functional_programming_in_lean/Next-Steps/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:programacao/lean-manual-de-referencia
+    etapa: etapa:programacao/lean-projeto-programa-provado
+    titulo: "The Lean Language Reference — manual da linguagem, consultado durante o projeto"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: lean-language-reference
+    duracao_min: 300
+    url: https://lean-lang.org/doc/reference/latest/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:programacao/theorem-proving-in-lean-4
+    etapa: etapa:programacao/lean-projeto-programa-provado
+    titulo: "Theorem Proving in Lean 4 — tutorial de escrita de provas, para o que o projeto exige além do livro"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: theorem-proving-in-lean-4
+    duracao_min: 600
+    url: https://lean-lang.org/theorem_proving_in_lean4/
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:programacao/metaprogramming-in-lean-4
+    etapa: etapa:programacao/lean-projeto-programa-provado
+    titulo: "Metaprogramming in Lean 4 — notação, macro e tática própria, se o projeto chegar a precisar estender a linguagem"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en
+    custo: 0
+    obra: metaprogramming-in-lean-4
+    duracao_min: 480
+    url: https://leanprover-community.github.io/lean4-metaprogramming-book/
+    disponivel: true
+    verificado_em: 2026-12-03

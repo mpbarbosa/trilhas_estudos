@@ -119,3 +119,116 @@ competencias:
       condicionado devolvendo um vetor de intervalos que comprovadamente contém a
       solução, e comparar com a solução em ponto flutuante comum, dizendo o que a
       versão verificada garante e a outra não.
+
+  # --- Prova formalizada em Lean (trilha:matematica/prova-formalizada-em-lean) ---
+  # Quatro competências, e **uma reusada de propósito**: quem fecha objetivo com tática
+  # exerce comp:programacao/prova-interativa-em-tatica, declarada em
+  # catalogo/competencias/programacao.yaml pela trilha de programação funcional. Não há
+  # segunda competência de tática aqui — seria a mesma coisa com dois nomes, contra a
+  # linguagem única de CONTEXT.md §1. O que estas quatro acrescentam é o que aquela não
+  # cobre: o fundamento em que a prova se apoia, a lógica com quantificador, a biblioteca
+  # matemática como terreno, e a matemática que se formaliza nela.
+  #
+  # Fronteira com comp:programacao/tipos-dependentes, que é vizinha e não a mesma: lá o
+  # tipo dependente é ferramenta de **programação** (família indexada que impede índice
+  # fora dos limites, universo de códigos que tipa consulta); aqui é o **fundamento** do
+  # sistema de prova (Pi e Sigma, universo, igualdade definicional, proposição como tipo,
+  # o que os axiomas acrescentam e o que custam à computação). Uma pessoa pode ter uma
+  # sem a outra nas duas direções.
+  - id: comp:matematica/teoria-de-tipos-como-fundamento
+    titulo: Teoria de tipos dependentes como fundamento — proposição como tipo, indutivo, estrutura e axioma
+    rev: 1
+    status: ativo
+    descricao: >
+      O chão sobre o qual a prova verificada se apoia: tipo como termo e a hierarquia de
+      universos, função dependente e par dependente, redução e igualdade definicional,
+      a correspondência entre proposição e tipo (e entre prova e termo), o tipo indutivo
+      com seus construtores e seu princípio de recursão, a estrutura como indutivo de um
+      construtor, e os axiomas que um assistente de prova pode adotar — escolha,
+      extensionalidade de proposição, irrelevância — com o efeito de cada um sobre a
+      possibilidade de computar.
+    verificacao: >
+      Num assistente de prova baseado em teoria de tipos, escrever o mesmo enunciado nas
+      duas formas e mostrar que são o mesmo objeto: uma função dependente e uma
+      proposição quantificada universalmente. Declarar um tipo indutivo próprio, exibir o
+      princípio de recursão que o sistema gerou para ele e usá-lo para provar uma
+      propriedade de todos os seus habitantes. Por fim, apontar num enunciado em que a
+      igualdade é definicional (fecha por avaliação) e outro em que é proposicional
+      (exige prova), e dizer o que se perde ao provar algo usando o axioma da escolha —
+      por que a definição que dele depende não computa.
+
+  - id: comp:matematica/logica-formalizada
+    titulo: Lógica formalizada — conectivo, quantificador, igualdade e o passo que não se pode omitir
+    rev: 1
+    status: ativo
+    descricao: >
+      Escrever em linguagem formal a matemática que se escrevia em prosa: implicação e
+      quantificador universal, existencial com testemunha, negação e absurdo,
+      conjunção, disjunção e equivalência, igualdade com substituição e reescrita, e a
+      cadeia de cálculo que organiza a demonstração em passos conferíveis. O que muda em
+      relação à prova de papel é a proibição do implícito: nenhum "é claro que" sobrevive.
+    verificacao: >
+      Formalizar três demonstrações que já se saiba fazer em papel — uma com quantificador
+      universal e implicação, uma existencial em que a testemunha tem de ser construída, e
+      uma por contradição — e mostrá-las aceitas pelo verificador, sem `sorry` nem axioma
+      adicional. Apresentar em seguida uma prova de papel sua em que o verificador recusou
+      um passo, dizendo qual hipótese estava implícita e como ela entrou no enunciado
+      formal.
+
+  - id: comp:matematica/formalizacao-em-biblioteca-matematica
+    titulo: Formalização em biblioteca matemática — achar o lema, falar a língua da biblioteca e fechar por automação
+    rev: 1
+    status: ativo
+    descricao: >
+      Trabalhar dentro de uma biblioteca matemática grande em vez de refazê-la: achar o
+      enunciado que já existe (por busca de nome, por padrão de objetivo e pelas táticas
+      que sugerem termo), usar a convenção de nomes como índice, reconhecer a forma em
+      que a biblioteca enuncia conjunto, função, família finita e estrutura, e fechar o
+      que é rotina com as táticas de automação em vez de à mão — sabendo o que cada uma
+      cobre e onde ela para.
+    verificacao: >
+      Dado um objetivo cujo lema já existe na biblioteca, encontrá-lo partindo só do
+      objetivo e fechar a prova com ele, explicando como o nome foi descoberto. Formalizar
+      em seguida um enunciado sobre conjuntos ou funções usando as definições da própria
+      biblioteca (não cópias locais) e um sobre família finita com contagem, e exibir dois
+      objetivos em que a automação falhou: dizer, em cada caso, por que ela não se aplicava
+      e qual passo manual a destravou.
+
+  - id: comp:matematica/estrutura-algebrica-formalizada
+    titulo: Estrutura algébrica formalizada — hierarquia de classes, morfismo e subobjeto
+    rev: 1
+    status: ativo
+    descricao: >
+      Definir e usar estrutura matemática como ela é organizada numa biblioteca de
+      formalização: a estrutura com seus campos e axiomas, a hierarquia em que monoide,
+      grupo e anel se estendem por classes de tipo, a instância que registra um objeto
+      concreto na hierarquia, o morfismo como função que preserva estrutura (e como
+      objeto empacotado), o subobjeto e o quociente, e a álgebra linear nessa forma —
+      espaço vetorial, aplicação linear, base e dimensão.
+    verificacao: >
+      Construir um tipo matemático concreto — os inteiros de Gauss, ou os inteiros módulo
+      n — e registrá-lo na hierarquia da biblioteca provando os axiomas da estrutura que
+      ele satisfaz, de modo que a notação e os lemas gerais passem a valer para ele sem
+      reescrita. Definir um morfismo a partir dele e provar que preserva a operação;
+      exibir um subobjeto e o que torna o quociente bem definido. Explicar, por fim, por
+      que a hierarquia usa classe de tipo em vez de passar a estrutura como argumento, e
+      que problema apareceria no caso de herança múltipla.
+
+  - id: comp:matematica/analise-e-medida-formalizadas
+    titulo: Análise e medida formalizadas — filtro, espaço métrico e topológico, derivada e integral
+    rev: 1
+    status: ativo
+    descricao: >
+      A parte da análise que só fica praticável quando o limite deixa de ser caso a caso:
+      o filtro como linguagem única de convergência e de "eventualmente", espaço métrico e
+      espaço topológico com continuidade e compacidade, a derivada em espaço normado, e a
+      integral com a teoria da medida por baixo — conjunto mensurável, medida e integral
+      de Bochner ou de Lebesgue como a biblioteca as enuncia.
+    verificacao: >
+      Formalizar a convergência de uma sequência e de uma função nos dois dialetos — a
+      definição com épsilon e a formulação por filtro — e provar que coincidem no caso
+      dado, dizendo o que o filtro unificou. Provar uma propriedade de continuidade ou
+      compacidade num espaço métrico usando os lemas da biblioteca, calcular uma derivada
+      em espaço normado pela regra da cadeia formalizada, e enunciar e provar um fato de
+      integração que exija hipótese de mensurabilidade — apontando onde a hipótese entra e
+      o que falha sem ela.

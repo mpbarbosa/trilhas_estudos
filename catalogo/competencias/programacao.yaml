@@ -229,3 +229,138 @@ competencias:
       registro de ativação de uma chamada com dois parâmetros e uma variável local,
       dizendo quem empilha o quê e em que momento, e mostrar como o código gerado
       alcança cada um dos três.
+
+  # --- Programação funcional em Lean (trilha:programacao/programacao-funcional-em-lean)
+  # As competências são de **programação funcional com tipos dependentes**, não de
+  # "saber Lean": a verificação de cada uma se cobra em qualquer linguagem da família
+  # (Lean, Rocq, Idris, Agda), e é o conjunto de etapas que é do livro de Christiansen.
+  # O corte entre elas é o que cada uma deixa o programador *escrever*: dado e função
+  # pura; programa que fala com o mundo; sobrecarga resolvida pelo tipo; efeito
+  # encapsulado em mônada; tipo que depende de valor; prova que o compilador confere;
+  # programa rápido cuja equivalência com o lento está demonstrada.
+  - id: comp:programacao/programacao-funcional-pura
+    titulo: Programação funcional pura — dado imutável, tipo algébrico, casamento de padrão e recursão total
+    rev: 1
+    status: ativo
+    descricao: >
+      Escrever programa como avaliação de expressão, sem mutação nem comando: definição
+      e aplicação de função, estrutura e tipo de dado algébrico com seus construtores,
+      casamento de padrão exaustivo, polimorfismo paramétrico, função de ordem superior,
+      e a recursão estrutural que termina porque consome o argumento.
+    verificacao: >
+      Numa linguagem funcional de avaliação estrita, declarar um tipo algébrico próprio
+      (árvore ou lista) e implementar sobre ele mapeamento, filtragem e dobra sem
+      mutação e sem laço, com casamento de padrão que o compilador aceite como
+      exaustivo. Dado um caso que o compilador recuse por não terminar, dizer qual
+      argumento deixou de diminuir e reescrever a função para que ele diminua.
+
+  - id: comp:programacao/projeto-funcional-com-efeito
+    titulo: Projeto funcional com efeito — a ação como valor, o compilador em lote e o pacote
+    rev: 1
+    status: ativo
+    descricao: >
+      Levar código puro a programa executável: a ação de entrada e saída como *valor*
+      que descreve o efeito em vez de executá-lo, o ponto de entrada que o sistema roda,
+      o compilador em lote e o gerenciador de pacotes e de construção, e a leitura de
+      argumento, entrada padrão e arquivo com tratamento do que falhou.
+    verificacao: >
+      Criar um projeto do zero com o gerenciador de construção da linguagem, compilar um
+      executável e rodá-lo fora do editor. O programa deve reimplementar o `cat` do
+      UNIX: ler os arquivos nomeados na linha de comando, ou a entrada padrão quando não
+      houver nenhum, reportar em erro padrão o arquivo que não abriu e sair com código
+      diferente de zero. Explicar, apontando o tipo, por que o valor devolvido pela
+      função que lê um arquivo não é o conteúdo dele.
+
+  - id: comp:programacao/sobrecarga-por-classe-de-tipo
+    titulo: Sobrecarga por classe de tipo — instância, busca de instância e coerção
+    rev: 1
+    status: ativo
+    descricao: >
+      Dar significado a um operador, a um literal ou a uma função para um tipo novo sem
+      tocar em quem os usa: a classe de tipo como contrato, a instância como
+      implementação, a restrição que uma função polimórfica declara sobre o parâmetro de
+      tipo, o controle da busca de instância (prioridade, instância padrão, parâmetro
+      implícito) e a coerção automática entre tipos.
+    verificacao: >
+      Declarar um tipo numérico com invariante própria (inteiro positivo, por exemplo) e
+      fazê-lo aceitar literal numérico, soma e comparação pelos mesmos operadores dos
+      tipos embutidos, só por instância — sem função de nome novo. Escrever em seguida
+      uma função polimórfica que só aceite tipos com essas instâncias, mostrar a
+      mensagem que o compilador dá quando falta uma, e explicar por que sobrecarga de
+      função por número e tipo de argumento não resolveria o mesmo problema.
+
+  - id: comp:programacao/monadas-e-transformadores
+    titulo: Mônadas e transformadores — efeito encapsulado, contrato verificado e pilha montada
+    rev: 1
+    status: ativo
+    descricao: >
+      O efeito como estrutura de dados: funtor, funtor aplicativo e mônada como as três
+      interfaces, a notação imperativa que o açúcar sintático dá à mônada, as leis que
+      cada uma exige de uma instância, o encadeamento que encerra cedo em caso de falha,
+      e o transformador que acrescenta um efeito a outra mônada — com a diferença de
+      ordem na pilha.
+    verificacao: >
+      Implementar instâncias de funtor, aplicativo e mônada para um tipo próprio de
+      cálculo que pode falhar com mensagem, e demonstrar com testes que elas satisfazem
+      as leis (identidade e composição, associatividade do encadeamento). Em seguida,
+      montar na linguagem uma pilha de pelo menos dois transformadores — estado e erro —
+      e mostrar, com uma execução que falha no meio, que as duas ordens de empilhamento
+      dão resultados diferentes, dizendo qual delas preserva o estado escrito antes da
+      falha e por quê.
+
+  - id: comp:programacao/tipos-dependentes
+    titulo: Tipos dependentes — família indexada, tipo calculado e o preço de usá-los
+    rev: 1
+    status: ativo
+    descricao: >
+      Programar onde tipo e programa não estão separados: a família indexada por valor,
+      a função que devolve tipo, o padrão de projeto em que um universo de códigos
+      descreve os dados e um intérprete calcula o tipo de cada código, a distinção entre
+      parâmetro e índice de um tipo de dado, e as armadilhas — o tipo que não reduz, a
+      igualdade que o compilador não vê e a mensagem de erro que fica ilegível.
+    verificacao: >
+      Declarar uma família indexada pelo comprimento (vetor) e implementar sobre ela uma
+      operação cujo tipo impeça o erro de índice — concatenação, ou acesso que exige
+      índice limitado —, de modo que o uso fora dos limites não compile. Em seguida,
+      descrever um esquema de dados com um universo de códigos e um intérprete que
+      calcule o tipo da consulta a partir do esquema, e mostrar uma consulta malformada
+      sendo rejeitada na compilação. Por fim, apresentar um caso em que a abordagem
+      custou mais do que entregou, dizendo o que a tornou pior.
+
+  - id: comp:programacao/prova-interativa-em-tatica
+    titulo: Prova interativa — proposição como tipo, termo como prova e a tática que fecha o objetivo
+    rev: 1
+    status: ativo
+    descricao: >
+      Provar afirmação sobre programa com a ajuda da máquina: a proposição como tipo e a
+      prova como valor desse tipo, os conectivos lógicos como tipos de dados, a prova
+      exigida como argumento de uma operação que de outro modo seria insegura, a tática
+      como construtora de prova num objetivo exibido pelo editor, a indução como tática
+      e a diferença entre decidir por avaliação e demonstrar por indução.
+    verificacao: >
+      Com um assistente de prova, fechar três objetivos de naturezas diferentes: uma
+      igualdade que a avaliação decide, uma propriedade quantificada sobre lista ou
+      número natural que exige indução (com o caso base e o passo indutivo nomeados), e
+      uma pré-condição de limite que torna total uma operação de acesso indexado.
+      Mostrar o estado do objetivo antes e depois de cada tática, e explicar por que o
+      programa que usa a operação indexada não precisa conferir o limite em tempo de
+      execução.
+
+  - id: comp:programacao/desempenho-em-linguagem-funcional
+    titulo: Desempenho em linguagem funcional — recursão de cauda, estrutura mutada no lugar e a equivalência demonstrada
+    rev: 1
+    status: ativo
+    descricao: >
+      Fazer programa funcional rápido sem deixar de poder confiar nele: a recursão de
+      cauda e o acumulador, o custo em tempo e em espaço da estrutura persistente, o
+      vetor com mutação no lugar quando a contagem de referências permite, a terminação
+      de um laço sobre vetor demonstrada em vez de adivinhada, e a prova de que a versão
+      rápida computa o mesmo que a versão clara.
+    verificacao: >
+      Partindo de uma função recursiva direta que estoura a pilha ou aloca demais,
+      entregar uma versão em recursão de cauda com acumulador **e** a prova, verificada
+      pela máquina, de que as duas devolvem o mesmo resultado para toda entrada.
+      Implementar em seguida um algoritmo que itera sobre vetor (ordenação por inserção,
+      por exemplo) com índice limitado por prova e terminação justificada, e apresentar
+      a medição que mostra o ganho, dizendo em que ponto a mutação no lugar deixa de
+      acontecer se uma referência extra ao vetor sobrevive.
