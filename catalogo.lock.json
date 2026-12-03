@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 83,
-  "gerado_em": "2026-12-02T17:28:42+00:00",
-  "hash": "sha256:891855db47d061a73fe28b441e2303ec1bc0bc0ea105f2fc60ce42a85f29ddc4",
+  "catalogo_versao": 84,
+  "gerado_em": "2026-12-03T19:54:30+00:00",
+  "hash": "sha256:29ee7b741cffc5b122cee32fcdd649303b1845bbc4d80fc78fc70855490a2643",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -1659,6 +1659,46 @@
       "status": "ativo",
       "verificacao": "Dizer quantas células ocupam, e por quê, um ideograma CJK, um emoji com seletor de variação, uma família de emoji formada por ZWJ e um `e` seguido de acento combinante; apontar qual anexo do Unicode decide cada caso e em que esses casos a `wcwidth` da biblioteca C discorda do que o terminal precisa.",
       "descricao": "O conflito entre texto Unicode e grade de largura fixa: largura leste-asiática, agrupamento de grafemas, emoji com seletor e com ZWJ, conformação de texto, ligaduras e substituição de fonte quando o glifo não está na fonte pedida.\n"
+    },
+    {
+      "id": "comp:tributacao/batimento-entre-regimes",
+      "titulo": "Batimento entre regimes — a mesma fatura calculada e conferida nos dois mundos",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Entregar código testado, em repositório público, que calcula uma fatura de telecomunicação nos dois regimes com os percentuais de cada ano da transição como parâmetro versionado, gera o XML de NFCom validado contra o esquema e produz o batimento sintético e analítico entre os regimes, com os casos de borda escritos antes da implementação.",
+      "descricao": "O ofício de quem migra billing: provar, com código e teste, que a fatura calculada no regime de ICMS e a calculada no regime de IBS/CBS fecham — ou dizer onde e por quanto não fecham — no total (sintético) e item a item (analítico), durante os anos em que os dois convivem.\n"
+    },
+    {
+      "id": "comp:tributacao/documento-fiscal-eletronico",
+      "titulo": "Documento fiscal eletrônico na transição — NFCom e NF-e com IBS/CBS",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Num XML de NFCom ou de NF-e, localizar os grupos de IBS/CBS por item e o totalizador da nota, validar o arquivo contra o pacote de esquemas XSD publicado na nota técnica vigente e explicar, pela regra de validação, uma rejeição provocada de propósito.",
+      "descricao": "Os leiautes em que a reforma já chegou: a NFCom (modelo 62), que substitui os documentos de comunicação e telecomunicação do regime do Convênio ICMS 115/03, e os grupos de IBS, CBS e IS que as notas técnicas da reforma acrescentam à NF-e e à NFCom — por item e no totalizador —, com as regras de validação que os autorizadores aplicam.\n"
+    },
+    {
+      "id": "comp:tributacao/iva-dual-ibs-cbs",
+      "titulo": "O desenho do IVA dual — IBS, CBS e Imposto Seletivo",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Dada uma fatura de serviço de telecomunicação com ICMS calculado \"por dentro\", refazer a conta com IBS e CBS \"por fora\" nas alíquotas-teste de 2026, apontar o dispositivo da LC 214/2025 que sustenta cada passo e dizer, com a fonte, o que muda na mesma fatura em 2027, em 2029 e em 2033.",
+      "descricao": "O que a EC 132/2023 e a LC 214/2025 trocam e por quê: IBS no lugar de ICMS e ISS, CBS no lugar de PIS e Cofins, o Imposto Seletivo como função extrafiscal; base \"por fora\", crédito financeiro amplo, cobrança no destino, e o calendário de transição de 2026 a 2033 com a convivência de 2029 a 2032.\n"
+    },
+    {
+      "id": "comp:tributacao/motor-tributario",
+      "titulo": "Motor tributário de produto — como um ERP decide o imposto de uma linha",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Descrever, com os termos do motor estudado, a ordem em que ele decide o imposto de uma linha de fatura, e parametrizar no papel um cenário de CBS e IBS para um serviço — regime, tributo, alíquota e uma regra de aplicabilidade —, dizendo em que passo do fluxo pedido → fatura → contas a receber cada decisão é tomada.",
+      "descricao": "A peça que as vagas de fiscal de ERP pedem pelo nome: regime, tributo, jurisdição, status, alíquota e regra de aplicabilidade parametrizados num motor (o E-Business Tax e o Tax da Oracle como caso documentado), e o lugar dele no fluxo pedido → fatura → contas a receber.\n"
+    },
+    {
+      "id": "comp:tributacao/split-payment",
+      "titulo": "Split payment — o recolhimento na liquidação e a conciliação que ele muda",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Para uma venda no cartão liquidada por um adquirente, desenhar o fluxo do split payment da autorização à liquidação, nomeando o papel da plataforma pública segundo o manual de integração vigente, e escrever a regra de conciliação que bate o valor recebido pelo lojista contra a nota fiscal e o extrato do adquirente.",
+      "descricao": "O recolhimento segregado de IBS e CBS no momento da liquidação financeira: quem participa (contribuinte, adquirente ou instituição de pagamento, plataforma pública), em que ponto do fluxo o tributo se separa do valor e o que isso faz com a conciliação do lojista e do adquirente.\n"
     },
     {
       "id": "comp:web/acessibilidade",
@@ -7676,6 +7716,118 @@
       ]
     },
     {
+      "id": "etapa:tributacao/desenho-do-iva-dual",
+      "titulo": "O desenho do IVA dual — EC 132/2023 e LC 214/2025 onde tocam o billing",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 600,
+      "descricao": "A emenda inteira, que é curta, e da lei complementar só as normas gerais do IBS e da CBS — fato gerador, base de cálculo \"por fora\", alíquota, não cumulatividade com crédito financeiro, local da operação no destino — mais as disposições de transição. O corte é sair capaz de refazer uma fatura de telecom no regime novo com o dispositivo legal ao lado de cada passo, sem citar alíquota de referência de cabeça.\n",
+      "trilha": "trilha:tributacao/reforma-tributaria-no-billing",
+      "opcional": false,
+      "teaches": [
+        {
+          "competencia": "comp:tributacao/iva-dual-ibs-cbs",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:tributacao/documento-fiscal-na-transicao",
+      "titulo": "O documento fiscal na transição — NFCom, NF-e e os grupos de IBS/CBS",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 720,
+      "descricao": "Do regime do Convênio ICMS 115/03 à NFCom (modelo 62, instituída pelo Ajuste SINIEF 07/22), e dos dois leiautes aos grupos de IBS, CBS e IS que as notas técnicas da reforma acrescentam por item e no totalizador. O corte é prático: baixar o pacote de esquemas da nota técnica vigente, validar um XML contra ele e ler uma rejeição pela regra de validação que a produziu.\n",
+      "trilha": "trilha:tributacao/reforma-tributaria-no-billing",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:tributacao/iva-dual-ibs-cbs",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:tributacao/documento-fiscal-eletronico",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:tributacao/fatura-de-telecom-na-transicao",
+      "titulo": "Projeto — a fatura de telecom na transição, com batimento entre regimes",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 1200,
+      "descricao": "Código testado e público que recebe uma fatura de telecomunicação, calcula ICMS no regime atual e IBS/CBS no regime novo com os percentuais de cada ano da transição como parâmetro versionado, gera o XML da NFCom e o valida contra o esquema, e produz o batimento sintético (totais) e analítico (item a item) entre os dois. O README declara o corte: engenharia sobre a regra, não consultoria tributária. Um assistente de RAG sobre a lei que responda citando o dispositivo é extensão bem-vinda, fora do critério da etapa.\n",
+      "trilha": "trilha:tributacao/reforma-tributaria-no-billing",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:tributacao/iva-dual-ibs-cbs",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:tributacao/documento-fiscal-eletronico",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:tributacao/motor-tributario",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:tributacao/batimento-entre-regimes",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:tributacao/motor-tributario-de-produto",
+      "titulo": "Motor tributário de produto — regime, regra e jurisdição num ERP",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "Como um motor tributário decide o imposto de uma linha, pelo caso mais bem documentado em acesso aberto: o Oracle E-Business Tax (EBS 12.2), com o Tax do Oracle Fusion Cloud como leitura da mesma ideia na versão de nuvem. O corte é o vocabulário e a ordem de decisão — regime, tributo, status, alíquota, regras de aplicabilidade e de base —, não a operação de uma instalação, que só se aprende com acesso a uma.\n",
+      "trilha": "trilha:tributacao/reforma-tributaria-no-billing",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:tributacao/documento-fiscal-eletronico",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:tributacao/motor-tributario",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:tributacao/split-payment-e-conciliacao",
+      "titulo": "Split payment — a plataforma pública e a conciliação do adquirente",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "A seção da LC 214/2025 sobre o recolhimento na liquidação financeira e o manual de integração da Plataforma Pública do Split Payment (RFB e CGIBS), lido pelo lado de quem concilia: em que ponto o tributo se separa do valor, quem informa o quê e o que muda no batimento entre venda, nota e extrato de adquirente. A plataforma não calcula tributo — o manual o diz —, e é isso que torna a conciliação problema de quem a integra.\n",
+      "trilha": "trilha:tributacao/reforma-tributaria-no-billing",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:tributacao/iva-dual-ibs-cbs",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:tributacao/split-payment",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
       "id": "etapa:web/acessibilidade-e-semantica",
       "titulo": "Semântica e acessibilidade — a interface para quem não usa o mouse",
       "rev": 1,
@@ -9692,6 +9844,41 @@
       "etapas_referenciadas": [
         "etapa:so/linha-de-comando",
         "etapa:programacao/programacao-de-sistemas"
+      ]
+    },
+    {
+      "id": "trilha:tributacao/reforma-tributaria-no-billing",
+      "titulo": "Reforma tributária no billing — do IVA dual ao batimento entre regimes",
+      "rev": 1,
+      "status": "ativo",
+      "objetivo_declarado": [
+        {
+          "competencia": "comp:tributacao/iva-dual-ibs-cbs",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:tributacao/documento-fiscal-eletronico",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:tributacao/split-payment",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:tributacao/motor-tributario",
+          "nivel": "iniciante"
+        },
+        {
+          "competencia": "comp:tributacao/batimento-entre-regimes",
+          "nivel": "intermediario"
+        }
+      ],
+      "etapas": [
+        "etapa:tributacao/desenho-do-iva-dual",
+        "etapa:tributacao/documento-fiscal-na-transicao",
+        "etapa:tributacao/split-payment-e-conciliacao",
+        "etapa:tributacao/motor-tributario-de-produto",
+        "etapa:tributacao/fatura-de-telecom-na-transicao"
       ]
     },
     {
@@ -17115,6 +17302,160 @@
       "url": "https://poor.dev/blog/building-zellij-web-terminal/",
       "disponivel": true,
       "verificado_em": "2026-10-20"
+    },
+    {
+      "id": "rec:tributacao/ajuste-sinief-07-22-nfcom",
+      "titulo": "Ajuste SINIEF 07/22 — institui a Nota Fiscal Fatura de Serviço de Comunicação Eletrônica, NFCom, modelo 62 (CONFAZ)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/documento-fiscal-na-transicao",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 45,
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/2022/AJ007_22",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/ec-132-2023",
+      "titulo": "Emenda Constitucional nº 132/2023 — altera o Sistema Tributário Nacional (Senado Federal)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/desenho-do-iva-dual",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 120,
+      "url": "https://legis.senado.leg.br/norma/37959796",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/fazenda-reforma-tributaria",
+      "titulo": "Reforma Tributária — página do Ministério da Fazenda (visão geral, cronograma, perguntas e respostas)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/desenho-do-iva-dual",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 60,
+      "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/lc-214-2025-normas-gerais",
+      "titulo": "Lei Complementar nº 214/2025, texto atualizado — normas gerais do IBS e da CBS e disposições de transição (Câmara dos Deputados)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/desenho-do-iva-dual",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 420,
+      "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/lc-214-2025-split-payment",
+      "titulo": "Lei Complementar nº 214/2025, texto atualizado — a seção do recolhimento na liquidação financeira (split payment)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/split-payment-e-conciliacao",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 120,
+      "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/manual-integracao-split-payment",
+      "titulo": "Manual de Integração da Plataforma Pública do Split Payment (RFB e CGIBS, revisão de agosto de 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/split-payment-e-conciliacao",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://cgibs.gov.br/upload/arquivos/202608/24154349-20260811-manual-de-integracao-plataforma-publica-split-payment-revisao-fin.pdf",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/nt-2025-002-nfe-ibs-cbs",
+      "titulo": "NF-e/NFC-e — Nota Técnica 2025.002 RTC v1.53: grupos e regras de validação de IBS, CBS e IS",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/documento-fiscal-na-transicao",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://www.reformatributaria.com/wp-content/uploads/2026/10/NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/oracle-ebtax-user-guide-122",
+      "titulo": "Oracle E-Business Tax User Guide, Release 12.2 — regimes, tributos, status, alíquotas e regras",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/motor-tributario-de-produto",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48751/toc.htm",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/oracle-fusion-tax-rules",
+      "titulo": "Oracle Fusion Cloud Financials — Implementing Tax: Tax Rules (24D)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/motor-tributario-de-produto",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 120,
+      "url": "https://docs.oracle.com/en/cloud/saas/financials/24d/faitx/tax-rules.html",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/portal-nfcom-documentos",
+      "titulo": "Portal da NFCom (SVRS) — MOC, notas técnicas da Reforma Tributária do Consumo e pacotes de esquemas XSD",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/documento-fiscal-na-transicao",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Documentos",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:tributacao/projeto-fatura-nfcom-esquemas",
+      "titulo": "Projeto guiado pelos esquemas XSD da NFCom com os grupos da Reforma Tributária do Consumo (pacotes do Portal da NFCom)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:tributacao/fatura-de-telecom-na-transicao",
+      "formato": "projeto",
+      "idioma": "pt-BR",
+      "custo": 0.0,
+      "duracao_min": 1200,
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Documentos",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
     },
     {
       "id": "rec:web/amorim-wasm-cap-01",
