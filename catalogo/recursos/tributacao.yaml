@@ -1,0 +1,167 @@
+# Convenções deste arquivo:
+#   custo  — em BRL, aproximado na data de `verificado_em`; 0 = gratuito.
+#   idioma — tag BCP 47.
+#
+# Todo recurso daqui é fonte oficial ou documentação de fornecedor em acesso aberto;
+# nenhum é exemplar, e por isso nenhum declara `obra` (ADR-0009, ADR-0020). A mesma lei
+# aparece em mais de uma etapa como recursos distintos porque um recurso pertence a uma
+# etapa só (docs/catalogo.md §2) e cada etapa lê um trecho diferente dela.
+#
+# Acesso: o Planalto e o Portal da NF-e derrubam a conexão de cliente automatizado
+# ("connection reset" em 2026-12-03). As URLs abaixo são as que responderam a `curl`
+# no mesmo dia; o texto legal é o mesmo das cópias do Planalto.
+#
+# -------------------------------------------------------------------------
+# trilha:tributacao/reforma-tributaria-no-billing
+# -------------------------------------------------------------------------
+versao_schema: 1
+recursos:
+  # --- etapa:tributacao/desenho-do-iva-dual ---------------------------------
+  - id: rec:tributacao/ec-132-2023
+    etapa: etapa:tributacao/desenho-do-iva-dual
+    titulo: "Emenda Constitucional nº 132/2023 — altera o Sistema Tributário Nacional (Senado Federal)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 120
+    url: https://legis.senado.leg.br/norma/37959796
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:tributacao/lc-214-2025-normas-gerais
+    etapa: etapa:tributacao/desenho-do-iva-dual
+    titulo: "Lei Complementar nº 214/2025, texto atualizado — normas gerais do IBS e da CBS e disposições de transição (Câmara dos Deputados)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 420
+    url: https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:tributacao/fazenda-reforma-tributaria
+    etapa: etapa:tributacao/desenho-do-iva-dual
+    titulo: "Reforma Tributária — página do Ministério da Fazenda (visão geral, cronograma, perguntas e respostas)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 60
+    url: https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:tributacao/documento-fiscal-na-transicao -----------------------
+  - id: rec:tributacao/ajuste-sinief-07-22-nfcom
+    etapa: etapa:tributacao/documento-fiscal-na-transicao
+    titulo: "Ajuste SINIEF 07/22 — institui a Nota Fiscal Fatura de Serviço de Comunicação Eletrônica, NFCom, modelo 62 (CONFAZ)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 45
+    url: https://www.confaz.fazenda.gov.br/legislacao/ajustes/2022/AJ007_22
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:tributacao/portal-nfcom-documentos
+    etapa: etapa:tributacao/documento-fiscal-na-transicao
+    titulo: "Portal da NFCom (SVRS) — MOC, notas técnicas da Reforma Tributária do Consumo e pacotes de esquemas XSD"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 300
+    url: https://dfe-portal.svrs.rs.gov.br/Nfcom/Documentos
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # Cópia de terceiro: o Portal da NF-e recusa cliente automatizado. Conferir a versão
+  # vigente lá antes de citar; a v1.53 era a mais recente achada em 2026-12-03.
+  - id: rec:tributacao/nt-2025-002-nfe-ibs-cbs
+    etapa: etapa:tributacao/documento-fiscal-na-transicao
+    titulo: "NF-e/NFC-e — Nota Técnica 2025.002 RTC v1.53: grupos e regras de validação de IBS, CBS e IS"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 360
+    url: https://www.reformatributaria.com/wp-content/uploads/2026/10/NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:tributacao/split-payment-e-conciliacao -------------------------
+  - id: rec:tributacao/manual-integracao-split-payment
+    etapa: etapa:tributacao/split-payment-e-conciliacao
+    titulo: "Manual de Integração da Plataforma Pública do Split Payment (RFB e CGIBS, revisão de agosto de 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 300
+    url: https://cgibs.gov.br/upload/arquivos/202608/24154349-20260811-manual-de-integracao-plataforma-publica-split-payment-revisao-fin.pdf
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:tributacao/lc-214-2025-split-payment
+    etapa: etapa:tributacao/split-payment-e-conciliacao
+    titulo: "Lei Complementar nº 214/2025, texto atualizado — a seção do recolhimento na liquidação financeira (split payment)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 120
+    url: https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:tributacao/motor-tributario-de-produto -------------------------
+  - id: rec:tributacao/oracle-ebtax-user-guide-122
+    etapa: etapa:tributacao/motor-tributario-de-produto
+    titulo: "Oracle E-Business Tax User Guide, Release 12.2 — regimes, tributos, status, alíquotas e regras"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 360
+    url: https://docs.oracle.com/cd/E26401_01/doc.122/e48751/toc.htm
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  - id: rec:tributacao/oracle-fusion-tax-rules
+    etapa: etapa:tributacao/motor-tributario-de-produto
+    titulo: "Oracle Fusion Cloud Financials — Implementing Tax: Tax Rules (24D)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://docs.oracle.com/en/cloud/saas/financials/24d/faitx/tax-rules.html
+    disponivel: true
+    verificado_em: 2026-12-03
+
+  # --- etapa:tributacao/fatura-de-telecom-na-transicao ----------------------
+  - id: rec:tributacao/projeto-fatura-nfcom-esquemas
+    etapa: etapa:tributacao/fatura-de-telecom-na-transicao
+    titulo: "Projeto guiado pelos esquemas XSD da NFCom com os grupos da Reforma Tributária do Consumo (pacotes do Portal da NFCom)"
+    rev: 1
+    status: ativo
+    formato: projeto
+    idioma: pt-BR
+    custo: 0
+    duracao_min: 1200
+    url: https://dfe-portal.svrs.rs.gov.br/Nfcom/Documentos
+    disponivel: true
+    verificado_em: 2026-12-03

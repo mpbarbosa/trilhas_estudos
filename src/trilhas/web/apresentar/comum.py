@@ -56,6 +56,7 @@ ROTULO_AREA = {
     "matematica": "matemática",
     "politica": "política",
     "programacao": "programação",
+    "tributacao": "tributação",
 }
 """Área é segmento de id, e id é ASCII (docs/catalogo.md §3). A plaqueta da estante
 escreve o acento que falta; área sem entrada aqui aparece como está — mapa que
@@ -71,6 +72,7 @@ SETOR_DA_AREA = {
     "programacao": "exatas",
     "so": "exatas",
     "terminal": "exatas",
+    "tributacao": "exatas",
     "web": "exatas",
     "cinema": "humanas",
     "economia": "humanas",
@@ -87,7 +89,10 @@ dois setores cortam a varredura em dois. O corte é o usual em pt-BR: o que se d
 se mede de um lado, o que se lê e se interpreta do outro. `economia` fica em humanas por
 ser economia política (`trilha:economia/tecnofeudalismo`), não econometria, e `ihc` também,
 por ser lida e não medida: a captologia de `trilha:ihc/captologia` é ensaio sobre persuasão
-e comportamento, não experimento de usabilidade.
+e comportamento, não experimento de usabilidade. `tributacao` fica em exatas pelo motivo
+inverso: a lei se lê ali só onde toca o sistema, e o que a trilha
+`trilha:tributacao/reforma-tributaria-no-billing` cobra é conta refeita, XML validado e
+batimento com teste — direito tributário, se um dia entrar, é outra área.
 
 Área sem entrada aqui não desaparece: cai no setor residual, pela mesma razão de
 `ROTULO_AREA` — mapa que envelhece não pode esconder uma área nova da tela."""
