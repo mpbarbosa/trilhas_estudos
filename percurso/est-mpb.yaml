@@ -25,6 +25,12 @@ perfil:
     - rec:ia/biblia-claude-chat
     - rec:programacao/price-toscani-estrutura
 
+# Matrículas ativas: no máximo três, por decisão do estudante em 2026-12-03, a partir da
+# análise de carreira do repositório `carreira` (analise-2026-12-02.md, §6). As demais
+# ficam `pausada` com a data, não apagadas: a matrícula é estado declarado e a pausa se
+# desfaz voltando o `estado` a `em_andamento`. Qualquer valor diferente de
+# `em_andamento` tira a trilha do motor (web/percurso.py, `_matriculas`); o progresso e
+# as evidências já gravadas no log não mudam.
 matriculas:
   - trilha: trilha:ia/llm-transformer-rag
     rev: 1
@@ -34,61 +40,83 @@ matriculas:
   - trilha: trilha:ia/claude-do-chat-ao-agente
     rev: 1
     iniciada_em: 2026-10-08
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:dados/analise-de-dados-com-python
     rev: 1
     iniciada_em: 2026-10-08
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:web/do-protocolo-a-interface
     rev: 1
     iniciada_em: 2026-10-08
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:engenharia/arquitetura-e-entrega
     rev: 1
     iniciada_em: 2026-10-08
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:so/projeto-e-implementacao
     rev: 1
     iniciada_em: 2026-10-12
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:matematica/prova-e-calculo
     rev: 1
     iniciada_em: 2026-10-12
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:dados/bancos-de-dados-relacionais
     rev: 1
     iniciada_em: 2026-10-15
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:economia/tecnofeudalismo
     rev: 1
     iniciada_em: 2026-10-18
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:terminal/emulador
     rev: 1
     iniciada_em: 2026-10-19
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:linguas/sintaxe-do-ingles
     rev: 1
     iniciada_em: 2026-10-21
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:filosofia/bhagavad-gita
     rev: 1
     iniciada_em: 2026-10-26
-    estado: em_andamento
+    estado: pausada
+    pausada_em: 2026-12-03
 
   - trilha: trilha:programacao/compiladores
     rev: 1
     iniciada_em: 2026-11-05
+    estado: pausada
+    pausada_em: 2026-12-03
+
+  - trilha: trilha:tributacao/reforma-tributaria-no-billing
+    rev: 1
+    iniciada_em: 2026-12-03
+    estado: em_andamento
+
+  - trilha: trilha:linguas/ingles-geral-b2
+    rev: 1
+    iniciada_em: 2026-12-03
     estado: em_andamento
 
 progresso:
