@@ -50,6 +50,7 @@ de teste envelhecem em minutos, e um resumo desatualizado aqui contradiz a fonte
 
 | Área (prefixo) | Branch ou worktree | Intenção / terminado quando | Dono | Desde |
 |---|---|---|---|---|
+| `catalogo/trilhas/programacao-funcional-em-lean.yaml`, as adições ao fim de `catalogo/competencias/programacao.yaml` e `catalogo/recursos/programacao.yaml`, `catalogo.lock.json`, `README.md` | `worktree-programacao-funcional-em-lean` em `../trilhas_estudos.worktrees/lean-fp` | trilha nova de programação funcional em Lean, do *Functional Programming in Lean*; termina no merge do PR | sessão `lean` (Claude) | 2026-12-03 |
 
 Linha sem dono é área **ocupada**, não área livre: é trabalho de outra sessão,
 em curso e fora do git. As duas primeiras linhas desta tabela eram as duas áreas
