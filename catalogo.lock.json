@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 84,
-  "gerado_em": "2026-12-03T22:19:34+00:00",
-  "hash": "sha256:a7eafe6902dc6e261cc62ee662c2aeb29ac66d475c39d93e7911605f84c83d79",
+  "catalogo_versao": 85,
+  "gerado_em": "2026-12-03T22:26:33+00:00",
+  "hash": "sha256:1ae7e47a1397ecd1d50e53559bfee096f2943d95203c068fc74adfcc0e1faf81",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -1141,6 +1141,14 @@
       "descricao": "Um autor que explica como compôs o próprio poema é fonte interessada, não laudo. A competência é ler os dois lado a lado: que decisões o texto de poética reivindica — extensão, efeito pretendido, escolha do refrão, do metro, do cenário —, onde cada uma se verifica no poema, e onde a explicação é reconstrução depois do fato.\n"
     },
     {
+      "id": "comp:matematica/analise-e-medida-formalizadas",
+      "titulo": "Análise e medida formalizadas — filtro, espaço métrico e topológico, derivada e integral",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Formalizar a convergência de uma sequência e de uma função nos dois dialetos — a definição com épsilon e a formulação por filtro — e provar que coincidem no caso dado, dizendo o que o filtro unificou. Provar uma propriedade de continuidade ou compacidade num espaço métrico usando os lemas da biblioteca, calcular uma derivada em espaço normado pela regra da cadeia formalizada, e enunciar e provar um fato de integração que exija hipótese de mensurabilidade — apontando onde a hipótese entra e o que falha sem ela.",
+      "descricao": "A parte da análise que só fica praticável quando o limite deixa de ser caso a caso: o filtro como linguagem única de convergência e de \"eventualmente\", espaço métrico e espaço topológico com continuidade e compacidade, a derivada em espaço normado, e a integral com a teoria da medida por baixo — conjunto mensurável, medida e integral de Bochner ou de Lebesgue como a biblioteca as enuncia.\n"
+    },
+    {
       "id": "comp:matematica/aritmetica-intervalar",
       "titulo": "Aritmética intervalar — o número como intervalo e o erro como garantia",
       "rev": 1,
@@ -1173,12 +1181,28 @@
       "descricao": "Programar com garantia numérica numa linguagem feita para isso: os tipos intervalares e complexos do Pascal-XSC, o arredondamento direcionado, o produto escalar exato, a sobrecarga de operadores e as rotinas de inclusão que entregam a solução de um problema dentro de um intervalo verificado.\n"
     },
     {
+      "id": "comp:matematica/estrutura-algebrica-formalizada",
+      "titulo": "Estrutura algébrica formalizada — hierarquia de classes, morfismo e subobjeto",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Construir um tipo matemático concreto — os inteiros de Gauss, ou os inteiros módulo n — e registrá-lo na hierarquia da biblioteca provando os axiomas da estrutura que ele satisfaz, de modo que a notação e os lemas gerais passem a valer para ele sem reescrita. Definir um morfismo a partir dele e provar que preserva a operação; exibir um subobjeto e o que torna o quociente bem definido. Explicar, por fim, por que a hierarquia usa classe de tipo em vez de passar a estrutura como argumento, e que problema apareceria no caso de herança múltipla.",
+      "descricao": "Definir e usar estrutura matemática como ela é organizada numa biblioteca de formalização: a estrutura com seus campos e axiomas, a hierarquia em que monoide, grupo e anel se estendem por classes de tipo, a instância que registra um objeto concreto na hierarquia, o morfismo como função que preserva estrutura (e como objeto empacotado), o subobjeto e o quociente, e a álgebra linear nessa forma — espaço vetorial, aplicação linear, base e dimensão.\n"
+    },
+    {
       "id": "comp:matematica/estrutura-e-simetria",
       "titulo": "Estrutura algébrica e simetria",
       "rev": 1,
       "status": "ativo",
       "verificacao": "Descrever o grupo de simetrias de uma figura dada listando seus elementos e a tabela da operação, e identificar um subgrupo justificando por que é fechado.",
       "descricao": "Grupo como a formalização de simetria: operação, elemento neutro, inverso, subgrupo, e a ideia de classificar objetos pelas transformações que os preservam.\n"
+    },
+    {
+      "id": "comp:matematica/formalizacao-em-biblioteca-matematica",
+      "titulo": "Formalização em biblioteca matemática — achar o lema, falar a língua da biblioteca e fechar por automação",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Dado um objetivo cujo lema já existe na biblioteca, encontrá-lo partindo só do objetivo e fechar a prova com ele, explicando como o nome foi descoberto. Formalizar em seguida um enunciado sobre conjuntos ou funções usando as definições da própria biblioteca (não cópias locais) e um sobre família finita com contagem, e exibir dois objetivos em que a automação falhou: dizer, em cada caso, por que ela não se aplicava e qual passo manual a destravou.",
+      "descricao": "Trabalhar dentro de uma biblioteca matemática grande em vez de refazê-la: achar o enunciado que já existe (por busca de nome, por padrão de objetivo e pelas táticas que sugerem termo), usar a convenção de nomes como índice, reconhecer a forma em que a biblioteca enuncia conjunto, função, família finita e estrutura, e fechar o que é rotina com as táticas de automação em vez de à mão — sabendo o que cada uma cobre e onde ela para.\n"
     },
     {
       "id": "comp:matematica/funcoes-elementares",
@@ -1205,12 +1229,28 @@
       "descricao": "O limite como o conceito que torna o infinitesimal tratável: aproximação, continuidade, comportamento assintótico, e por que a definição precisa ser tão desconfortável quanto é.\n"
     },
     {
+      "id": "comp:matematica/logica-formalizada",
+      "titulo": "Lógica formalizada — conectivo, quantificador, igualdade e o passo que não se pode omitir",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Formalizar três demonstrações que já se saiba fazer em papel — uma com quantificador universal e implicação, uma existencial em que a testemunha tem de ser construída, e uma por contradição — e mostrá-las aceitas pelo verificador, sem `sorry` nem axioma adicional. Apresentar em seguida uma prova de papel sua em que o verificador recusou um passo, dizendo qual hipótese estava implícita e como ela entrou no enunciado formal.",
+      "descricao": "Escrever em linguagem formal a matemática que se escrevia em prosa: implicação e quantificador universal, existencial com testemunha, negação e absurdo, conjunção, disjunção e equivalência, igualdade com substituição e reescrita, e a cadeia de cálculo que organiza a demonstração em passos conferíveis. O que muda em relação à prova de papel é a proibição do implícito: nenhum \"é claro que\" sobrevive.\n"
+    },
+    {
       "id": "comp:matematica/raciocinio-dedutivo",
       "titulo": "Raciocínio dedutivo e demonstração",
       "rev": 1,
       "status": "ativo",
       "verificacao": "Demonstrar uma proposição que você não viu antes, escolhendo a estratégia e justificando por que ela cabe; e, dada uma \"prova\" com erro sutil, localizar o passo inválido e dizer qual regra ele viola.",
       "descricao": "Ler e escrever demonstração: quantificadores, implicação e sua recíproca, prova direta, contrapositiva, contradição, indução, contraexemplo — e distinguir argumento válido de argumento convincente.\n"
+    },
+    {
+      "id": "comp:matematica/teoria-de-tipos-como-fundamento",
+      "titulo": "Teoria de tipos dependentes como fundamento — proposição como tipo, indutivo, estrutura e axioma",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Num assistente de prova baseado em teoria de tipos, escrever o mesmo enunciado nas duas formas e mostrar que são o mesmo objeto: uma função dependente e uma proposição quantificada universalmente. Declarar um tipo indutivo próprio, exibir o princípio de recursão que o sistema gerou para ele e usá-lo para provar uma propriedade de todos os seus habitantes. Por fim, apontar num enunciado em que a igualdade é definicional (fecha por avaliação) e outro em que é proposicional (exige prova), e dizer o que se perde ao provar algo usando o axioma da escolha — por que a definição que dele depende não computa.",
+      "descricao": "O chão sobre o qual a prova verificada se apoia: tipo como termo e a hierarquia de universos, função dependente e par dependente, redução e igualdade definicional, a correspondência entre proposição e tipo (e entre prova e termo), o tipo indutivo com seus construtores e seu princípio de recursão, a estrutura como indutivo de um construtor, e os axiomas que um assistente de prova pode adotar — escolha, extensionalidade de proposição, irrelevância — com o efeito de cada um sobre a possibilidade de computar.\n"
     },
     {
       "id": "comp:politica/anatomia-do-dominio-total",
@@ -6233,6 +6273,200 @@
       ]
     },
     {
+      "id": "etapa:matematica/lean-conversao-e-axiomas",
+      "titulo": "Modo de conversão e axiomas — reescrever dentro do termo, e o preço de cada axioma",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "Os caps. 11 e 12, que fecham o bloco do sistema pelos dois lados mais finos: o modo de conversão, para reescrever numa subexpressão precisa quando a reescrita global não serve; e os axiomas que o assistente pode adotar — escolha, extensionalidade de proposição, irrelevância de prova — com a pergunta que o capítulo faz de cada um: o que ele permite enunciar, e o que deixa de computar quando uma definição depende dele.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel_resultante": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/lean-estruturas-registros-e-classes",
+      "titulo": "Estruturas, registros e classes de tipo — como uma hierarquia matemática se escreve",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 540,
+      "descricao": "Os caps. 9 e 10: a estrutura como tipo indutivo de um construtor, com campos, projeções e notação de registro; a estrutura que carrega axiomas junto com operações; e a classe de tipo com sua busca de instância, que é o mecanismo com que uma biblioteca matemática organiza monoide, grupo e anel sem repetir enunciado. É o capítulo que explica por que, no Mathlib, um lema sobre grupo vale para um tipo concreto sem ninguém reescrevê-lo.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/estrutura-algebrica-formalizada",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/lean-projeto-formalizacao-propria",
+      "titulo": "Projeto — formalizar um resultado próprio, no estilo da biblioteca",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 1200,
+      "descricao": "Nenhum dos dois livros termina em projeto: *Theorem Proving* acaba nos axiomas e *Mathematics in Lean* nos exercícios de medida. A etapa é escolher um resultado que se saiba demonstrar em papel — e que não esteja ainda no Mathlib, ou esteja numa generalidade diferente — e formalizá-lo num projeto próprio: enunciado com as hipóteses explícitas, prova sem `sorry`, reuso dos lemas da biblioteca em vez de cópias locais, e nomes na convenção dela. Fecha-se quando o verificador aceita o arquivo e o autor consegue mostrar quais passos da prova de papel estavam implícitos e tiveram de ser escritos.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "avancado"
+        },
+        {
+          "competencia": "comp:matematica/analise-e-medida-formalizadas",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/lean-proposicoes-e-provas",
+      "titulo": "Proposições e provas — a prova como termo cujo tipo é o enunciado",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 540,
+      "descricao": "O cap. 3, que é a virada conceitual do livro: a proposição é um tipo e a prova é um habitante dele, de modo que verificar uma demonstração é conferir um tipo. Os conectivos lógicos como tipos de dados — implicação como função, conjunção como par, disjunção com dois construtores, negação como função ao absurdo — e as primeiras demonstrações escritas como termos, antes de qualquer tática.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/lean-quantificadores-e-igualdade",
+      "titulo": "Quantificadores e igualdade — o universal, a testemunha e a reescrita",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 540,
+      "descricao": "O cap. 4: quantificador universal como função dependente, existencial com a testemunha que tem de ser construída, e a igualdade — com a substituição e a reescrita que ela autoriza. É aqui que a lógica formal passa a alcançar os enunciados que se escrevem em matemática de verdade, e onde aparece a cadeia de cálculo que organiza a prova em passos conferíveis um a um.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/lean-taticas-e-interacao",
+      "titulo": "Táticas e interação com o Lean — construir a prova conversando com o objetivo",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 600,
+      "descricao": "Os caps. 5 e 6. A tática como instrução que transforma o objetivo exibido pelo editor, em vez do termo de prova escrito à mão: introdução, aplicação, reescrita, divisão em casos, e os combinadores que encadeiam táticas. E a outra metade, que é o ofício de usar o sistema — importar, abrir espaço de nomes, inspecionar definição e tipo, ler a mensagem de erro, e decidir quando a prova em tática fica pior que o termo explícito.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/lean-teoria-de-tipos-dependentes",
+      "titulo": "Teoria de tipos dependentes — o que é um termo, um tipo e um universo",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "Os caps. 1 e 2, que são o chão de tudo o que vem depois: o que um assistente de prova faz e por que a linguagem é a mesma para programa e para prova; tipo como termo, hierarquia de universos, função dependente, aplicação e abstração, definição, redução e igualdade definicional. A etapa não prova nada ainda — ela instala o vocabulário com que a prova será escrita.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "teaches": [
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/lean-tipos-indutivos-e-recursao",
+      "titulo": "Tipos indutivos, indução e recursão — o princípio que o sistema gera",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 660,
+      "descricao": "Os caps. 7 e 8, que são o motor da matemática discreta formalizada: o tipo indutivo com seus construtores, o princípio de recursão e de indução que o sistema deriva dele, a família indutiva, e o casamento de padrão com a recursão bem fundada — incluindo o caso em que a terminação não é estrutural e precisa ser justificada. A etapa fecha a ponte entre definir por recursão e provar por indução: são a mesma construção.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel_minimo": "iniciante"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel_resultante": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
       "id": "etapa:matematica/limite-e-continuidade",
       "titulo": "Limite e continuidade — domar o infinitesimal",
       "rev": 1,
@@ -6250,6 +6484,114 @@
       "teaches": [
         {
           "competencia": "comp:matematica/limite-e-continuidade",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/mathlib-calculo-e-logica-na-pratica",
+      "titulo": "Calcular e provar dentro do Mathlib — identidades, lemas e a lógica em uso",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 720,
+      "descricao": "Os caps. 2 e 3 de *Mathematics in Lean*, que são a entrada no terreno real: calcular com reescrita, provar identidades em estrutura algébrica, achar e aplicar o teorema que a biblioteca já tem, e os cinco exercícios de lógica em uso — implicação e universal, existencial, negação, conjunção e equivalência, disjunção — terminando em sequências e convergência, que é a primeira prova de análise com épsilon.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_resultante": "iniciante"
+        },
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica",
+      "titulo": "Conjuntos, funções, teoria elementar dos números e matemática discreta",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 780,
+      "descricao": "Os caps. 4, 5 e 6: conjuntos e funções como o Mathlib os enuncia, com o Schröder-Bernstein como exercício de fecho; raízes irracionais, indução e recursão, e a infinitude dos primos na teoria elementar dos números; e a matemática discreta com `Finset` e `Fintype`, argumentos de contagem e tipos definidos indutivamente. É o bloco em que se aprende a falar a língua da biblioteca em vez de redefinir o que ela já tem.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/mathlib-estruturas-hierarquias-e-algebra",
+      "titulo": "Estruturas, hierarquias, grupos, anéis e álgebra linear",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 900,
+      "descricao": "Os caps. 7 a 10, que são o coração algébrico do livro: definir estrutura e registrá-la na hierarquia (com os inteiros de Gauss construídos do zero), morfismo e subobjeto, monoide, grupo e anel, e a álgebra linear na forma da biblioteca — espaço vetorial e aplicação linear, subespaço e quociente, endomorfismo, matriz, base e dimensão. Aqui a hierarquia de classes do bloco A deixa de ser mecanismo e passa a ser a matemática.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:matematica/estrutura-algebrica-formalizada",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/estrutura-algebrica-formalizada",
+          "nivel_resultante": "avancado"
+        },
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
+      "id": "etapa:matematica/mathlib-topologia-calculo-e-medida",
+      "titulo": "Topologia, cálculo diferencial e teoria da medida — o filtro como linguagem do limite",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 900,
+      "descricao": "Os caps. 11 a 13: o filtro, que é a resposta do Mathlib ao problema de ter uma definição de limite por caso, e com ele espaço métrico e espaço topológico; cálculo diferencial elementar e em espaço normado; e integração com teoria da medida — conjunto mensurável, medida e integral. É a parte em que a formalização deixa de seguir o livro-texto de graduação e passa a exigir a abstração que torna a biblioteca viável.\n",
+      "trilha": "trilha:matematica/prova-formalizada-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel_minimo": "avancado"
+        },
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel_minimo": "avancado"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:matematica/analise-e-medida-formalizadas",
           "nivel_resultante": "intermediario"
         }
       ]
@@ -9717,6 +10059,58 @@
         "etapa:matematica/integral-e-acumulacao",
         "etapa:matematica/simetria-e-grupos",
         "etapa:matematica/projeto-demonstracao-propria"
+      ]
+    },
+    {
+      "id": "trilha:matematica/prova-formalizada-em-lean",
+      "titulo": "Prova formalizada em Lean — da teoria de tipos à matemática no Mathlib",
+      "rev": 1,
+      "status": "ativo",
+      "objetivo_declarado": [
+        {
+          "competencia": "comp:matematica/teoria-de-tipos-como-fundamento",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:matematica/logica-formalizada",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:matematica/formalizacao-em-biblioteca-matematica",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:matematica/estrutura-algebrica-formalizada",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:matematica/analise-e-medida-formalizadas",
+          "nivel": "intermediario"
+        }
+      ],
+      "etapas": [
+        "etapa:matematica/lean-teoria-de-tipos-dependentes",
+        "etapa:matematica/lean-proposicoes-e-provas",
+        "etapa:matematica/lean-quantificadores-e-igualdade",
+        "etapa:matematica/lean-taticas-e-interacao",
+        "etapa:matematica/lean-tipos-indutivos-e-recursao",
+        "etapa:matematica/lean-estruturas-registros-e-classes",
+        "etapa:matematica/lean-conversao-e-axiomas",
+        "etapa:matematica/mathlib-calculo-e-logica-na-pratica",
+        "etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica",
+        "etapa:matematica/mathlib-estruturas-hierarquias-e-algebra",
+        "etapa:matematica/mathlib-topologia-calculo-e-medida",
+        "etapa:matematica/lean-projeto-formalizacao-propria"
+      ],
+      "relacionadas": [
+        {
+          "trilha": "trilha:matematica/prova-e-calculo",
+          "nota": "As duas ensinam a demonstrar, e a diferença é o leitor. Lá a prova convence uma pessoa e pode dizer \"analogamente\"; aqui ela convence um verificador e não pode omitir passo nenhum. Quem cursou a trilha de prova e cálculo tem o conteúdo — indução, quantificador, limite, derivada, integral, grupo — e encontra aqui os mesmos enunciados com a exigência de explicitar o que a prosa deixava implícito."
+        }
       ]
     },
     {
@@ -15131,6 +15525,200 @@
       "verificado_em": "2026-10-08"
     },
     {
+      "id": "rec:matematica/mil-algebra-linear",
+      "titulo": "Mathematics in Lean — cap. 10, Linear algebra: espaços vetoriais e aplicações lineares, subespaços e quocientes, endomorfismos, matrizes, bases e dimensão",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-estruturas-hierarquias-e-algebra",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C10_Linear_Algebra.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-basicos",
+      "titulo": "Mathematics in Lean (Avigad & Massot) — cap. 2, Basics: calcular, identidades em estrutura algébrica, usar teoremas e lemas, `apply` e `rw`",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-calculo-e-logica-na-pratica",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 420,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-calculo-diferencial",
+      "titulo": "Mathematics in Lean — cap. 12, Differential Calculus: cálculo diferencial elementar e em espaços normados",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-topologia-calculo-e-medida",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C12_Differential_Calculus.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-conjuntos-e-funcoes",
+      "titulo": "Mathematics in Lean — cap. 4, Sets and Functions: conjuntos, funções e o teorema de Schröder-Bernstein",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-estruturas",
+      "titulo": "Mathematics in Lean — cap. 7, Structures: definir estruturas, estruturas algébricas e a construção dos inteiros de Gauss",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-estruturas-hierarquias-e-algebra",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C07_Structures.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-grupos-e-aneis",
+      "titulo": "Mathematics in Lean — cap. 9, Groups and Rings: monoides e grupos, anéis",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-estruturas-hierarquias-e-algebra",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 180,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C09_Groups_and_Rings.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-hierarquias",
+      "titulo": "Mathematics in Lean — cap. 8, Hierarchies: a hierarquia de classes, morfismos e subobjetos",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-estruturas-hierarquias-e-algebra",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C08_Hierarchies.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-integracao-e-medida",
+      "titulo": "Mathematics in Lean — cap. 13, Integration and Measure Theory: integração elementar, teoria da medida, integração",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-topologia-calculo-e-medida",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C13_Integration_and_Measure_Theory.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-logica",
+      "titulo": "Mathematics in Lean — cap. 3, Logic: implicação e universal, existencial, negação, conjunção e equivalência, disjunção, sequências e convergência",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-calculo-e-logica-na-pratica",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-matematica-discreta",
+      "titulo": "Mathematics in Lean — cap. 6, Discrete Mathematics: `Finset` e `Fintype`, argumentos de contagem, tipos definidos indutivamente",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C06_Discrete_Mathematics.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-repositorio-de-projeto",
+      "titulo": "mathematics_in_lean — repositório de exercícios, usado como esqueleto de projeto com o Mathlib por dependência",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-projeto-formalizacao-propria",
+      "formato": "projeto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 1200,
+      "url": "https://github.com/leanprover-community/mathematics_in_lean",
+      "disponivel": true,
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-teoria-elementar-dos-numeros",
+      "titulo": "Mathematics in Lean — cap. 5, Elementary Number Theory: raízes irracionais, indução e recursão, infinitude dos primos",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C05_Elementary_Number_Theory.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/mil-topologia",
+      "titulo": "Mathematics in Lean — cap. 11, Topology: filtros, espaços métricos, espaços topológicos",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/mathlib-topologia-calculo-e-medida",
+      "formato": "exercicio",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/C11_Topology.html",
+      "disponivel": true,
+      "obra": "avigad-massot-mathematics-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
       "id": "rec:matematica/oliveira-diverio-claudio-matematica-intervalar",
       "titulo": "Fundamentos da Matemática Intervalar (Paulo Werlang de Oliveira, Tiarajú Asmuz Diverio & Dalcidio Claudio)",
       "rev": 1,
@@ -15232,6 +15820,171 @@
       "disponivel": true,
       "obra": "stewart-historia-da-simetria",
       "verificado_em": "2026-10-08"
+    },
+    {
+      "id": "rec:matematica/tpil-axiomas-e-computacao",
+      "titulo": "Theorem Proving in Lean 4 — cap. 12, Axioms and Computation",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-conversao-e-axiomas",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-classes-de-tipo",
+      "titulo": "Theorem Proving in Lean 4 — cap. 10, Type Classes",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-estruturas-registros-e-classes",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Type-Classes/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-estruturas-e-registros",
+      "titulo": "Theorem Proving in Lean 4 — cap. 9, Structures and Records",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-estruturas-registros-e-classes",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Structures-and-Records/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-inducao-e-recursao",
+      "titulo": "Theorem Proving in Lean 4 — cap. 8, Induction and Recursion",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-tipos-indutivos-e-recursao",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-interacao-com-o-lean",
+      "titulo": "Theorem Proving in Lean 4 — cap. 6, Interacting with Lean",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-taticas-e-interacao",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Interacting-with-Lean/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-modo-de-conversao",
+      "titulo": "Theorem Proving in Lean 4 — cap. 11, The Conversion Tactic Mode",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-conversao-e-axiomas",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 180,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/The-Conversion-Tactic-Mode/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-proposicoes-e-provas",
+      "titulo": "Theorem Proving in Lean 4 — cap. 3, Propositions and Proofs",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-proposicoes-e-provas",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 480,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-quantificadores-e-igualdade",
+      "titulo": "Theorem Proving in Lean 4 — cap. 4, Quantifiers and Equality",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-quantificadores-e-igualdade",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 480,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-taticas",
+      "titulo": "Theorem Proving in Lean 4 — cap. 5, Tactics",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-taticas-e-interacao",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Tactics/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-teoria-de-tipos-dependentes",
+      "titulo": "Theorem Proving in Lean 4 — caps. 1 e 2, Introduction e Dependent Type Theory",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-teoria-de-tipos-dependentes",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 420,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Dependent-Type-Theory/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:matematica/tpil-tipos-indutivos",
+      "titulo": "Theorem Proving in Lean 4 — cap. 7, Inductive Types",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:matematica/lean-tipos-indutivos-e-recursao",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
     },
     {
       "id": "rec:politica/arendt-ideologia-e-terror",

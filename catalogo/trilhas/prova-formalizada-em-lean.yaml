@@ -1,0 +1,336 @@
+# Trilha nascida de dois exemplares abertos, colados juntos, e é a junção que define o
+# recorte:
+#
+#   * *Theorem Proving in Lean 4*, de Jeremy Avigad, Leonardo de Moura, Soonho Kong e
+#     Sebastian Ullrich, com contribuições da comunidade Lean —
+#     https://lean-lang.org/theorem_proving_in_lean4/. O texto declara na abertura que
+#     esta versão supõe o Lean 4.33.0 (conferido em 2026-12-03).
+#   * *Mathematics in Lean*, de Jeremy Avigad e Patrick Massot, texto sob CC BY 4.0 —
+#     https://leanprover-community.github.io/mathematics_in_lean/. A página se identifica
+#     como "Mathematics in Lean v4.34.0 documentation" e traz copyright 2020–2025
+#     (conferido em 2026-12-03).
+#
+# Os dois não são duas trilhas: o primeiro ensina o sistema (teoria de tipos, lógica,
+# tática, indutivo, estrutura, axioma) e o segundo ensina a usá-lo no terreno real, que é
+# uma biblioteca matemática grande — e sem o primeiro o segundo não se sustenta de pé.
+# Daí a ordem: sete etapas de *Theorem Proving*, quatro de *Mathematics in Lean*, e uma
+# de projeto.
+#
+# Por que não é fatia de trilha:programacao/programacao-funcional-em-lean (a trilha
+# vizinha, do mesmo ecossistema): lá o objetivo é escrever programa, e a prova entra
+# como pré-condição de operação indexada e como demonstração de equivalência entre a
+# versão clara e a rápida — dois interlúdios e um capítulo. Aqui o objetivo é a prova e
+# a matemática formalizada: espaço vetorial, filtro, medida. A competência de tática é a
+# **mesma** e está reusada (comp:programacao/prova-interativa-em-tatica); o que muda é
+# tudo o que se apoia nela.
+#
+# Por que não é fatia de trilha:matematica/prova-e-calculo: ali a prova é escrita para
+# leitor humano e vale pelo argumento (Hammack, Euclides, Kline). Nenhuma etapa de lá
+# exige verificador, e nenhuma competência de lá fica obsoleta com esta — quem vem de lá
+# chega aqui com indução e quantificador na mão, e descobre a exigência nova, que é a
+# proibição do implícito.
+#
+# LIMITE DE VERIFICAÇÃO: de *Theorem Proving in Lean 4* foram lidos o sumário (12
+# capítulos) e a página de abertura; as subseções de cada capítulo **não** foram lidas,
+# de modo que a `descricao` das etapas do bloco A descreve o capítulo pelo título e pelo
+# lugar dele na sequência. De *Mathematics in Lean* foi lido o sumário **com** as
+# subseções de todos os 13 capítulos, que é o que está resumido nas etapas do bloco B.
+# Nenhum texto interno foi lido em nenhum dos dois. Os `duracao_min` são estimativa por
+# número de capítulos e densidade do assunto, não medição.
+versao_schema: 1
+trilha:
+  id: trilha:matematica/prova-formalizada-em-lean
+  titulo: Prova formalizada em Lean — da teoria de tipos à matemática no Mathlib
+  rev: 1
+  status: ativo
+  objetivo_declarado:
+    - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+      nivel: avancado
+    - competencia: comp:matematica/logica-formalizada
+      nivel: avancado
+    - competencia: comp:programacao/prova-interativa-em-tatica
+      nivel: avancado
+    - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+      nivel: avancado
+    - competencia: comp:matematica/estrutura-algebrica-formalizada
+      nivel: avancado
+    - competencia: comp:matematica/analise-e-medida-formalizadas
+      nivel: intermediario
+
+  relacionadas:
+    - trilha: trilha:matematica/prova-e-calculo
+      nota: >
+        As duas ensinam a demonstrar, e a diferença é o leitor. Lá a prova convence uma
+        pessoa e pode dizer "analogamente"; aqui ela convence um verificador e não pode
+        omitir passo nenhum. Quem cursou a trilha de prova e cálculo tem o conteúdo —
+        indução, quantificador, limite, derivada, integral, grupo — e encontra aqui os
+        mesmos enunciados com a exigência de explicitar o que a prosa deixava implícito.
+
+  # Bloco A (caps. de *Theorem Proving in Lean 4*) é quase uma corrente: cada capítulo
+  # supõe o anterior. O leque abre no fim dele — estrutura e classes (cap. 9–10) não
+  # dependem de conversão e axiomas (cap. 11–12) —, e o bloco B (*Mathematics in Lean*)
+  # parte de tática e lógica, não da teoria de tipos avançada: dá para começar o Mathlib
+  # antes de terminar os axiomas.
+  etapas:
+    # === Bloco A — o sistema, por *Theorem Proving in Lean 4* ================
+    - id: etapa:matematica/lean-teoria-de-tipos-dependentes
+      titulo: Teoria de tipos dependentes — o que é um termo, um tipo e um universo
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 1 e 2, que são o chão de tudo o que vem depois: o que um assistente de
+        prova faz e por que a linguagem é a mesma para programa e para prova; tipo como
+        termo, hierarquia de universos, função dependente, aplicação e abstração,
+        definição, redução e igualdade definicional. A etapa não prova nada ainda — ela
+        instala o vocabulário com que a prova será escrita.
+      esforco_estimado_min: 480
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+          nivel_resultante: iniciante
+
+    - id: etapa:matematica/lean-proposicoes-e-provas
+      titulo: Proposições e provas — a prova como termo cujo tipo é o enunciado
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 3, que é a virada conceitual do livro: a proposição é um tipo e a prova é
+        um habitante dele, de modo que verificar uma demonstração é conferir um tipo. Os
+        conectivos lógicos como tipos de dados — implicação como função, conjunção como
+        par, disjunção com dois construtores, negação como função ao absurdo — e as
+        primeiras demonstrações escritas como termos, antes de qualquer tática.
+      esforco_estimado_min: 540
+      opcional: false
+      requires:
+        - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:matematica/logica-formalizada
+          nivel_resultante: iniciante
+
+    - id: etapa:matematica/lean-quantificadores-e-igualdade
+      titulo: Quantificadores e igualdade — o universal, a testemunha e a reescrita
+      rev: 1
+      status: ativo
+      descricao: >
+        O cap. 4: quantificador universal como função dependente, existencial com a
+        testemunha que tem de ser construída, e a igualdade — com a substituição e a
+        reescrita que ela autoriza. É aqui que a lógica formal passa a alcançar os
+        enunciados que se escrevem em matemática de verdade, e onde aparece a cadeia de
+        cálculo que organiza a prova em passos conferíveis um a um.
+      esforco_estimado_min: 540
+      opcional: false
+      requires:
+        - competencia: comp:matematica/logica-formalizada
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:matematica/logica-formalizada
+          nivel_resultante: intermediario
+
+    - id: etapa:matematica/lean-taticas-e-interacao
+      titulo: Táticas e interação com o Lean — construir a prova conversando com o objetivo
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 5 e 6. A tática como instrução que transforma o objetivo exibido pelo
+        editor, em vez do termo de prova escrito à mão: introdução, aplicação, reescrita,
+        divisão em casos, e os combinadores que encadeiam táticas. E a outra metade, que é
+        o ofício de usar o sistema — importar, abrir espaço de nomes, inspecionar
+        definição e tipo, ler a mensagem de erro, e decidir quando a prova em tática fica
+        pior que o termo explícito.
+      esforco_estimado_min: 600
+      opcional: false
+      requires:
+        - competencia: comp:matematica/logica-formalizada
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_resultante: iniciante
+
+    - id: etapa:matematica/lean-tipos-indutivos-e-recursao
+      titulo: Tipos indutivos, indução e recursão — o princípio que o sistema gera
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 7 e 8, que são o motor da matemática discreta formalizada: o tipo
+        indutivo com seus construtores, o princípio de recursão e de indução que o sistema
+        deriva dele, a família indutiva, e o casamento de padrão com a recursão bem
+        fundada — incluindo o caso em que a terminação não é estrutural e precisa ser
+        justificada. A etapa fecha a ponte entre definir por recursão e provar por
+        indução: são a mesma construção.
+      esforco_estimado_min: 660
+      opcional: false
+      requires:
+        - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+          nivel_minimo: iniciante
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+          nivel_resultante: intermediario
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_resultante: intermediario
+
+    - id: etapa:matematica/lean-estruturas-registros-e-classes
+      titulo: Estruturas, registros e classes de tipo — como uma hierarquia matemática se escreve
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 9 e 10: a estrutura como tipo indutivo de um construtor, com campos,
+        projeções e notação de registro; a estrutura que carrega axiomas junto com
+        operações; e a classe de tipo com sua busca de instância, que é o mecanismo com
+        que uma biblioteca matemática organiza monoide, grupo e anel sem repetir
+        enunciado. É o capítulo que explica por que, no Mathlib, um lema sobre grupo vale
+        para um tipo concreto sem ninguém reescrevê-lo.
+      esforco_estimado_min: 540
+      opcional: false
+      requires:
+        - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:matematica/estrutura-algebrica-formalizada
+          nivel_resultante: iniciante
+
+    - id: etapa:matematica/lean-conversao-e-axiomas
+      titulo: Modo de conversão e axiomas — reescrever dentro do termo, e o preço de cada axioma
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 11 e 12, que fecham o bloco do sistema pelos dois lados mais finos: o
+        modo de conversão, para reescrever numa subexpressão precisa quando a reescrita
+        global não serve; e os axiomas que o assistente pode adotar — escolha,
+        extensionalidade de proposição, irrelevância de prova — com a pergunta que o
+        capítulo faz de cada um: o que ele permite enunciar, e o que deixa de computar
+        quando uma definição depende dele.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: intermediario
+        - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:matematica/teoria-de-tipos-como-fundamento
+          nivel_resultante: avancado
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_resultante: avancado
+
+    # === Bloco B — o terreno, por *Mathematics in Lean* =====================
+    - id: etapa:matematica/mathlib-calculo-e-logica-na-pratica
+      titulo: Calcular e provar dentro do Mathlib — identidades, lemas e a lógica em uso
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 2 e 3 de *Mathematics in Lean*, que são a entrada no terreno real: calcular
+        com reescrita, provar identidades em estrutura algébrica, achar e aplicar o teorema
+        que a biblioteca já tem, e os cinco exercícios de lógica em uso — implicação e
+        universal, existencial, negação, conjunção e equivalência, disjunção — terminando
+        em sequências e convergência, que é a primeira prova de análise com épsilon.
+      esforco_estimado_min: 720
+      opcional: false
+      requires:
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: intermediario
+        - competencia: comp:matematica/logica-formalizada
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_resultante: iniciante
+        - competencia: comp:matematica/logica-formalizada
+          nivel_resultante: avancado
+
+    - id: etapa:matematica/mathlib-conjuntos-funcoes-e-aritmetica
+      titulo: Conjuntos, funções, teoria elementar dos números e matemática discreta
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 4, 5 e 6: conjuntos e funções como o Mathlib os enuncia, com o
+        Schröder-Bernstein como exercício de fecho; raízes irracionais, indução e recursão,
+        e a infinitude dos primos na teoria elementar dos números; e a matemática discreta
+        com `Finset` e `Fintype`, argumentos de contagem e tipos definidos indutivamente.
+        É o bloco em que se aprende a falar a língua da biblioteca em vez de redefinir o
+        que ela já tem.
+      esforco_estimado_min: 780
+      opcional: false
+      requires:
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_resultante: intermediario
+
+    - id: etapa:matematica/mathlib-estruturas-hierarquias-e-algebra
+      titulo: Estruturas, hierarquias, grupos, anéis e álgebra linear
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 7 a 10, que são o coração algébrico do livro: definir estrutura e
+        registrá-la na hierarquia (com os inteiros de Gauss construídos do zero), morfismo
+        e subobjeto, monoide, grupo e anel, e a álgebra linear na forma da biblioteca —
+        espaço vetorial e aplicação linear, subespaço e quociente, endomorfismo, matriz,
+        base e dimensão. Aqui a hierarquia de classes do bloco A deixa de ser mecanismo e
+        passa a ser a matemática.
+      esforco_estimado_min: 900
+      opcional: false
+      requires:
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_minimo: intermediario
+        - competencia: comp:matematica/estrutura-algebrica-formalizada
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:matematica/estrutura-algebrica-formalizada
+          nivel_resultante: avancado
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_resultante: avancado
+
+    - id: etapa:matematica/mathlib-topologia-calculo-e-medida
+      titulo: Topologia, cálculo diferencial e teoria da medida — o filtro como linguagem do limite
+      rev: 1
+      status: ativo
+      descricao: >
+        Os caps. 11 a 13: o filtro, que é a resposta do Mathlib ao problema de ter uma
+        definição de limite por caso, e com ele espaço métrico e espaço topológico;
+        cálculo diferencial elementar e em espaço normado; e integração com teoria da
+        medida — conjunto mensurável, medida e integral. É a parte em que a formalização
+        deixa de seguir o livro-texto de graduação e passa a exigir a abstração que torna
+        a biblioteca viável.
+      esforco_estimado_min: 900
+      opcional: false
+      requires:
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_minimo: avancado
+        - competencia: comp:matematica/logica-formalizada
+          nivel_minimo: avancado
+      teaches:
+        - competencia: comp:matematica/analise-e-medida-formalizadas
+          nivel_resultante: intermediario
+
+    # === Projeto =============================================================
+    - id: etapa:matematica/lean-projeto-formalizacao-propria
+      titulo: Projeto — formalizar um resultado próprio, no estilo da biblioteca
+      rev: 1
+      status: ativo
+      descricao: >
+        Nenhum dos dois livros termina em projeto: *Theorem Proving* acaba nos axiomas e
+        *Mathematics in Lean* nos exercícios de medida. A etapa é escolher um resultado que
+        se saiba demonstrar em papel — e que não esteja ainda no Mathlib, ou esteja numa
+        generalidade diferente — e formalizá-lo num projeto próprio: enunciado com as
+        hipóteses explícitas, prova sem `sorry`, reuso dos lemas da biblioteca em vez de
+        cópias locais, e nomes na convenção dela. Fecha-se quando o verificador aceita o
+        arquivo e o autor consegue mostrar quais passos da prova de papel estavam
+        implícitos e tiveram de ser escritos.
+      esforco_estimado_min: 1200
+      opcional: false
+      requires:
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_minimo: intermediario
+        - competencia: comp:programacao/prova-interativa-em-tatica
+          nivel_minimo: avancado
+        - competencia: comp:matematica/analise-e-medida-formalizadas
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:matematica/formalizacao-em-biblioteca-matematica
+          nivel_resultante: avancado
+
+  etapas_referenciadas: []
