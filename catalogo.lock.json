@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 83,
-  "gerado_em": "2026-12-02T17:28:42+00:00",
-  "hash": "sha256:891855db47d061a73fe28b441e2303ec1bc0bc0ea105f2fc60ce42a85f29ddc4",
+  "catalogo_versao": 84,
+  "gerado_em": "2026-12-03T22:19:34+00:00",
+  "hash": "sha256:a7eafe6902dc6e261cc62ee662c2aeb29ac66d475c39d93e7911605f84c83d79",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -1389,12 +1389,28 @@
       "descricao": "O compilador visto como sequência de fases: que representação cada uma recebe e qual entrega à seguinte, a tabela de símbolos como estrutura que as atravessa todas, a distinção entre erro léxico, sintático e semântico, e o ponto em que um interpretador deixa de seguir o mesmo caminho.\n"
     },
     {
+      "id": "comp:programacao/desempenho-em-linguagem-funcional",
+      "titulo": "Desempenho em linguagem funcional — recursão de cauda, estrutura mutada no lugar e a equivalência demonstrada",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Partindo de uma função recursiva direta que estoura a pilha ou aloca demais, entregar uma versão em recursão de cauda com acumulador **e** a prova, verificada pela máquina, de que as duas devolvem o mesmo resultado para toda entrada. Implementar em seguida um algoritmo que itera sobre vetor (ordenação por inserção, por exemplo) com índice limitado por prova e terminação justificada, e apresentar a medição que mostra o ganho, dizendo em que ponto a mutação no lugar deixa de acontecer se uma referência extra ao vetor sobrevive.",
+      "descricao": "Fazer programa funcional rápido sem deixar de poder confiar nele: a recursão de cauda e o acumulador, o custo em tempo e em espaço da estrutura persistente, o vetor com mutação no lugar quando a contagem de referências permite, a terminação de um laço sobre vetor demonstrada em vez de adivinhada, e a prova de que a versão rápida computa o mesmo que a versão clara.\n"
+    },
+    {
       "id": "comp:programacao/geracao-de-codigo",
       "titulo": "Geração de código — código intermediário, ambiente de execução e código final",
       "rev": 1,
       "status": "ativo",
       "verificacao": "Gerar código intermediário de três endereços para um trecho com atribuição, expressão aritmética, teste e laço, e traduzi-lo para o assembly de uma arquitetura ou para o código de uma máquina virtual de sua escolha. Desenhar o registro de ativação de uma chamada com dois parâmetros e uma variável local, dizendo quem empilha o quê e em que momento, e mostrar como o código gerado alcança cada um dos três.",
       "descricao": "Da árvore anotada ao código que roda: o código intermediário de três endereços, a tradução de atribuição, expressão, teste e laço, o ambiente de execução — o registro de ativação, a passagem de parâmetro, a variável local e o endereçamento dela — e a emissão do código final para uma arquitetura concreta.\n"
+    },
+    {
+      "id": "comp:programacao/monadas-e-transformadores",
+      "titulo": "Mônadas e transformadores — efeito encapsulado, contrato verificado e pilha montada",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Implementar instâncias de funtor, aplicativo e mônada para um tipo próprio de cálculo que pode falhar com mensagem, e demonstrar com testes que elas satisfazem as leis (identidade e composição, associatividade do encadeamento). Em seguida, montar na linguagem uma pilha de pelo menos dois transformadores — estado e erro — e mostrar, com uma execução que falha no meio, que as duas ordens de empilhamento dão resultados diferentes, dizendo qual delas preserva o estado escrito antes da falha e por quê.",
+      "descricao": "O efeito como estrutura de dados: funtor, funtor aplicativo e mônada como as três interfaces, a notação imperativa que o açúcar sintático dá à mônada, as leis que cada uma exige de uma instância, o encadeamento que encerra cedo em caso de falha, e o transformador que acrescenta um efeito a outra mônada — com a diferença de ordem na pilha.\n"
     },
     {
       "id": "comp:programacao/pratica-da-programacao",
@@ -1413,12 +1429,52 @@
       "descricao": "Escrever programa que fala com o sistema operacional, em qualquer linguagem: o descritor de arquivo como fluxo de bytes sem fronteira de registro, a leitura parcial e o estado que sobrevive entre duas leituras, o processo filho e os canais que o ligam a quem o lançou, a estrutura de dados agregada e a diferença entre guardar uma cópia e guardar referência ao mesmo dado, e o programa repartido em mais de um módulo com uma construção que o liga. Não é uma linguagem, e por isso não substitui nenhuma: é o mínimo que Rust, C e JavaScript cobram igualmente de quem vai escrever código de sistema.\n"
     },
     {
+      "id": "comp:programacao/programacao-funcional-pura",
+      "titulo": "Programação funcional pura — dado imutável, tipo algébrico, casamento de padrão e recursão total",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Numa linguagem funcional de avaliação estrita, declarar um tipo algébrico próprio (árvore ou lista) e implementar sobre ele mapeamento, filtragem e dobra sem mutação e sem laço, com casamento de padrão que o compilador aceite como exaustivo. Dado um caso que o compilador recuse por não terminar, dizer qual argumento deixou de diminuir e reescrever a função para que ele diminua.",
+      "descricao": "Escrever programa como avaliação de expressão, sem mutação nem comando: definição e aplicação de função, estrutura e tipo de dado algébrico com seus construtores, casamento de padrão exaustivo, polimorfismo paramétrico, função de ordem superior, e a recursão estrutural que termina porque consome o argumento.\n"
+    },
+    {
+      "id": "comp:programacao/projeto-funcional-com-efeito",
+      "titulo": "Projeto funcional com efeito — a ação como valor, o compilador em lote e o pacote",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Criar um projeto do zero com o gerenciador de construção da linguagem, compilar um executável e rodá-lo fora do editor. O programa deve reimplementar o `cat` do UNIX: ler os arquivos nomeados na linha de comando, ou a entrada padrão quando não houver nenhum, reportar em erro padrão o arquivo que não abriu e sair com código diferente de zero. Explicar, apontando o tipo, por que o valor devolvido pela função que lê um arquivo não é o conteúdo dele.",
+      "descricao": "Levar código puro a programa executável: a ação de entrada e saída como *valor* que descreve o efeito em vez de executá-lo, o ponto de entrada que o sistema roda, o compilador em lote e o gerenciador de pacotes e de construção, e a leitura de argumento, entrada padrão e arquivo com tratamento do que falhou.\n"
+    },
+    {
+      "id": "comp:programacao/prova-interativa-em-tatica",
+      "titulo": "Prova interativa — proposição como tipo, termo como prova e a tática que fecha o objetivo",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Com um assistente de prova, fechar três objetivos de naturezas diferentes: uma igualdade que a avaliação decide, uma propriedade quantificada sobre lista ou número natural que exige indução (com o caso base e o passo indutivo nomeados), e uma pré-condição de limite que torna total uma operação de acesso indexado. Mostrar o estado do objetivo antes e depois de cada tática, e explicar por que o programa que usa a operação indexada não precisa conferir o limite em tempo de execução.",
+      "descricao": "Provar afirmação sobre programa com a ajuda da máquina: a proposição como tipo e a prova como valor desse tipo, os conectivos lógicos como tipos de dados, a prova exigida como argumento de uma operação que de outro modo seria insegura, a tática como construtora de prova num objetivo exibido pelo editor, a indução como tática e a diferença entre decidir por avaliação e demonstrar por indução.\n"
+    },
+    {
       "id": "comp:programacao/python-dados",
       "titulo": "Python aplicado a dados",
       "rev": 1,
       "status": "ativo",
       "verificacao": "Dado um CSV sujo, escrever um script que carregue, limpe e agregue os dados, executando em ambiente isolado com dependências declaradas em arquivo.",
       "descricao": "Escrever Python idiomático para manipular dados, usando ambientes isolados, notebooks e bibliotecas de terceiros.\n"
+    },
+    {
+      "id": "comp:programacao/sobrecarga-por-classe-de-tipo",
+      "titulo": "Sobrecarga por classe de tipo — instância, busca de instância e coerção",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Declarar um tipo numérico com invariante própria (inteiro positivo, por exemplo) e fazê-lo aceitar literal numérico, soma e comparação pelos mesmos operadores dos tipos embutidos, só por instância — sem função de nome novo. Escrever em seguida uma função polimórfica que só aceite tipos com essas instâncias, mostrar a mensagem que o compilador dá quando falta uma, e explicar por que sobrecarga de função por número e tipo de argumento não resolveria o mesmo problema.",
+      "descricao": "Dar significado a um operador, a um literal ou a uma função para um tipo novo sem tocar em quem os usa: a classe de tipo como contrato, a instância como implementação, a restrição que uma função polimórfica declara sobre o parâmetro de tipo, o controle da busca de instância (prioridade, instância padrão, parâmetro implícito) e a coerção automática entre tipos.\n"
+    },
+    {
+      "id": "comp:programacao/tipos-dependentes",
+      "titulo": "Tipos dependentes — família indexada, tipo calculado e o preço de usá-los",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Declarar uma família indexada pelo comprimento (vetor) e implementar sobre ela uma operação cujo tipo impeça o erro de índice — concatenação, ou acesso que exige índice limitado —, de modo que o uso fora dos limites não compile. Em seguida, descrever um esquema de dados com um universo de códigos e um intérprete que calcule o tipo da consulta a partir do esquema, e mostrar uma consulta malformada sendo rejeitada na compilação. Por fim, apresentar um caso em que a abordagem custou mais do que entregou, dizendo o que a tornou pior.",
+      "descricao": "Programar onde tipo e programa não estão separados: a família indexada por valor, a função que devolve tipo, o padrão de projeto em que um universo de códigos descreve os dados e um intérprete calcula o tipo de cada código, a distinção entre parâmetro e índice de um tipo de dado, e as armadilhas — o tipo que não reduz, a igualdade que o compilador não vê e a mensagem de erro que fica ilegível.\n"
     },
     {
       "id": "comp:so/arvore-do-sistema-e-ambiente-isolado",
@@ -6803,6 +6859,310 @@
       ]
     },
     {
+      "id": "etapa:programacao/lean-classes-de-tipo",
+      "titulo": "Sobrecarga e classes de tipo — do número positivo à coerção",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 660,
+      "descricao": "O cap. 3, que começa pelo problema que a sobrecarga de função não resolve: uma função polimórfica não consegue restringir o parâmetro de tipo aos tipos que têm a implementação. A espinha é a do livro — o tipo dos números positivos, classe de tipo e polimorfismo, controle da busca de instância, vetor e indexação, classes padrão e coerção.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_minimo": "iniciante"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/sobrecarga-por-classe-de-tipo",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-desempenho-com-prova",
+      "titulo": "Programação, prova e desempenho — recursão de cauda, vetor mutado e equivalência",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 960,
+      "descricao": "O cap. 8, o mais longo, em que as duas metades do livro se encontram: programa rápido exige prova. Recursão de cauda com acumulador, a prova de que a versão rápida equivale à clara, vetor e terminação de laço que o compilador não presume, mais desigualdades, números limitados, a ordenação por inserção com mutação do vetor no lugar, e os tipos especiais cuja representação em tempo de execução não é a que a definição sugere.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/tipos-dependentes",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_resultante": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/desempenho-em-linguagem-funcional",
+          "nivel_resultante": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-expressao-tipo-e-dado",
+      "titulo": "Conhecer o Lean — expressão avaliada, tipo, definição e tipo de dado",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 780,
+      "descricao": "O cap. 1 inteiro, que é o ambiente e a linguagem antes de qualquer programa: avaliar expressão com `#eval`, pedir tipo com `#check`, definição de função, estrutura, tipo de dado com construtores e casamento de padrão, polimorfismo, e caractere, cadeia e fatia. A prática que o livro põe antes do \"Hello, world!\" é outra: em vez de REPL, o editor responde dentro do texto do programa, e o aluno aprende lendo a mensagem que o servidor de linguagem devolve enquanto escreve.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "teaches": [
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-funtor-aplicativo-e-contrato",
+      "titulo": "Funtor, aplicativo e mônada — o contrato de cada um e os universos",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 600,
+      "descricao": "O cap. 5 desfaz a leitura fácil de que funtor é recipiente e mônada é efeito: o mesmo tipo opcional é as duas coisas, e a diferença está em qual perspectiva o programa usa. Estrutura e herança, funtor aplicativo, o contrato que uma instância tem de satisfazer, a classe de alternativa com falha e escolha, os universos de tipos, e as definições completas das três classes como elas realmente são na biblioteca.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel_minimo": "iniciante"
+        },
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel_resultante": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-monadas",
+      "titulo": "Mônadas — uma API para muitas aplicações, e a notação `do`",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 600,
+      "descricao": "O cap. 4, que chega à mônada pelo que ela unifica: a cadeia de verificações de nulo, a propagação de erro e o registro de log, três conveniências que em outras linguagens o projetista tem de antecipar uma por uma. A classe `Monad`, o exemplo da aritmética em mônadas, a notação `do` como açúcar para o encadeamento, e a mônada `IO` relida como instância do mesmo contrato.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/sobrecarga-por-classe-de-tipo",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/projeto-funcional-com-efeito",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-programa-no-mundo",
+      "titulo": "Hello, World! — a ação como valor, o projeto compilado e o `cat` reescrito",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "O cap. 2: sair do editor e produzir executável. Rodar um programa, o passo a passo de como a ação de entrada e saída é um *valor* que descreve o efeito em vez de executá-lo, iniciar um projeto com o `lake`, e o exemplo trabalhado do capítulo — uma reimplementação do `cat` que lê arquivos nomeados ou a entrada padrão e reporta o que não abriu.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/projeto-funcional-com-efeito",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-projeto-programa-provado",
+      "titulo": "Projeto — um programa Lean com índice provado, efeito na borda e medição",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 1200,
+      "descricao": "A etapa que o livro não tem: ele termina em indicações de leitura, e o objetivo declarado desta trilha é escrever programa. Um projeto próprio, compilado com o `lake` e rodado fora do editor, que leia dado externo, o valide na borda e carregue para dentro uma representação em que o estado inválido não compile — índice limitado por prova, não por conferência em tempo de execução. Fecha-se quando existe a prova de equivalência entre a versão clara e a rápida de pelo menos uma função, com a medição do ganho ao lado. O manual da linguagem, *Theorem Proving in Lean 4* e *Metaprogramming in Lean 4* são as vias que o próprio cap. 9 indica para o que o livro não cobriu.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/tipos-dependentes",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel_minimo": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/projeto-funcional-com-efeito",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/desempenho-em-linguagem-funcional",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/tipos-dependentes",
+          "nivel_resultante": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/projeto-funcional-com-efeito",
+          "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-proposicao-prova-e-indexacao",
+      "titulo": "Interlúdio — proposição, prova e o índice que exige evidência",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 420,
+      "descricao": "O primeiro interlúdio, que é onde a prova entra por necessidade de programador, não de matemático: proposição e prova, as primeiras táticas, os conectivos lógicos, a evidência passada como argumento de função, e o acesso a lista sem evidência — a operação que devolve opção porque não há prova de que o índice está dentro. Fecha com a leitura das mensagens de erro que esse trecho produz, e com os exercícios do capítulo.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-tatica-inducao-e-prova",
+      "titulo": "Interlúdio — tática, indução e a prova jogada em poucos golpes",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "O segundo interlúdio, sobre provar de verdade: a nota do autor sobre prova e interface — a prova se escreve conversando com o objetivo que o editor exibe —, recursão e indução como a mesma forma, a tática de indução, o \"tactic golf\" que reduz a prova escrita, indução sobre outros tipos de dados e a tática `grind`. Termina nos exercícios do capítulo, que é onde se descobre se a tática foi entendida ou copiada.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "iniciante"
+        },
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-tipos-dependentes",
+      "titulo": "Programar com tipos dependentes — família indexada, universo e consulta tipada",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 720,
+      "descricao": "O cap. 7, que derruba o selo entre o mundo dos tipos e o dos programas: em Lean programa computa tipo e tipo contém programa. Família indexada por valor, o padrão de projeto do universo de códigos com intérprete, o exemplo trabalhado das consultas tipadas — um esquema de banco em que a consulta malformada não compila —, índice contra parâmetro e nível de universo, e a seção que o livro reserva para as armadilhas: tipo que não reduz e erro ilegível.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/sobrecarga-por-classe-de-tipo",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/tipos-dependentes",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:programacao/lean-transformadores-de-monada",
+      "titulo": "Transformadores de mônada — o kit de construção e a ordem da pilha",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 540,
+      "descricao": "O cap. 6: em vez de escrever à mão cada mônada com seus efeitos, acrescentar um efeito a uma mônada existente. Combinar `IO` e leitor, o kit de construção de mônadas, a ordenação dos transformadores — duas pilhas com os mesmos componentes dão resultados diferentes —, e os recursos adicionais da notação `do`. É aqui que a forma de aplicação que o capítulo descreve fica inteira: núcleo puro testável, mônada na borda.\n",
+      "trilha": "trilha:programacao/programacao-funcional-em-lean",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel_resultante": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/projeto-funcional-com-efeito",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
       "id": "etapa:programacao/pratica-da-programacao",
       "titulo": "A prática da programação — estilo, depuração, teste e desempenho",
       "rev": 1,
@@ -9508,6 +9868,65 @@
       ],
       "etapas_referenciadas": [
         "etapa:so/linha-de-comando"
+      ]
+    },
+    {
+      "id": "trilha:programacao/programacao-funcional-em-lean",
+      "titulo": "Programação funcional em Lean — da expressão avaliada ao programa provado",
+      "rev": 1,
+      "status": "ativo",
+      "objetivo_declarado": [
+        {
+          "competencia": "comp:programacao/programacao-funcional-pura",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/monadas-e-transformadores",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/tipos-dependentes",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/prova-interativa-em-tatica",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/projeto-funcional-com-efeito",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:programacao/sobrecarga-por-classe-de-tipo",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:programacao/desempenho-em-linguagem-funcional",
+          "nivel": "intermediario"
+        }
+      ],
+      "etapas": [
+        "etapa:programacao/lean-expressao-tipo-e-dado",
+        "etapa:programacao/lean-programa-no-mundo",
+        "etapa:programacao/lean-proposicao-prova-e-indexacao",
+        "etapa:programacao/lean-classes-de-tipo",
+        "etapa:programacao/lean-monadas",
+        "etapa:programacao/lean-funtor-aplicativo-e-contrato",
+        "etapa:programacao/lean-transformadores-de-monada",
+        "etapa:programacao/lean-tipos-dependentes",
+        "etapa:programacao/lean-tatica-inducao-e-prova",
+        "etapa:programacao/lean-desempenho-com-prova",
+        "etapa:programacao/lean-projeto-programa-provado"
+      ],
+      "relacionadas": [
+        {
+          "trilha": "trilha:matematica/prova-e-calculo",
+          "nota": "As duas provam, e a diferença é quem confere. Na trilha de matemática a prova é escrita para um leitor humano e vale pelo argumento; aqui ela é um valor cujo tipo o compilador aceita ou recusa, e serve de pré-condição para o programa rodar sem conferência em tempo de execução. Quem vem de lá já tem indução e quantificador; o que muda é a exigência de que nenhum passo fique implícito."
+        },
+        {
+          "trilha": "trilha:web/typescript-sistema-de-tipos",
+          "nota": "TypeScript e Lean põem o tipo no centro, mas o selo entre tipo e programa só se rompe de um lado. Lá o tipo é apagado antes de rodar e descreve valor de JavaScript; aqui o tipo contém programa, depende de valor e é computado na compilação. Quem cursou a trilha de TypeScript reconhece união discriminada e estreitamento na família indexada — e descobre o que falta a eles: a prova."
+        }
       ]
     },
     {
@@ -15108,6 +15527,171 @@
       "verificado_em": "2026-10-19"
     },
     {
+      "id": "rec:programacao/fp-in-lean-classes-de-tipo",
+      "titulo": "Functional Programming in Lean — cap. 3, Overloading and Type Classes: números positivos, polimorfismo, busca de instância, vetores e indexação, classes padrão e coerções",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-classes-de-tipo",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 600,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-conhecer-o-lean",
+      "titulo": "Functional Programming in Lean (Christiansen) — cap. 1, Getting to Know Lean: expressão, tipo, definição, estrutura, tipo de dado, polimorfismo e cadeias",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-expressao-tipo-e-dado",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 700,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-desempenho",
+      "titulo": "Functional Programming in Lean — cap. 8, Programming, Proving, and Performance: recursão de cauda, prova de equivalência, vetores e terminação, desigualdades, números limitados, ordenação por inserção e tipos especiais",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-desempenho-com-prova",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 840,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-funtor-e-aplicativo",
+      "titulo": "Functional Programming in Lean — cap. 5, Functors, Applicative Functors, and Monads: estrutura e herança, o contrato do aplicativo, alternativas, universos e as definições completas",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-funtor-aplicativo-e-contrato",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 540,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Functors___-Applicative-Functors___-and-Monads/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-hello-world",
+      "titulo": "Functional Programming in Lean — cap. 2, Hello, World!: rodar um programa, passo a passo, iniciar um projeto e o exemplo trabalhado do `cat`",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-programa-no-mundo",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 420,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Hello___-World___/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-monadas",
+      "titulo": "Functional Programming in Lean — cap. 4, Monads: uma API para muitas aplicações, a classe Monad, aritmética em mônadas, a notação `do` e a mônada IO",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-monadas",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 540,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Monads/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-next-steps",
+      "titulo": "Functional Programming in Lean — cap. 9, Next Steps: o que o livro não cobriu e onde continuar (aprender Lean, matemática, tipos dependentes em computação)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-projeto-programa-provado",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 60,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Next-Steps/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-proposicoes-e-provas",
+      "titulo": "Functional Programming in Lean — Interlude: Propositions, Proofs, and Indexing (proposição, táticas, conectivos, evidência como argumento, indexação sem evidência e exercícios)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-proposicao-prova-e-indexacao",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Interlude___-Propositions___-Proofs___-and-Indexing/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-taticas-e-inducao",
+      "titulo": "Functional Programming in Lean — Interlude: Tactics, Induction, and Proofs (prova e interface, recursão e indução, a tática de indução, tactic golf, outros tipos de dados, a tática grind e exercícios)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-tatica-inducao-e-prova",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 420,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Interlude___-Tactics___-Induction___-and-Proofs/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-tipos-dependentes",
+      "titulo": "Functional Programming in Lean — cap. 7, Programming with Dependent Types: famílias indexadas, o padrão do universo, consultas tipadas, índice contra parâmetro e as armadilhas",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-tipos-dependentes",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 660,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Programming-with-Dependent-Types/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/fp-in-lean-transformadores",
+      "titulo": "Functional Programming in Lean — cap. 6, Monad Transformers: combinar IO e leitor, o kit de construção, a ordem dos transformadores e mais recursos do `do`",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-transformadores-de-monada",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 480,
+      "url": "https://lean-lang.org/functional_programming_in_lean/Monad-Transformers/",
+      "disponivel": true,
+      "obra": "christiansen-fp-in-lean",
+      "verificado_em": "2026-12-03"
+    },
+    {
       "id": "rec:programacao/kernighan-pike-tpop",
       "titulo": "The Practice of Programming (Kernighan & Pike) — caps. 1-2 e 4-8: estilo, algoritmos, interfaces, depuração, teste, desempenho, portabilidade",
       "rev": 1,
@@ -15226,6 +15810,36 @@
       "disponivel": true,
       "obra": "kernighan-ritchie-c",
       "verificado_em": "2026-10-15"
+    },
+    {
+      "id": "rec:programacao/lean-manual-de-referencia",
+      "titulo": "The Lean Language Reference — manual da linguagem, consultado durante o projeto",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-projeto-programa-provado",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://lean-lang.org/doc/reference/latest/",
+      "disponivel": true,
+      "obra": "lean-language-reference",
+      "verificado_em": "2026-12-03"
+    },
+    {
+      "id": "rec:programacao/metaprogramming-in-lean-4",
+      "titulo": "Metaprogramming in Lean 4 — notação, macro e tática própria, se o projeto chegar a precisar estender a linguagem",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-projeto-programa-provado",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 480,
+      "url": "https://leanprover-community.github.io/lean4-metaprogramming-book/",
+      "disponivel": true,
+      "obra": "metaprogramming-in-lean-4",
+      "verificado_em": "2026-12-03"
     },
     {
       "id": "rec:programacao/pike-notas-sobre-c",
@@ -15360,6 +15974,21 @@
       "disponivel": true,
       "obra": "klabnik-nichols-rust-book",
       "verificado_em": "2026-10-19"
+    },
+    {
+      "id": "rec:programacao/theorem-proving-in-lean-4",
+      "titulo": "Theorem Proving in Lean 4 — tutorial de escrita de provas, para o que o projeto exige além do livro",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:programacao/lean-projeto-programa-provado",
+      "formato": "texto",
+      "idioma": "en",
+      "custo": 0.0,
+      "duracao_min": 600,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/",
+      "disponivel": true,
+      "obra": "theorem-proving-in-lean-4",
+      "verificado_em": "2026-12-03"
     },
     {
       "id": "rec:so/blfs-alem-do-sistema-base",
