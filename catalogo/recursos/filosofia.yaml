@@ -395,6 +395,27 @@ recursos:
     disponivel: true
     verificado_em: 2026-11-15
 
+  # Terceira via, e a única em pt-BR: *The Singularity Is Nearer* (2024) é o
+  # mesmo argumento revisto vinte anos depois, com as previsões de 2005 já
+  # confrontadas pelo próprio autor — obra distinta de *The Singularity Is Near*,
+  # não outra edição dele. Edição da Goya (2024), trad. Renato Marques, 512 p.,
+  # ISBN 978-85-7657-660-0; ficha e preço de tabela (R$ 104,90) lidos na
+  # Martins Fontes Paulista em 2026-12-09. Duração estimada pela paginação, no
+  # ritmo das outras duas vias.
+  - id: rec:filosofia/kurzweil-singularidade-esta-mais-proxima
+    etapa: etapa:filosofia/singularidade-de-kurzweil
+    titulo: "A Singularidade Está Mais Próxima: a fusão do ser humano com o poder da inteligência artificial (Ray Kurzweil; trad. Renato Marques; São Paulo: Goya, 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 105
+    duracao_min: 600
+    url: https://www.martinsfontespaulista.com.br/a-singularidade-esta-mais-proxima-1102070/p
+    obra: kurzweil-singularidade-esta-mais-proxima
+    disponivel: true
+    verificado_em: 2026-12-09
+
   # --- etapa:filosofia/informacao-que-perdeu-o-corpo ----------------------
   # Sumário conferido na University of Chicago Press: prólogo e 11 capítulos, 364 p.
   # A etapa pede o prólogo, o cap. 1 e o 11 (a conclusão), ~80 p. densas.

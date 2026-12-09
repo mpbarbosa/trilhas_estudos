@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 85,
-  "gerado_em": "2026-12-03T22:26:33+00:00",
-  "hash": "sha256:1ae7e47a1397ecd1d50e53559bfee096f2943d95203c068fc74adfcc0e1faf81",
+  "catalogo_versao": 86,
+  "gerado_em": "2026-12-09T20:27:38+00:00",
+  "hash": "sha256:744e15c7e1ca5a7f200e7e273d3c7a2e270dc8646afe2de0336caf871a831c39",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -3686,7 +3686,7 @@
       "rev": 1,
       "status": "ativo",
       "esforco_estimado_min": 420,
-      "descricao": "O argumento transumanista na forma mais citada: a técnica cresce em ritmo exponencial, e a extrapolação leva a máquinas que excedem a inteligência humana e, depois, à fusão das duas. *The Singularity Is Near* (2005) é a formulação madura, e a etapa pede os capítulos que expõem a lei dos retornos acelerados e a resposta aos críticos; *The Age of Spiritual Machines* (1999) é a primeira versão do mesmo argumento e serve de via alternativa. O corte é separar a curva medida da curva extrapolada, e conferir as previsões datadas contra o que se passou desde então.\n",
+      "descricao": "O argumento transumanista na forma mais citada: a técnica cresce em ritmo exponencial, e a extrapolação leva a máquinas que excedem a inteligência humana e, depois, à fusão das duas. *The Singularity Is Near* (2005) é a formulação madura, e a etapa pede os capítulos que expõem a lei dos retornos acelerados e a resposta aos críticos; *The Age of Spiritual Machines* (1999) é a primeira versão do mesmo argumento e serve de via alternativa, e *A Singularidade Está Mais Próxima* (2024) é a revisão do autor, em pt-BR. O corte é separar a curva medida da curva extrapolada, e conferir as previsões datadas contra o que se passou desde então.\n",
       "trilha": "trilha:filosofia/pos-humano-transumano-e-ciborgue",
       "opcional": false,
       "requires": [
@@ -12503,6 +12503,21 @@
       "disponivel": true,
       "obra": "kurzweil-age-of-spiritual-machines",
       "verificado_em": "2026-11-15"
+    },
+    {
+      "id": "rec:filosofia/kurzweil-singularidade-esta-mais-proxima",
+      "titulo": "A Singularidade Está Mais Próxima: a fusão do ser humano com o poder da inteligência artificial (Ray Kurzweil; trad. Renato Marques; São Paulo: Goya, 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:filosofia/singularidade-de-kurzweil",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 105.0,
+      "duracao_min": 600,
+      "url": "https://www.martinsfontespaulista.com.br/a-singularidade-esta-mais-proxima-1102070/p",
+      "disponivel": true,
+      "obra": "kurzweil-singularidade-esta-mais-proxima",
+      "verificado_em": "2026-12-09"
     },
     {
       "id": "rec:filosofia/kurzweil-singularity-is-near",
