@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 86,
-  "gerado_em": "2026-12-09T20:27:38+00:00",
-  "hash": "sha256:744e15c7e1ca5a7f200e7e273d3c7a2e270dc8646afe2de0336caf871a831c39",
+  "catalogo_versao": 87,
+  "gerado_em": "2026-12-09T20:31:29+00:00",
+  "hash": "sha256:d969413fa13ca68c1d447709e8e9f67237e86d65a3c8b7b893866c10876c6be7",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -12512,7 +12512,7 @@
       "etapa": "etapa:filosofia/singularidade-de-kurzweil",
       "formato": "texto",
       "idioma": "pt-BR",
-      "custo": 105.0,
+      "custo": 104.9,
       "duracao_min": 600,
       "url": "https://www.martinsfontespaulista.com.br/a-singularidade-esta-mais-proxima-1102070/p",
       "disponivel": true,
