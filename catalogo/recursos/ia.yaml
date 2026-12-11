@@ -39,11 +39,19 @@ recursos:
     verificado_em: 2026-10-08
 
   # --- etapa:ia/panorama-llm-transformer-rag ------------------------------
+  # Depreciado em 2026-12-11: a obra só existe como **audiolivro** (narração de Helen
+  # Green, 9h30; o ISBN 9798882446481 é o dele). Não há edição em texto nem página de
+  # produto na Amazon — a URL abaixo é uma busca que volta vazia —, e `formato: texto`
+  # nunca foi verdade. O catálogo não tem formato de áudio, e a etapa não perde
+  # alternativa: o vídeo de Karpathy, logo abaixo, cobre o mesmo panorama, de graça.
+  # Sem `substituido_por`: nenhuma entidade aponta para este recurso, e ele não tem
+  # edição corrigida que o herde. Era a divergência 1 de docs/bibliografia.md.
   - id: rec:ia/ettucode-llm-transformer-rag
     etapa: etapa:ia/panorama-llm-transformer-rag
-    titulo: "LLM, Transformer, RAG AI (Et Tu Code) — ISBN 9798882446481"
-    rev: 2
-    status: ativo
+    titulo: "LLM, Transformer, RAG AI (Et Tu Code) — audiolivro, ISBN 9798882446481"
+    rev: 3
+    status: depreciado
+    depreciado_em: 2026-12-11
     formato: texto
     idioma: en-US
     custo: 25

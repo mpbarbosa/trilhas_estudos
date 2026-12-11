@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 87,
-  "gerado_em": "2026-12-09T20:31:29+00:00",
-  "hash": "sha256:d969413fa13ca68c1d447709e8e9f67237e86d65a3c8b7b893866c10876c6be7",
+  "catalogo_versao": 88,
+  "gerado_em": "2026-12-11T00:25:17+00:00",
+  "hash": "sha256:34051f0d3d5b0afb7eede9e63fdec907336f02884cc475e7e1d49fea34f3a808",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -13005,9 +13005,9 @@
     },
     {
       "id": "rec:ia/ettucode-llm-transformer-rag",
-      "titulo": "LLM, Transformer, RAG AI (Et Tu Code) — ISBN 9798882446481",
-      "rev": 2,
-      "status": "ativo",
+      "titulo": "LLM, Transformer, RAG AI (Et Tu Code) — audiolivro, ISBN 9798882446481",
+      "rev": 3,
+      "status": "depreciado",
       "etapa": "etapa:ia/panorama-llm-transformer-rag",
       "formato": "texto",
       "idioma": "en-US",
@@ -13016,7 +13016,8 @@
       "url": "https://www.amazon.com.br/s?k=LLM+Transformer+RAG+AI+Et+Tu+Code",
       "disponivel": true,
       "obra": "ettucode-llm-transformer-rag",
-      "verificado_em": "2026-10-08"
+      "verificado_em": "2026-10-08",
+      "depreciado_em": "2026-12-11"
     },
     {
       "id": "rec:ia/gpt2-codigo-oficial",

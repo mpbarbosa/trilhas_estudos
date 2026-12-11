@@ -6,6 +6,8 @@ obra soma as fatias, e o custo **não** soma — conta uma vez.
 
 from __future__ import annotations
 
+from datetime import date
+
 import fabrica
 from trilhas.catalogo.modelo import Status
 from trilhas.catalogo.obras import (
@@ -157,9 +159,19 @@ def test_obra_do_catalogo_real(catalogo_real: object) -> None:
         cabecas = {f.titulo.split(" — ")[0].strip() for f in uma.fatias}
         assert uma.nome in cabecas
         assert uma.duracao_total_min >= max(f.duracao_min for f in uma.fatias)
-        # Obra sem fatia viva nasceria retirada — ADR-0020 proíbe marcar recurso
-        # depreciado, e sem esta linha a falha vem como StopIteration abaixo.
-        assert uma.fatias_vivas, f"obra sem fatia viva: {uma.slug}"
+        if uma.toda_depreciada:
+            # Obra que se aposentou inteira é legítima: segue endereçável (§6), e é o
+            # caso que `toda_depreciada` existe para mostrar. O que o ADR-0020 proíbe é
+            # a obra que **nasce** retirada, marcada num recurso já depreciado. Como o
+            # ADR-0020 data de 2026-11-01 e foi ele que levou `obra` aos exemplares de
+            # fatia única, toda fatia depreciada antes disso e só dela é esse caso.
+            antigas = [
+                f.id
+                for f in uma.fatias
+                if f.depreciado_em is None or f.depreciado_em < date(2026, 11, 1)
+            ]
+            assert not antigas, f"obra nascida retirada (ADR-0020): {uma.slug} — {antigas}"
+            continue
         assert uma.custo == next(f.custo for f in uma.fatias if f.status is not Status.DEPRECIADO)
 
 

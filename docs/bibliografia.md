@@ -606,7 +606,7 @@ Não é um livro, e sim a biblioteca aberta de SRE do Google. As duas obras cent
   **audiolivro** (narração de Helen Green, 9 h 29 min), não o de uma edição em texto
 - **Amazon** — não localizei página de produto;
   busca: https://www.amazon.com.br/s?k=LLM+Transformer+RAG+AI+Et+Tu+Code
-- **Citada por** — `rec:ia/ettucode-llm-transformer-rag`
+- **Citada por** — `rec:ia/ettucode-llm-transformer-rag` (depreciado em 2026-12-11)
 - **Nota** — ver [§ Divergências](#divergências)
 
 ### Loops de Harness com LangGraph: construindo agentes que iteram até acertar
@@ -2556,12 +2556,14 @@ verificação de robô.
 ## Divergências
 
 O que a pesquisa encontrou de desencontrado entre catálogo e obra. Fora a troca de
-`url` do item 3, nada foi alterado em `catalogo/` — são apontamentos para decidir
+`url` do item 3 e a depreciação do item 1, nada foi alterado em `catalogo/` — são apontamentos para decidir
 depois.
 
 1. **`rec:ia/ettucode-llm-transformer-rag`** declara o ISBN 9798882446481 e
    `formato: texto`. Esse ISBN é o do **audiolivro**. Ou o formato está errado, ou o
    identificador — e não localizei uma edição em texto à venda na Amazon.
+   **Resolvido em 2026-12-11:** a obra só existe como audiolivro (Kobo, Downpour), e
+   o recurso foi depreciado. A etapa segue com `rec:ia/karpathy-intro-llm`.
 2. **`rec:so/tanenbaum-woodhull-*`** citam a 2ª edição, que não está à venda na Amazon
    brasileira; o que circula é a 3ª (2008). Os seis recursos mapeiam capítulos por
    número, e a numeração **muda** entre as edições — vale fixar qual edição o catálogo
