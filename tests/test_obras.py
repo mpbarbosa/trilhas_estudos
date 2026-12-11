@@ -197,6 +197,23 @@ def test_custo_das_obras_ignora_recurso_sem_obra() -> None:
     assert custo_das_obras(obras(catalogo)) == 90
 
 
+def test_custo_das_obras_ignora_obra_toda_depreciada() -> None:
+    """Exemplar retirado segue endereçável, mas não pesa no que falta adquirir."""
+    catalogo = fabrica.catalogo(
+        fabrica.etapa("etapa:x/um"),
+        fabrica.recurso("rec:x/a1", "etapa:x/um", custo=90, obra="livro-a", titulo="A — 1"),
+        fabrica.recurso(
+            "rec:x/b1",
+            "etapa:x/um",
+            custo=25,
+            obra="livro-b",
+            titulo="B — 1",
+            status=Status.DEPRECIADO,
+        ),
+    )
+    assert custo_das_obras(obras(catalogo)) == 90
+
+
 def test_custo_das_obras_sem_obra_alguma_e_zero() -> None:
     catalogo = fabrica.catalogo(
         fabrica.etapa("etapa:x/um"), fabrica.recurso("rec:x/avulso", "etapa:x/um", custo=500)
