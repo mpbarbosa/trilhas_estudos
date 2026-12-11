@@ -24,6 +24,7 @@ perfil:
   estante:
     - rec:ia/biblia-claude-chat
     - rec:programacao/price-toscani-estrutura
+    - rec:filosofia/kurzweil-singularidade-esta-mais-proxima
 
 matriculas:
   - trilha: trilha:ia/llm-transformer-rag
