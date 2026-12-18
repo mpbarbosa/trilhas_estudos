@@ -1014,6 +1014,37 @@ recursos:
     verificado_em: 2026-10-17
 
   # --- etapa:ia/agentes-com-claude ----------------------------------------
+  # Leitura complementar, fora do catálogo de propósito: "Harness, Loops and Graphs:
+  # How to Build AI Agents That Actually Finish the Job (full guide)", post de
+  # @thedelost no X, 9 dez 2026, ~10 min, en-US, exige login.
+  # https://x.com/thedelost/status/2130631025994629299 — lido em 2026-12-18.
+  #
+  # A tese: agente confiável vem do sistema em volta do modelo, em três camadas.
+  # Harness — contrato com definição de pronto, ferramentas estreitas com erro
+  # estruturado, estado fora da conversa, permissão fora do prompt. Loop — retorno
+  # como lista de defeitos, três estados terminais (aceito, bloqueado, esgotado),
+  # progresso medido pelos defeitos que restam. Graph — aresta como contrato tipado,
+  # paralelismo só com entradas independentes, invalidação só do que dependia do
+  # artefato ruim, id de ação para repetir sem efeito duplicado. Fecha com depuração
+  # por camada, suíte de regressão e custo por artefato aceito.
+  #
+  # Por que não é `rec:`: os recursos de uma etapa são alternativas, cada um a atende
+  # sozinho (docs/catalogo.md, seção Recurso), e este post não basta à etapa. O motor
+  # escolhe o recurso pelo encaixe de esforço com a sessão e desempata por menor custo
+  # efetivo e menor duração (docs/motor-de-sugestao.md §1): grátis e de 10 a 15 min, o
+  # post ganharia de todos numa sessão curta e em todo desempate, e seria sugerido
+  # como se servisse sozinho a uma etapa de 1200 min.
+  #
+  # Ressalvas: é material promocional (vende o curso agentlayers.site três vezes),
+  # pede para seguir @hanakoxbt, que não é quem publicou, não cita fonte nenhuma, e o
+  # código é pseudocódigo.
+  #
+  # O que acrescenta: o vocabulário de estado terminal e o retorno em lista de
+  # defeitos dão nome ao critério de parada que a etapa chama de "o mais fácil de
+  # errar". A lacuna que aponta: a orquestração em grafo — invalidação seletiva,
+  # versão de artefato, idempotência — fica fora do que a etapa descreve (laço,
+  # memória, subagentes, parada), e nenhuma competência do catálogo a tem como
+  # assunto. Fica anotada aqui, não decidida.
   - id: rec:ia/biblia-claude-agentes
     etapa: etapa:ia/agentes-com-claude
     titulo: "A Bíblia do Claude AI — do primeiro chat ao agente"
