@@ -24,6 +24,7 @@ perfil:
   estante:
     - rec:ia/biblia-claude-chat
     - rec:programacao/price-toscani-estrutura
+    - rec:filosofia/kurzweil-singularidade-esta-mais-proxima
 
 # Matrículas ativas: no máximo três, por decisão do estudante em 2026-12-03, a partir da
 # análise de carreira do repositório `carreira` (analise-2026-12-02.md, §6). As demais

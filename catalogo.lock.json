@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 87,
-  "gerado_em": "2026-12-18T19:54:03+00:00",
-  "hash": "sha256:db845be1aa46c30d0faf4272b7112d9c363b9026d788b06a394951ad2fb2a468",
+  "catalogo_versao": 90,
+  "gerado_em": "2026-12-19T03:58:18+00:00",
+  "hash": "sha256:e72c01ed9466fb3a7464d3aaa4b87471842a09e24cd2c66ecf255b81d3181fbf",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -3758,7 +3758,7 @@
       "rev": 1,
       "status": "ativo",
       "esforco_estimado_min": 420,
-      "descricao": "O argumento transumanista na forma mais citada: a técnica cresce em ritmo exponencial, e a extrapolação leva a máquinas que excedem a inteligência humana e, depois, à fusão das duas. *The Singularity Is Near* (2005) é a formulação madura, e a etapa pede os capítulos que expõem a lei dos retornos acelerados e a resposta aos críticos; *The Age of Spiritual Machines* (1999) é a primeira versão do mesmo argumento e serve de via alternativa. O corte é separar a curva medida da curva extrapolada, e conferir as previsões datadas contra o que se passou desde então.\n",
+      "descricao": "O argumento transumanista na forma mais citada: a técnica cresce em ritmo exponencial, e a extrapolação leva a máquinas que excedem a inteligência humana e, depois, à fusão das duas. *The Singularity Is Near* (2005) é a formulação madura, e a etapa pede os capítulos que expõem a lei dos retornos acelerados e a resposta aos críticos; *The Age of Spiritual Machines* (1999) é a primeira versão do mesmo argumento e serve de via alternativa, e *A Singularidade Está Mais Próxima* (2024) é a revisão do autor, em pt-BR. O corte é separar a curva medida da curva extrapolada, e conferir as previsões datadas contra o que se passou desde então.\n",
       "trilha": "trilha:filosofia/pos-humano-transumano-e-ciborgue",
       "opcional": false,
       "requires": [
@@ -12850,6 +12850,21 @@
       "verificado_em": "2026-11-15"
     },
     {
+      "id": "rec:filosofia/kurzweil-singularidade-esta-mais-proxima",
+      "titulo": "A Singularidade Está Mais Próxima: a fusão do ser humano com o poder da inteligência artificial (Ray Kurzweil; trad. Renato Marques; São Paulo: Goya, 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:filosofia/singularidade-de-kurzweil",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 104.9,
+      "duracao_min": 600,
+      "url": "https://www.martinsfontespaulista.com.br/a-singularidade-esta-mais-proxima-1102070/p",
+      "disponivel": true,
+      "obra": "kurzweil-singularidade-esta-mais-proxima",
+      "verificado_em": "2026-12-09"
+    },
+    {
       "id": "rec:filosofia/kurzweil-singularity-is-near",
       "titulo": "The Singularity Is Near: When Humans Transcend Biology (Ray Kurzweil; New York: Viking, 2005) — a lei dos retornos acelerados e a resposta aos críticos",
       "rev": 1,
@@ -13378,9 +13393,9 @@
     },
     {
       "id": "rec:ia/ettucode-llm-transformer-rag",
-      "titulo": "LLM, Transformer, RAG AI (Et Tu Code) — ISBN 9798882446481",
-      "rev": 2,
-      "status": "ativo",
+      "titulo": "LLM, Transformer, RAG AI (Et Tu Code) — audiolivro, ISBN 9798882446481",
+      "rev": 3,
+      "status": "depreciado",
       "etapa": "etapa:ia/panorama-llm-transformer-rag",
       "formato": "texto",
       "idioma": "en-US",
@@ -13389,7 +13404,8 @@
       "url": "https://www.amazon.com.br/s?k=LLM+Transformer+RAG+AI+Et+Tu+Code",
       "disponivel": true,
       "obra": "ettucode-llm-transformer-rag",
-      "verificado_em": "2026-10-08"
+      "verificado_em": "2026-10-08",
+      "depreciado_em": "2026-12-11"
     },
     {
       "id": "rec:ia/gpt2-codigo-oficial",
