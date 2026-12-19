@@ -343,3 +343,107 @@ competencias:
       cada aresta, os passos que correm em paralelo e por quê, e o estado terminal de
       cada nó; e mostrar, numa execução com um artefato rejeitado e um processo morto no
       meio, que só o dependente foi refeito e nenhum efeito externo se duplicou.
+
+  # --- trilha:ia/claude-pelos-textos-da-anthropic -------------------------
+  # Três competências de construção e três de leitura do modelo. As de construção
+  # se separam de comp:ia/ferramentas-e-mcp e de comp:ia/agentes-llm pelo objeto:
+  # lá, ligar a ferramenta e fechar o laço; aqui, desenhar a ferramenta para quem
+  # a usa ser um modelo, gastar a janela de contexto como orçamento e medir o
+  # agente em tarefa de vários turnos. comp:ia/avaliacao-de-sistemas-llm cobra
+  # separar falha de recuperação de falha de geração num sistema RAG; a de agente
+  # cobra tentativa repetida, avaliador e transcrito.
+  - id: comp:ia/projeto-de-ferramenta-para-agente
+    titulo: Projeto de ferramenta para agente
+    rev: 1
+    status: ativo
+    descricao: >
+      Desenhar a interface de uma ferramenta para quem a chama ser um modelo: escolher
+      o que consolidar e o que separar, nomear e agrupar por espaço de nomes, devolver
+      resposta com o contexto que importa e sem o que não importa, escrever erro que
+      orienta a próxima chamada, e decidir quando a ferramenta se carrega sob demanda
+      ou vira código executado.
+    verificacao: >
+      Partindo de um conjunto de ferramentas que espelha uma API existente, entregar a
+      versão redesenhada para um agente — com as ferramentas fundidas, renomeadas ou
+      removidas e o formato de resposta enxugado — e mostrar, numa avaliação de tarefas
+      de vários passos rodada contra as duas versões, a taxa de acerto, o número de
+      chamadas e os tokens consumidos de cada uma.
+
+  - id: comp:ia/engenharia-de-contexto
+    titulo: Engenharia de contexto para agente
+    rev: 1
+    status: ativo
+    descricao: >
+      Tratar a janela de contexto como orçamento finito ao longo de muitos turnos: o que
+      entra no prompt de sistema, o que se recupera só na hora em que é preciso, quando
+      compactar, o que anotar fora da janela, o que isolar num subagente e o que se
+      carrega por revelação progressiva, como numa skill; e conduzir uma tarefa que
+      atravessa mais de uma janela.
+    verificacao: >
+      Levar um agente a uma tarefa que não cabe numa janela de contexto e apresentar a
+      estratégia escolhida — compactação, notas persistentes, subagentes ou artefato de
+      progresso entre sessões — com o registro de tokens por turno e o ponto em que a
+      versão sem a estratégia se perde; e justificar, para cada peça que ficou de fora
+      do contexto, de onde o agente a recupera quando precisa.
+
+  - id: comp:ia/avaliacao-de-agentes
+    titulo: Avaliação de agentes
+    rev: 1
+    status: ativo
+    descricao: >
+      Medir um agente em tarefa de vários turnos: tarefa, tentativa, avaliador por
+      código, por modelo e por pessoa, transcrito e resultado; distinguir avaliação de
+      capacidade de avaliação de regressão, pass@k de pass^k, e o ruído que a
+      infraestrutura e a consciência de estar sendo avaliado introduzem no número.
+    verificacao: >
+      Montar uma bateria de avaliação para um agente próprio, com tarefas, avaliadores e
+      tentativas repetidas, e apresentar o resultado com intervalo de confiança; depois,
+      lendo os transcritos, separar pelo menos uma falha do agente de uma falha do
+      avaliador ou da tarefa, e dizer qual mudança no agente o número sustenta.
+
+  - id: comp:ia/alinhamento-por-principios
+    titulo: Alinhamento por treinamento e por princípios
+    rev: 1
+    status: ativo
+    descricao: >
+      Explicar como o comportamento de um modelo de assistente é produzido no
+      treinamento: aprendizado por reforço com preferência humana, retorno de IA guiado
+      por uma constituição, caráter treinado e o documento que ordena prioridades
+      quando valores entram em conflito — e o que cada método não garante.
+    verificacao: >
+      Diante de uma resposta de assistente num caso de conflito entre ser útil e evitar
+      dano, dizer que etapa do treinamento e que princípio declarado a produzem,
+      contrastar o que RLHF e Constitutional AI fariam diferente no mesmo caso, e citar
+      o trecho da constituição publicada que decide a ordem de prioridade.
+
+  - id: comp:ia/interpretabilidade-mecanicista
+    titulo: Interpretabilidade mecanicista
+    rev: 1
+    status: ativo
+    descricao: >
+      Ler o mecanismo interno de um modelo de linguagem: superposição como motivo de o
+      neurônio não ser a unidade, dicionário esparso que extrai atributos
+      interpretáveis, intervenção sobre um atributo para testar a causa, e grafo de
+      atribuição que reconstrói o caminho de uma resposta.
+    verificacao: >
+      Explicar com o modelo de brinquedo por que a superposição aparece e o que o
+      dicionário esparso recupera dela; depois, num grafo de atribuição gerado com uma
+      ferramenta aberta para um prompt próprio, nomear o caminho que leva à resposta e
+      dizer que intervenção confirmaria ou derrubaria essa leitura.
+
+  - id: comp:ia/avaliacao-de-seguranca-de-modelo
+    titulo: Avaliação de segurança de modelo de fronteira
+    rev: 1
+    status: ativo
+    descricao: >
+      Ler e criticar a evidência de segurança de um modelo de fronteira: desalinhamento
+      provocado em laboratório (agente adormecido, alinhamento fingido, desalinhamento
+      agêntico, trapaça de recompensa), auditoria de objetivo oculto, fidelidade do
+      raciocínio declarado, limiares de capacidade de uma política de escala e o system
+      card que os declara cumpridos.
+    verificacao: >
+      Tomar um system card publicado e, para um limiar de capacidade da política de
+      escala em vigor, dizer que avaliação o testou, que resultado foi declarado e que
+      salvaguarda decorreu dele; e nomear um limite daquela evidência — consciência de
+      estar sendo avaliado, raciocínio que não diz o que o modelo fez, ou cenário que o
+      artigo de origem declara artificial — com o artigo que o documenta.

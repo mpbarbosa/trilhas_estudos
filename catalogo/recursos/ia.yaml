@@ -1712,3 +1712,676 @@ recursos:
     url: https://novatec.com.br/livros/construindo-aplicacoes-com-agentes-IA/
     disponivel: true
     verificado_em: 2026-12-18
+
+  # =======================================================================
+  # trilha:ia/claude-pelos-textos-da-anthropic
+  # =======================================================================
+  # Todos os recursos deste bloco são textos que a própria Anthropic publica:
+  # documentação, artigo de engenharia, artigo de pesquisa, artigo científico
+  # (arXiv e transformer-circuits.pub), constituição, política e system card.
+  # Gratuitos e em inglês; nenhum é exemplar, então nenhum declara `obra`.
+  # Título e data foram lidos da página em 2026-12-19 (datePublished do HTML,
+  # citation_date do arXiv ou a data impressa no artigo); `duracao_min` é
+  # estimativa pela contagem de palavras. Os artigos de engenharia migraram de
+  # /engineering/ para /research/; a url guardada é a de destino.
+  #
+  # Os seis primeiros entram em etapas de trilha:ia/claude-do-chat-ao-agente,
+  # que esta trilha referencia: são a documentação oficial que faltava ao lado
+  # do livro, e com eles a entrada se percorre sem A Bíblia do Claude AI.
+  # Recurso novo não sobe a `rev` da etapa (docs/catalogo.md §4).
+
+  # --- etapa:ia/claude-prompt-e-saida-estruturada ---------------------------
+  - id: rec:ia/claude-docs-prompt-engineering
+    etapa: etapa:ia/claude-prompt-e-saida-estruturada
+    titulo: "Prompt engineering overview — documentação da Claude Platform (Anthropic)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-tutorial-interativo-de-prompt
+    etapa: etapa:ia/claude-prompt-e-saida-estruturada
+    titulo: "Anthropic's Interactive Prompt Engineering Tutorial (anthropics/prompt-eng-interactive-tutorial)"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en-US
+    custo: 0
+    duracao_min: 360
+    url: https://github.com/anthropics/prompt-eng-interactive-tutorial
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/tool-use-e-mcp ----------------------------------------------
+  - id: rec:ia/claude-docs-tool-use
+    etapa: etapa:ia/tool-use-e-mcp
+    titulo: "Tool use with Claude — documentação da Claude Platform (Anthropic)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 180
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-introducing-mcp
+    etapa: etapa:ia/tool-use-e-mcp
+    titulo: "Introducing the Model Context Protocol (Anthropic, 25 nov 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 15
+    url: https://www.anthropic.com/news/model-context-protocol
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/claude-code-e-skills ----------------------------------------
+  - id: rec:ia/claude-code-best-practices
+    etapa: etapa:ia/claude-code-e-skills
+    titulo: "Best practices for Claude Code — documentação do Claude Code (Anthropic)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 90
+    url: https://code.claude.com/docs/en/best-practices
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-claude-code-sandboxing
+    etapa: etapa:ia/claude-code-e-skills
+    titulo: "Making Claude Code safer with sandboxing (Anthropic, 20 out 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 20
+    url: https://www.anthropic.com/research/claude-code-sandboxing
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/padroes-de-agente-da-anthropic ------------------------------
+  - id: rec:ia/anthropic-building-effective-agents
+    etapa: etapa:ia/padroes-de-agente-da-anthropic
+    titulo: "Building effective AI agents (Anthropic, 19 dez 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 40
+    url: https://www.anthropic.com/research/building-effective-agents
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-multi-agent-research-system
+    etapa: etapa:ia/padroes-de-agente-da-anthropic
+    titulo: "How we built our multi-agent research system (Anthropic, 13 jun 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 50
+    url: https://www.anthropic.com/research/multi-agent-research-system
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-multiagent-systems
+    etapa: etapa:ia/padroes-de-agente-da-anthropic
+    titulo: "Patterns and problems in multiagent systems (Anthropic, 13 ago 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 55
+    url: https://www.anthropic.com/research/multiagent-systems
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/ferramenta-escrita-para-agente ------------------------------
+  - id: rec:ia/anthropic-writing-tools-for-agents
+    etapa: etapa:ia/ferramenta-escrita-para-agente
+    titulo: "Writing effective tools for AI agents (Anthropic, 11 set 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 45
+    url: https://www.anthropic.com/research/writing-tools-for-agents
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-advanced-tool-use
+    etapa: etapa:ia/ferramenta-escrita-para-agente
+    titulo: "Introducing advanced tool use for Claude (Anthropic, 24 nov 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 45
+    url: https://www.anthropic.com/research/advanced-tool-use
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-code-execution-with-mcp
+    etapa: etapa:ia/ferramenta-escrita-para-agente
+    titulo: "Code execution with MCP for efficient agents (Anthropic, 4 nov 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 30
+    url: https://www.anthropic.com/research/code-execution-with-mcp
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-think-tool
+    etapa: etapa:ia/ferramenta-escrita-para-agente
+    titulo: "The \"think\" tool for complex tool use (Anthropic, 20 mar 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 30
+    url: https://www.anthropic.com/research/claude-think-tool
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/engenharia-de-contexto --------------------------------------
+  - id: rec:ia/anthropic-context-engineering
+    etapa: etapa:ia/engenharia-de-contexto
+    titulo: "Effective context engineering for AI agents (Anthropic, 29 set 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 45
+    url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-components-of-agent-memory
+    etapa: etapa:ia/engenharia-de-contexto
+    titulo: "The components of agent memory (Anthropic, 6 nov 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 55
+    url: https://www.anthropic.com/research/components-of-agent-memory
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-agent-skills
+    etapa: etapa:ia/engenharia-de-contexto
+    titulo: "Equipping agents with Agent Skills (Anthropic, 16 out 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 20
+    url: https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/agente-de-longa-duracao -------------------------------------
+  - id: rec:ia/anthropic-harnesses-long-running-agents
+    etapa: etapa:ia/agente-de-longa-duracao
+    titulo: "Effective harnesses for long-running agents (Anthropic, 26 nov 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 30
+    url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-harness-design-long-running-apps
+    etapa: etapa:ia/agente-de-longa-duracao
+    titulo: "Harness design for long-running apps (Anthropic, 24 mar 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 70
+    url: https://www.anthropic.com/research/harness-design-long-running-apps
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-building-c-compiler
+    etapa: etapa:ia/agente-de-longa-duracao
+    titulo: "Building a C compiler with parallel Claudes (Anthropic, 5 fev 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 35
+    url: https://www.anthropic.com/research/building-c-compiler
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-long-running-claude
+    etapa: etapa:ia/agente-de-longa-duracao
+    titulo: "Long-running Claude for scientific computing (Anthropic, 23 mar 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 30
+    url: https://www.anthropic.com/research/long-running-claude
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/avaliacao-de-agentes ----------------------------------------
+  - id: rec:ia/anthropic-demystifying-evals
+    etapa: etapa:ia/avaliacao-de-agentes
+    titulo: "Demystifying evals for AI agents (Anthropic, 9 jan 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 80
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-statistical-approach-to-evals
+    etapa: etapa:ia/avaliacao-de-agentes
+    titulo: "A statistical approach to model evaluations (Anthropic, 19 nov 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 25
+    url: https://www.anthropic.com/research/statistical-approach-to-model-evals
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-infrastructure-noise
+    etapa: etapa:ia/avaliacao-de-agentes
+    titulo: "Infrastructure noise in agentic coding evals (Anthropic, 5 fev 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 25
+    url: https://www.anthropic.com/research/infrastructure-noise
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-eval-awareness-browsecomp
+    etapa: etapa:ia/avaliacao-de-agentes
+    titulo: "Eval awareness in Opus 4.6 on BrowseComp (Anthropic, 6 mar 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 30
+    url: https://www.anthropic.com/research/eval-awareness-browsecomp
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-swe-bench-sonnet
+    etapa: etapa:ia/avaliacao-de-agentes
+    titulo: "Claude SWE-Bench performance (Anthropic, 6 jan 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 40
+    url: https://www.anthropic.com/research/swe-bench-sonnet
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # Projeto: a documentação do Agent SDK é a base, não o enunciado. O enunciado
+  # está na `descricao` da etapa — duas versões do mesmo agente decididas por
+  # uma bateria de avaliação.
+
+  # --- etapa:ia/projeto-agente-medido ---------------------------------------
+  - id: rec:ia/projeto-agente-medido-agent-sdk
+    etapa: etapa:ia/projeto-agente-medido
+    titulo: "Agent SDK overview — documentação do Claude Code (Anthropic), como base do projeto"
+    rev: 1
+    status: ativo
+    formato: projeto
+    idioma: en-US
+    custo: 0
+    duracao_min: 1800
+    url: https://code.claude.com/docs/en/agent-sdk/overview
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # Bloco B. As páginas de anthropic.com/research dos dois artigos de 2022 são só
+  # um resumo de duzentas palavras com link; a url guardada é a do arXiv, que é o
+  # documento. A constituição é página viva sem data impressa — o anúncio de
+  # 22 jan 2026 é o que data a versão em vigor.
+
+  # --- etapa:ia/do-rlhf-a-constituicao --------------------------------------
+  - id: rec:ia/bai-2022-rlhf-assistente
+    etapa: etapa:ia/do-rlhf-a-constituicao
+    titulo: "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback (Bai et al.; Anthropic, arXiv, 12 abr 2022)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 180
+    url: https://arxiv.org/abs/2204.05862
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/bai-2022-constitutional-ai
+    etapa: etapa:ia/do-rlhf-a-constituicao
+    titulo: "Constitutional AI: Harmlessness from AI Feedback (Bai et al.; Anthropic, arXiv, 15 dez 2022)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 180
+    url: https://arxiv.org/abs/2212.08073
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-claude-character
+    etapa: etapa:ia/do-rlhf-a-constituicao
+    titulo: "Claude's character (Anthropic, 8 jun 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 20
+    url: https://www.anthropic.com/research/claude-character
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-constituicao-do-claude
+    etapa: etapa:ia/do-rlhf-a-constituicao
+    titulo: "Claude's Constitution (Anthropic, texto vigente)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://www.anthropic.com/constitution
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-nova-constituicao
+    etapa: etapa:ia/do-rlhf-a-constituicao
+    titulo: "Claude's new constitution (Anthropic, 22 jan 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 20
+    url: https://www.anthropic.com/news/claude-new-constitution
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # circuit-tracer: o anúncio da Anthropic (29 mai 2025) aponta para
+  # github.com/safety-research/circuit-tracer, que hoje redireciona para
+  # decoderesearch/circuit-tracer; a url guardada é a de destino. O grafo também
+  # se gera sem instalar nada, pela interface do Neuronpedia que o anúncio cita.
+
+  # --- etapa:ia/interpretabilidade-mecanicista ------------------------------
+  - id: rec:ia/elhage-2022-toy-models-of-superposition
+    etapa: etapa:ia/interpretabilidade-mecanicista
+    titulo: "Toy Models of Superposition (Elhage et al.; Anthropic, Transformer Circuits, 14 set 2022)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://transformer-circuits.pub/2022/toy_model/index.html
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/bricken-2023-towards-monosemanticity
+    etapa: etapa:ia/interpretabilidade-mecanicista
+    titulo: "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (Bricken et al.; Anthropic, Transformer Circuits, 4 out 2023)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://transformer-circuits.pub/2023/monosemantic-features/index.html
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/templeton-2024-scaling-monosemanticity
+    etapa: etapa:ia/interpretabilidade-mecanicista
+    titulo: "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Templeton et al.; Anthropic, Transformer Circuits, 21 mai 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-tracing-thoughts
+    etapa: etapa:ia/interpretabilidade-mecanicista
+    titulo: "Tracing the thoughts of a large language model (Anthropic, 27 mar 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 30
+    url: https://www.anthropic.com/research/tracing-thoughts-language-model
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/lindsey-2025-biology-of-llm
+    etapa: etapa:ia/interpretabilidade-mecanicista
+    titulo: "On the Biology of a Large Language Model (Lindsey et al.; Anthropic, Transformer Circuits, 27 mar 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://transformer-circuits.pub/2025/attribution-graphs/biology.html
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/circuit-tracer
+    etapa: etapa:ia/interpretabilidade-mecanicista
+    titulo: "circuit-tracer — biblioteca aberta de grafo de atribuição, anunciada em \"Open-sourcing circuit-tracing tools\" (Anthropic, 29 mai 2025)"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en-US
+    custo: 0
+    duracao_min: 240
+    url: https://github.com/decoderesearch/circuit-tracer
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # --- etapa:ia/desalinhamento-provocado-em-laboratorio ---------------------
+  - id: rec:ia/hubinger-2024-sleeper-agents
+    etapa: etapa:ia/desalinhamento-provocado-em-laboratorio
+    titulo: "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training (Hubinger et al.; Anthropic, arXiv, 10 jan 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 180
+    url: https://arxiv.org/abs/2401.05566
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-alignment-faking
+    etapa: etapa:ia/desalinhamento-provocado-em-laboratorio
+    titulo: "Alignment faking in large language models (Anthropic, 18 dez 2024)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 30
+    url: https://www.anthropic.com/research/alignment-faking
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-agentic-misalignment
+    etapa: etapa:ia/desalinhamento-provocado-em-laboratorio
+    titulo: "Agentic misalignment: LLMs as insider threats (Anthropic, 20 jun 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 70
+    url: https://www.anthropic.com/research/agentic-misalignment
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-emergent-misalignment-reward-hacking
+    etapa: etapa:ia/desalinhamento-provocado-em-laboratorio
+    titulo: "Natural emergent misalignment from reward hacking (Anthropic, 21 nov 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 25
+    url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-reasoning-models-dont-say-think
+    etapa: etapa:ia/desalinhamento-provocado-em-laboratorio
+    titulo: "Reasoning models don't always say what they think (Anthropic, 3 abr 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 25
+    url: https://www.anthropic.com/research/reasoning-models-dont-say-think
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-auditing-hidden-objectives
+    etapa: etapa:ia/desalinhamento-provocado-em-laboratorio
+    titulo: "Auditing language models for hidden objectives (Anthropic, 13 mar 2025)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 35
+    url: https://www.anthropic.com/research/auditing-hidden-objectives
+    disponivel: true
+    verificado_em: 2026-12-19
+
+
+  # A página da política é viva: em 2026-12-19 ela listava as versões até a 3.4,
+  # e o anúncio da 3.0 é o que explica a mudança de estrutura. O system card é o
+  # do modelo mais recente com card publicado na data; a data (22 set 2026) e as
+  # 230 páginas foram lidas do próprio PDF. Quando sair outro card, troca-se a url
+  # por um recurso novo, não por edição deste — é outro documento.
+
+  # --- etapa:ia/politica-de-escala-e-system-card ----------------------------
+  - id: rec:ia/anthropic-core-views-on-ai-safety
+    etapa: etapa:ia/politica-de-escala-e-system-card
+    titulo: "Anthropic's core views on AI safety (Anthropic, 8 mar 2023)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 60
+    url: https://www.anthropic.com/news/core-views-on-ai-safety
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-responsible-scaling-policy
+    etapa: etapa:ia/politica-de-escala-e-system-card
+    titulo: "Anthropic's Responsible Scaling Policy (Anthropic, página da versão vigente, com as anteriores arquivadas)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 60
+    url: https://www.anthropic.com/responsible-scaling-policy
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-rsp-v3
+    etapa: etapa:ia/politica-de-escala-e-system-card
+    titulo: "Responsible Scaling Policy Version 3.0 (Anthropic, 24 fev 2026)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 25
+    url: https://www.anthropic.com/news/responsible-scaling-policy-v3
+    disponivel: true
+    verificado_em: 2026-12-19
+
+  - id: rec:ia/anthropic-system-card-opus-5-5
+    etapa: etapa:ia/politica-de-escala-e-system-card
+    titulo: "Claude Opus 5.5 System Card (Anthropic, 22 set 2026, 230 p.)"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 600
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+    disponivel: true
+    verificado_em: 2026-12-19

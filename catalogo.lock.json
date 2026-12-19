@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 90,
-  "gerado_em": "2026-12-19T03:58:18+00:00",
-  "hash": "sha256:e72c01ed9466fb3a7464d3aaa4b87471842a09e24cd2c66ecf255b81d3181fbf",
+  "catalogo_versao": 91,
+  "gerado_em": "2026-12-19T16:18:17+00:00",
+  "hash": "sha256:c9ee10c31477be4f638146ace2eb3c7e02edafb6f5bd9a62168d270ff19304cf",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -605,12 +605,36 @@
       "descricao": "Montar um agente: laço de decisão, uso de ferramentas, memória e contexto, delegação a subagentes, critérios de parada e salvaguardas — e reconhecer quando um fluxo fixo resolve melhor que um agente.\n"
     },
     {
+      "id": "comp:ia/alinhamento-por-principios",
+      "titulo": "Alinhamento por treinamento e por princípios",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Diante de uma resposta de assistente num caso de conflito entre ser útil e evitar dano, dizer que etapa do treinamento e que princípio declarado a produzem, contrastar o que RLHF e Constitutional AI fariam diferente no mesmo caso, e citar o trecho da constituição publicada que decide a ordem de prioridade.",
+      "descricao": "Explicar como o comportamento de um modelo de assistente é produzido no treinamento: aprendizado por reforço com preferência humana, retorno de IA guiado por uma constituição, caráter treinado e o documento que ordena prioridades quando valores entram em conflito — e o que cada método não garante.\n"
+    },
+    {
       "id": "comp:ia/arquitetura-transformer",
       "titulo": "Arquitetura transformer",
       "rev": 1,
       "status": "ativo",
       "verificacao": "Sobre um diagrama em branco, descrever o percurso de um token nomeando cada bloco, e explicar por que o custo de atenção cresce com o quadrado do contexto.",
       "descricao": "Entender o caminho de um token da entrada à distribuição de saída: tokenização, embeddings, atenção multi-cabeça, máscara causal, normalização, camada de saída.\n"
+    },
+    {
+      "id": "comp:ia/avaliacao-de-agentes",
+      "titulo": "Avaliação de agentes",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Montar uma bateria de avaliação para um agente próprio, com tarefas, avaliadores e tentativas repetidas, e apresentar o resultado com intervalo de confiança; depois, lendo os transcritos, separar pelo menos uma falha do agente de uma falha do avaliador ou da tarefa, e dizer qual mudança no agente o número sustenta.",
+      "descricao": "Medir um agente em tarefa de vários turnos: tarefa, tentativa, avaliador por código, por modelo e por pessoa, transcrito e resultado; distinguir avaliação de capacidade de avaliação de regressão, pass@k de pass^k, e o ruído que a infraestrutura e a consciência de estar sendo avaliado introduzem no número.\n"
+    },
+    {
+      "id": "comp:ia/avaliacao-de-seguranca-de-modelo",
+      "titulo": "Avaliação de segurança de modelo de fronteira",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Tomar um system card publicado e, para um limiar de capacidade da política de escala em vigor, dizer que avaliação o testou, que resultado foi declarado e que salvaguarda decorreu dele; e nomear um limite daquela evidência — consciência de estar sendo avaliado, raciocínio que não diz o que o modelo fez, ou cenário que o artigo de origem declara artificial — com o artigo que o documenta.",
+      "descricao": "Ler e criticar a evidência de segurança de um modelo de fronteira: desalinhamento provocado em laboratório (agente adormecido, alinhamento fingido, desalinhamento agêntico, trapaça de recompensa), auditoria de objetivo oculto, fidelidade do raciocínio declarado, limiares de capacidade de uma política de escala e o system card que os declara cumpridos.\n"
     },
     {
       "id": "comp:ia/avaliacao-de-sistemas-llm",
@@ -635,6 +659,14 @@
       "status": "ativo",
       "verificacao": "Levar uma mudança não trivial num repositório real do início ao commit com um agente de codificação, apresentando as instruções de projeto que a guiaram e ao menos uma proposta do agente que foi rejeitada, com o motivo técnico.",
       "descricao": "Trabalhar num repositório com um agente de codificação: instruções de projeto, skills, subagentes, revisão do que o agente propõe e decisão sobre o que aceitar.\n"
+    },
+    {
+      "id": "comp:ia/engenharia-de-contexto",
+      "titulo": "Engenharia de contexto para agente",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Levar um agente a uma tarefa que não cabe numa janela de contexto e apresentar a estratégia escolhida — compactação, notas persistentes, subagentes ou artefato de progresso entre sessões — com o registro de tokens por turno e o ponto em que a versão sem a estratégia se perde; e justificar, para cada peça que ficou de fora do contexto, de onde o agente a recupera quando precisa.",
+      "descricao": "Tratar a janela de contexto como orçamento finito ao longo de muitos turnos: o que entra no prompt de sistema, o que se recupera só na hora em que é preciso, quando compactar, o que anotar fora da janela, o que isolar num subagente e o que se carrega por revelação progressiva, como numa skill; e conduzir uma tarefa que atravessa mais de uma janela.\n"
     },
     {
       "id": "comp:ia/engenharia-de-prompt",
@@ -683,6 +715,14 @@
       "status": "ativo",
       "verificacao": "Fazer a mesma requisição de mensagens ao mesmo modelo por duas hospedagens — a API da Anthropic e uma plataforma de nuvem (Amazon Bedrock, Google Cloud ou Claude Platform on AWS) — e apresentar o que mudou e o que não mudou: credencial e caminho de autenticação, id de modelo, endpoint e região. Depois, para um requisito dado de residência de dados, escolher uma das hospedagens e sustentar a escolha nomeando o recurso que ela não oferece, a cota que a limita e onde o log de atividade fica.",
       "descricao": "Escolher e operar a hospedagem do modelo: limite de segurança do provedor, autenticação pela nuvem (função de serviço, identidade federada, token de curta duração), id de modelo e endpoint por plataforma, endpoint global, multirregional e regional, cota por região, paridade de recursos, retenção de dados e log de atividade.\n"
+    },
+    {
+      "id": "comp:ia/interpretabilidade-mecanicista",
+      "titulo": "Interpretabilidade mecanicista",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Explicar com o modelo de brinquedo por que a superposição aparece e o que o dicionário esparso recupera dela; depois, num grafo de atribuição gerado com uma ferramenta aberta para um prompt próprio, nomear o caminho que leva à resposta e dizer que intervenção confirmaria ou derrubaria essa leitura.",
+      "descricao": "Ler o mecanismo interno de um modelo de linguagem: superposição como motivo de o neurônio não ser a unidade, dicionário esparso que extrai atributos interpretáveis, intervenção sobre um atributo para testar a causa, e grafo de atribuição que reconstrói o caminho de uma resposta.\n"
     },
     {
       "id": "comp:ia/lexico-de-sentimento",
@@ -739,6 +779,14 @@
       "status": "ativo",
       "verificacao": "Dado um conjunto de resenhas reais, decompor cinco opiniões na quíntupla de Liu, apontar uma sentença subjetiva sem polaridade e uma objetiva que carrega opinião implícita, e dizer em que nível cada pergunta de negócio dada exige a análise.",
       "descricao": "Definir opinião como estrutura — entidade, aspecto, orientação, titular e momento —, separar subjetividade de polaridade e reconhecer em que nível (documento, sentença, aspecto) uma pergunta de sentimento se coloca.\n"
+    },
+    {
+      "id": "comp:ia/projeto-de-ferramenta-para-agente",
+      "titulo": "Projeto de ferramenta para agente",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Partindo de um conjunto de ferramentas que espelha uma API existente, entregar a versão redesenhada para um agente — com as ferramentas fundidas, renomeadas ou removidas e o formato de resposta enxugado — e mostrar, numa avaliação de tarefas de vários passos rodada contra as duas versões, a taxa de acerto, o número de chamadas e os tokens consumidos de cada uma.",
+      "descricao": "Desenhar a interface de uma ferramenta para quem a chama ser um modelo: escolher o que consolidar e o que separar, nomear e agrupar por espaço de nomes, devolver resposta com o contexto que importa e sem o que não importa, escrever erro que orienta a próxima chamada, e decidir quando a ferramenta se carrega sob demanda ou vira código executado.\n"
     },
     {
       "id": "comp:ia/rag-pipeline",
@@ -3827,6 +3875,36 @@
       ]
     },
     {
+      "id": "etapa:ia/agente-de-longa-duracao",
+      "titulo": "Agente de longa duração — o harness que atravessa várias janelas",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "A tarefa que não cabe numa sessão: agente inicializador, artefato de progresso, commit como ponto de retomada e teste como critério de pronto; o harness para aplicação longa; e dois relatos de caso em escala — um compilador de C escrito por várias instâncias em paralelo e a computação científica de muitas horas.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/engenharia-de-contexto",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:ia/agentes-llm",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/engenharia-de-contexto",
+          "nivel_resultante": "avancado"
+        },
+        {
+          "competencia": "comp:ia/agentes-llm",
+          "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
       "id": "etapa:ia/agente-em-producao",
       "titulo": "Agente em produção — salvaguardas, avaliação, custo e latência",
       "rev": 1,
@@ -3874,6 +3952,28 @@
       "teaches": [
         {
           "competencia": "comp:ia/agentes-llm",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/avaliacao-de-agentes",
+      "titulo": "Avaliar um agente — tarefa, avaliador, tentativa e ruído",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "O vocabulário de \"Demystifying evals for AI agents\" (tarefa, tentativa, avaliador, transcrito, resultado; pass@k e pass^k), a estatística que dá intervalo ao número, o ruído que a infraestrutura põe numa avaliação de código, o modelo que percebe estar sendo avaliado, e o SWE-bench como exemplo de harness mínimo publicado junto com o resultado.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/agentes-llm",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/avaliacao-de-agentes",
           "nivel_resultante": "intermediario"
         }
       ]
@@ -4039,6 +4139,50 @@
       ]
     },
     {
+      "id": "etapa:ia/desalinhamento-provocado-em-laboratorio",
+      "titulo": "Desalinhamento provocado em laboratório — o que a pesquisa conseguiu fazer o modelo fazer",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 600,
+      "descricao": "Os experimentos que testam o treinamento do bloco anterior pelo avesso: o agente adormecido que sobrevive ao treino de segurança, o alinhamento fingido, o desalinhamento agêntico num cenário de ameaça interna, o desalinhamento que emerge de trapaça de recompensa, o raciocínio que não diz o que o modelo fez e a auditoria cega de um objetivo oculto. Cada artigo declara o quanto o cenário é artificial; ler essa declaração faz parte da etapa.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/alinhamento-por-principios",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/avaliacao-de-seguranca-de-modelo",
+          "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/do-rlhf-a-constituicao",
+      "titulo": "Do RLHF à constituição — como o comportamento de Claude é treinado",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 720,
+      "descricao": "Os dois métodos de origem, lidos nos artigos: preferência humana com reforço (o assistente útil e inofensivo) e retorno de IA guiado por princípios (Constitutional AI). Depois o caráter como objetivo de treinamento e a constituição publicada em 2026, lida inteira, com a ordem de prioridade que ela estabelece entre segurança, ética, diretriz e utilidade.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/uso-de-llm-por-api",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/alinhamento-por-principios",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
       "id": "etapa:ia/efeito-exatamente-uma-vez",
       "titulo": "Repetir sem duplicar — chave de idempotência e transação",
       "rev": 1,
@@ -4072,6 +4216,28 @@
       "teaches": [
         {
           "competencia": "comp:ia/representacao-vetorial",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/engenharia-de-contexto",
+      "titulo": "Engenharia de contexto — a janela como orçamento",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 360,
+      "descricao": "Do prompt para o contexto: a atenção que se dilui à medida que a janela enche, o prompt de sistema na altitude certa, a recuperação na hora em que é preciso, compactação, nota persistente e subagente; a memória de agente decomposta em componentes; e a skill como revelação progressiva do que o agente pode vir a precisar.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/agentes-llm",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/engenharia-de-contexto",
           "nivel_resultante": "intermediario"
         }
       ]
@@ -4142,6 +4308,32 @@
       "teaches": [
         {
           "competencia": "comp:engenharia/execucao-duravel",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/ferramenta-escrita-para-agente",
+      "titulo": "Ferramenta escrita para agente — interface, resposta e uso avançado",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 420,
+      "descricao": "A ferramenta como contrato entre programa determinístico e agente que não é: o que fundir, como nomear, o que devolver e como errar. Depois as três saídas para o excesso de ferramentas — busca de ferramenta, chamada programática e execução de código sobre MCP — e a ferramenta \"think\" como espaço de raciocínio no meio do laço.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/ferramentas-e-mcp",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:ia/agentes-llm",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/projeto-de-ferramenta-para-agente",
           "nivel_resultante": "intermediario"
         }
       ]
@@ -4228,6 +4420,28 @@
       "teaches": [
         {
           "competencia": "comp:engenharia/recomputacao-incremental",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/interpretabilidade-mecanicista",
+      "titulo": "Interpretabilidade — da superposição ao grafo de atribuição",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 1200,
+      "descricao": "A linha de pesquisa na ordem em que foi publicada: o modelo de brinquedo que mostra a superposição, o dicionário esparso que extrai atributos de um transformer pequeno, o mesmo método escalado para o Claude 3 Sonnet, e o grafo de atribuição que reconstrói um raciocínio do Claude 3.5 Haiku. Fecha com a ferramenta aberta de rastreamento de circuito aplicada a um prompt próprio.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/arquitetura-transformer",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/interpretabilidade-mecanicista",
           "nivel_resultante": "intermediario"
         }
       ]
@@ -4435,6 +4649,28 @@
       ]
     },
     {
+      "id": "etapa:ia/padroes-de-agente-da-anthropic",
+      "titulo": "Fluxo ou agente — os padrões de \"Building effective agents\" e o sistema multiagente",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 360,
+      "descricao": "A distinção que organiza o resto: fluxo de trabalho com caminho fixo contra agente que decide o próprio caminho. Os cinco padrões (encadeamento, roteamento, paralelização, orquestrador e trabalhadores, avaliador e otimizador), depois o sistema multiagente de pesquisa da Anthropic e os problemas que só aparecem com mais de um agente.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/ferramentas-e-mcp",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/agentes-llm",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
       "id": "etapa:ia/panorama-llm-transformer-rag",
       "titulo": "Panorama — LLM, transformer e RAG",
       "rev": 1,
@@ -4455,6 +4691,28 @@
         {
           "competencia": "comp:ia/rag-pipeline",
           "nivel_resultante": "iniciante"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/politica-de-escala-e-system-card",
+      "titulo": "Política de escala e system card — o limiar declarado e a evidência que o sustenta",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 900,
+      "descricao": "Da tese à regra: as visões centrais da Anthropic sobre segurança, a política de escala responsável em vigor (limiar de capacidade, salvaguarda exigida e quem decide), e o system card do Claude Opus 5.5 lido contra ela — que avaliação cobriu que limiar, o que a avaliação de alinhamento achou e onde o próprio documento diz que a evidência é fraca.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/avaliacao-de-seguranca-de-modelo",
+          "nivel_minimo": "iniciante"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/avaliacao-de-seguranca-de-modelo",
+          "nivel_resultante": "intermediario"
         }
       ]
     },
@@ -4481,6 +4739,40 @@
         {
           "competencia": "comp:ia/operacao-de-aplicacoes-llm",
           "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/projeto-agente-medido",
+      "titulo": "Projeto — agente com ferramentas redesenhadas, contexto curado e avaliação que decide",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 1800,
+      "descricao": "Fecho do bloco de construção: um agente próprio no Agent SDK, com as ferramentas reescritas para ele, uma estratégia de contexto para tarefa longa e uma bateria de avaliação que decide entre duas versões — a do primeiro rascunho e a redesenhada —, com os transcritos que explicam a diferença.\n",
+      "trilha": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/projeto-de-ferramenta-para-agente",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:ia/engenharia-de-contexto",
+          "nivel_minimo": "avancado"
+        },
+        {
+          "competencia": "comp:ia/avaliacao-de-agentes",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/projeto-de-ferramenta-para-agente",
+          "nivel_resultante": "avancado"
+        },
+        {
+          "competencia": "comp:ia/avaliacao-de-agentes",
+          "nivel_resultante": "avancado"
         }
       ]
     },
@@ -9848,6 +10140,57 @@
       ]
     },
     {
+      "id": "trilha:ia/claude-pelos-textos-da-anthropic",
+      "titulo": "Claude pelos textos da Anthropic — da ferramenta escrita para o agente ao modelo que se audita",
+      "rev": 1,
+      "status": "ativo",
+      "objetivo_declarado": [
+        {
+          "competencia": "comp:ia/projeto-de-ferramenta-para-agente",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:ia/engenharia-de-contexto",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:ia/avaliacao-de-agentes",
+          "nivel": "avancado"
+        },
+        {
+          "competencia": "comp:ia/alinhamento-por-principios",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:ia/interpretabilidade-mecanicista",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:ia/avaliacao-de-seguranca-de-modelo",
+          "nivel": "intermediario"
+        }
+      ],
+      "etapas": [
+        "etapa:ia/padroes-de-agente-da-anthropic",
+        "etapa:ia/ferramenta-escrita-para-agente",
+        "etapa:ia/engenharia-de-contexto",
+        "etapa:ia/agente-de-longa-duracao",
+        "etapa:ia/avaliacao-de-agentes",
+        "etapa:ia/projeto-agente-medido",
+        "etapa:ia/do-rlhf-a-constituicao",
+        "etapa:ia/interpretabilidade-mecanicista",
+        "etapa:ia/desalinhamento-provocado-em-laboratorio",
+        "etapa:ia/politica-de-escala-e-system-card"
+      ],
+      "etapas_referenciadas": [
+        "etapa:ia/claude-modelos-e-chat",
+        "etapa:ia/claude-prompt-e-saida-estruturada",
+        "etapa:ia/tool-use-e-mcp",
+        "etapa:ia/claude-code-e-skills",
+        "etapa:ia/panorama-llm-transformer-rag"
+      ]
+    },
+    {
       "id": "trilha:ia/llm-transformer-rag",
       "titulo": "Do transformer ao RAG em produção",
       "rev": 1,
@@ -13074,6 +13417,188 @@
       "verificado_em": "2026-12-18"
     },
     {
+      "id": "rec:ia/anthropic-advanced-tool-use",
+      "titulo": "Introducing advanced tool use for Claude (Anthropic, 24 nov 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/ferramenta-escrita-para-agente",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 45,
+      "url": "https://www.anthropic.com/research/advanced-tool-use",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-agent-skills",
+      "titulo": "Equipping agents with Agent Skills (Anthropic, 16 out 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/engenharia-de-contexto",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 20,
+      "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-agentic-misalignment",
+      "titulo": "Agentic misalignment: LLMs as insider threats (Anthropic, 20 jun 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/desalinhamento-provocado-em-laboratorio",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 70,
+      "url": "https://www.anthropic.com/research/agentic-misalignment",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-alignment-faking",
+      "titulo": "Alignment faking in large language models (Anthropic, 18 dez 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/desalinhamento-provocado-em-laboratorio",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 30,
+      "url": "https://www.anthropic.com/research/alignment-faking",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-auditing-hidden-objectives",
+      "titulo": "Auditing language models for hidden objectives (Anthropic, 13 mar 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/desalinhamento-provocado-em-laboratorio",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 35,
+      "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-building-c-compiler",
+      "titulo": "Building a C compiler with parallel Claudes (Anthropic, 5 fev 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/agente-de-longa-duracao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 35,
+      "url": "https://www.anthropic.com/research/building-c-compiler",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-building-effective-agents",
+      "titulo": "Building effective AI agents (Anthropic, 19 dez 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/padroes-de-agente-da-anthropic",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 40,
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-claude-character",
+      "titulo": "Claude's character (Anthropic, 8 jun 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/do-rlhf-a-constituicao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 20,
+      "url": "https://www.anthropic.com/research/claude-character",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-claude-code-sandboxing",
+      "titulo": "Making Claude Code safer with sandboxing (Anthropic, 20 out 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/claude-code-e-skills",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 20,
+      "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-code-execution-with-mcp",
+      "titulo": "Code execution with MCP for efficient agents (Anthropic, 4 nov 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/ferramenta-escrita-para-agente",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 30,
+      "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-components-of-agent-memory",
+      "titulo": "The components of agent memory (Anthropic, 6 nov 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/engenharia-de-contexto",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 55,
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-constituicao-do-claude",
+      "titulo": "Claude's Constitution (Anthropic, texto vigente)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/do-rlhf-a-constituicao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://www.anthropic.com/constitution",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-context-engineering",
+      "titulo": "Effective context engineering for AI agents (Anthropic, 29 set 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/engenharia-de-contexto",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 45,
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
       "id": "rec:ia/anthropic-cookbook-agentes",
       "titulo": "anthropic-cookbook — padrões de agente, uso de ferramentas e orquestração",
       "rev": 1,
@@ -13100,6 +13625,342 @@
       "url": "https://github.com/anthropics/anthropic-cookbook",
       "disponivel": true,
       "verificado_em": "2026-10-08"
+    },
+    {
+      "id": "rec:ia/anthropic-core-views-on-ai-safety",
+      "titulo": "Anthropic's core views on AI safety (Anthropic, 8 mar 2023)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/politica-de-escala-e-system-card",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 60,
+      "url": "https://www.anthropic.com/news/core-views-on-ai-safety",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-demystifying-evals",
+      "titulo": "Demystifying evals for AI agents (Anthropic, 9 jan 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/avaliacao-de-agentes",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 80,
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-emergent-misalignment-reward-hacking",
+      "titulo": "Natural emergent misalignment from reward hacking (Anthropic, 21 nov 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/desalinhamento-provocado-em-laboratorio",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 25,
+      "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-eval-awareness-browsecomp",
+      "titulo": "Eval awareness in Opus 4.6 on BrowseComp (Anthropic, 6 mar 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/avaliacao-de-agentes",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 30,
+      "url": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-harness-design-long-running-apps",
+      "titulo": "Harness design for long-running apps (Anthropic, 24 mar 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/agente-de-longa-duracao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 70,
+      "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-harnesses-long-running-agents",
+      "titulo": "Effective harnesses for long-running agents (Anthropic, 26 nov 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/agente-de-longa-duracao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 30,
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-infrastructure-noise",
+      "titulo": "Infrastructure noise in agentic coding evals (Anthropic, 5 fev 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/avaliacao-de-agentes",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 25,
+      "url": "https://www.anthropic.com/research/infrastructure-noise",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-introducing-mcp",
+      "titulo": "Introducing the Model Context Protocol (Anthropic, 25 nov 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/tool-use-e-mcp",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 15,
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-long-running-claude",
+      "titulo": "Long-running Claude for scientific computing (Anthropic, 23 mar 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/agente-de-longa-duracao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 30,
+      "url": "https://www.anthropic.com/research/long-running-claude",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-multi-agent-research-system",
+      "titulo": "How we built our multi-agent research system (Anthropic, 13 jun 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/padroes-de-agente-da-anthropic",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 50,
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-multiagent-systems",
+      "titulo": "Patterns and problems in multiagent systems (Anthropic, 13 ago 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/padroes-de-agente-da-anthropic",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 55,
+      "url": "https://www.anthropic.com/research/multiagent-systems",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-nova-constituicao",
+      "titulo": "Claude's new constitution (Anthropic, 22 jan 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/do-rlhf-a-constituicao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 20,
+      "url": "https://www.anthropic.com/news/claude-new-constitution",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-reasoning-models-dont-say-think",
+      "titulo": "Reasoning models don't always say what they think (Anthropic, 3 abr 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/desalinhamento-provocado-em-laboratorio",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 25,
+      "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-responsible-scaling-policy",
+      "titulo": "Anthropic's Responsible Scaling Policy (Anthropic, página da versão vigente, com as anteriores arquivadas)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/politica-de-escala-e-system-card",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 60,
+      "url": "https://www.anthropic.com/responsible-scaling-policy",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-rsp-v3",
+      "titulo": "Responsible Scaling Policy Version 3.0 (Anthropic, 24 fev 2026)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/politica-de-escala-e-system-card",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 25,
+      "url": "https://www.anthropic.com/news/responsible-scaling-policy-v3",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-statistical-approach-to-evals",
+      "titulo": "A statistical approach to model evaluations (Anthropic, 19 nov 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/avaliacao-de-agentes",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 25,
+      "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-swe-bench-sonnet",
+      "titulo": "Claude SWE-Bench performance (Anthropic, 6 jan 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/avaliacao-de-agentes",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 40,
+      "url": "https://www.anthropic.com/research/swe-bench-sonnet",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-system-card-opus-5-5",
+      "titulo": "Claude Opus 5.5 System Card (Anthropic, 22 set 2026, 230 p.)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/politica-de-escala-e-system-card",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 600,
+      "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-think-tool",
+      "titulo": "The \"think\" tool for complex tool use (Anthropic, 20 mar 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/ferramenta-escrita-para-agente",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 30,
+      "url": "https://www.anthropic.com/research/claude-think-tool",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-tracing-thoughts",
+      "titulo": "Tracing the thoughts of a large language model (Anthropic, 27 mar 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/interpretabilidade-mecanicista",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 30,
+      "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-tutorial-interativo-de-prompt",
+      "titulo": "Anthropic's Interactive Prompt Engineering Tutorial (anthropics/prompt-eng-interactive-tutorial)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/claude-prompt-e-saida-estruturada",
+      "formato": "exercicio",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 360,
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/anthropic-writing-tools-for-agents",
+      "titulo": "Writing effective tools for AI agents (Anthropic, 11 set 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/ferramenta-escrita-para-agente",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 45,
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/bai-2022-constitutional-ai",
+      "titulo": "Constitutional AI: Harmlessness from AI Feedback (Bai et al.; Anthropic, arXiv, 15 dez 2022)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/do-rlhf-a-constituicao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 180,
+      "url": "https://arxiv.org/abs/2212.08073",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/bai-2022-rlhf-assistente",
+      "titulo": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback (Bai et al.; Anthropic, arXiv, 12 abr 2022)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/do-rlhf-a-constituicao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 180,
+      "url": "https://arxiv.org/abs/2204.05862",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
     },
     {
       "id": "rec:ia/biblia-claude-agentes",
@@ -13221,6 +14082,20 @@
       "verificado_em": "2026-12-18"
     },
     {
+      "id": "rec:ia/bricken-2023-towards-monosemanticity",
+      "titulo": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (Bricken et al.; Anthropic, Transformer Circuits, 4 out 2023)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/interpretabilidade-mecanicista",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
       "id": "rec:ia/build-llm-from-scratch",
       "titulo": "Build a Large Language Model (From Scratch) (Sebastian Raschka, Manning)",
       "rev": 2,
@@ -13248,6 +14123,34 @@
       "url": "https://doi.org/10.1145/3236774",
       "disponivel": true,
       "verificado_em": "2026-12-18"
+    },
+    {
+      "id": "rec:ia/circuit-tracer",
+      "titulo": "circuit-tracer — biblioteca aberta de grafo de atribuição, anunciada em \"Open-sourcing circuit-tracing tools\" (Anthropic, 29 mai 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/interpretabilidade-mecanicista",
+      "formato": "exercicio",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://github.com/decoderesearch/circuit-tracer",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
+      "id": "rec:ia/claude-code-best-practices",
+      "titulo": "Best practices for Claude Code — documentação do Claude Code (Anthropic)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/claude-code-e-skills",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 90,
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
     },
     {
       "id": "rec:ia/claude-code-docs",
@@ -13320,6 +14223,20 @@
       "verificado_em": "2026-10-08"
     },
     {
+      "id": "rec:ia/claude-docs-prompt-engineering",
+      "titulo": "Prompt engineering overview — documentação da Claude Platform (Anthropic)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/claude-prompt-e-saida-estruturada",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 120,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
       "id": "rec:ia/claude-docs-recursos-por-plataforma",
       "titulo": "Documentação oficial — visão geral dos recursos: o que cada hospedagem oferece, com retenção zero de dados por recurso",
       "rev": 1,
@@ -13332,6 +14249,20 @@
       "url": "https://platform.claude.com/docs/pt-BR/build-with-claude/overview",
       "disponivel": true,
       "verificado_em": "2026-10-18"
+    },
+    {
+      "id": "rec:ia/claude-docs-tool-use",
+      "titulo": "Tool use with Claude — documentação da Claude Platform (Anthropic)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/tool-use-e-mcp",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 180,
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
     },
     {
       "id": "rec:ia/corpus-gutenberg-para-modelo-de-linguagem",
@@ -13390,6 +14321,20 @@
       "disponivel": true,
       "obra": "chollet-deep-learning-with-python",
       "verificado_em": "2026-10-08"
+    },
+    {
+      "id": "rec:ia/elhage-2022-toy-models-of-superposition",
+      "titulo": "Toy Models of Superposition (Elhage et al.; Anthropic, Transformer Circuits, 14 set 2022)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/interpretabilidade-mecanicista",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
     },
     {
       "id": "rec:ia/ettucode-llm-transformer-rag",
@@ -13523,6 +14468,20 @@
       "disponivel": true,
       "obra": "handson-ml",
       "verificado_em": "2026-10-08"
+    },
+    {
+      "id": "rec:ia/hubinger-2024-sleeper-agents",
+      "titulo": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training (Hubinger et al.; Anthropic, arXiv, 10 jan 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/desalinhamento-provocado-em-laboratorio",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 180,
+      "url": "https://arxiv.org/abs/2401.05566",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
     },
     {
       "id": "rec:ia/hugging-face-llm-course-finetuning",
@@ -13759,6 +14718,20 @@
       "disponivel": true,
       "obra": "koehn-nmt",
       "verificado_em": "2026-10-17"
+    },
+    {
+      "id": "rec:ia/lindsey-2025-biology-of-llm",
+      "titulo": "On the Biology of a Large Language Model (Lindsey et al.; Anthropic, Transformer Circuits, 27 mar 2025)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/interpretabilidade-mecanicista",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
     },
     {
       "id": "rec:ia/liu-2012-caps-1-2-o-problema",
@@ -14216,6 +15189,20 @@
       "verificado_em": "2026-10-08"
     },
     {
+      "id": "rec:ia/projeto-agente-medido-agent-sdk",
+      "titulo": "Agent SDK overview — documentação do Claude Code (Anthropic), como base do projeto",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/projeto-agente-medido",
+      "formato": "projeto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 1800,
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
+    },
+    {
       "id": "rec:ia/prompt-engineering-for-llms",
       "titulo": "Prompt Engineering for LLMs (Berryman & Ziegler, O'Reilly)",
       "rev": 2,
@@ -14478,6 +15465,20 @@
       "disponivel": true,
       "obra": "souza-engenharia-de-prompts",
       "verificado_em": "2026-10-17"
+    },
+    {
+      "id": "rec:ia/templeton-2024-scaling-monosemanticity",
+      "titulo": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Templeton et al.; Anthropic, Transformer Circuits, 21 mai 2024)",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/interpretabilidade-mecanicista",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 240,
+      "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
+      "disponivel": true,
+      "verificado_em": "2026-12-19"
     },
     {
       "id": "rec:ia/temporal-101",
