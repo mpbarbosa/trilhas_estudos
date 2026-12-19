@@ -1,0 +1,87 @@
+# Área `tributacao` — nasce em 2026-12-03 com trilha:tributacao/reforma-tributaria-no-billing.
+#
+# O corte da área é o tributo visto de dentro do sistema que o calcula, emite e concilia:
+# documento fiscal, motor de cálculo, liquidação e batimento. Não é direito tributário —
+# nenhuma competência daqui pede parecer, planejamento ou interpretação de regime
+# específico, que são ofício de especialista. Cada `verificacao` cobra um artefato que
+# outra pessoa pode conferir: uma conta refeita com o artigo ao lado, um XML validado
+# contra o esquema publicado, um fluxo desenhado, um código com teste.
+versao_schema: 1
+competencias:
+  - id: comp:tributacao/iva-dual-ibs-cbs
+    titulo: O desenho do IVA dual — IBS, CBS e Imposto Seletivo
+    rev: 1
+    status: ativo
+    descricao: >
+      O que a EC 132/2023 e a LC 214/2025 trocam e por quê: IBS no lugar de ICMS e ISS,
+      CBS no lugar de PIS e Cofins, o Imposto Seletivo como função extrafiscal; base
+      "por fora", crédito financeiro amplo, cobrança no destino, e o calendário de
+      transição de 2026 a 2033 com a convivência de 2029 a 2032.
+    verificacao: >
+      Dada uma fatura de serviço de telecomunicação com ICMS calculado "por dentro",
+      refazer a conta com IBS e CBS "por fora" nas alíquotas-teste de 2026, apontar o
+      dispositivo da LC 214/2025 que sustenta cada passo e dizer, com a fonte, o que
+      muda na mesma fatura em 2027, em 2029 e em 2033.
+
+  - id: comp:tributacao/documento-fiscal-eletronico
+    titulo: Documento fiscal eletrônico na transição — NFCom e NF-e com IBS/CBS
+    rev: 1
+    status: ativo
+    descricao: >
+      Os leiautes em que a reforma já chegou: a NFCom (modelo 62), que substitui os
+      documentos de comunicação e telecomunicação do regime do Convênio ICMS 115/03, e
+      os grupos de IBS, CBS e IS que as notas técnicas da reforma acrescentam à NF-e e
+      à NFCom — por item e no totalizador —, com as regras de validação que os
+      autorizadores aplicam.
+    verificacao: >
+      Num XML de NFCom ou de NF-e, localizar os grupos de IBS/CBS por item e o
+      totalizador da nota, validar o arquivo contra o pacote de esquemas XSD publicado
+      na nota técnica vigente e explicar, pela regra de validação, uma rejeição
+      provocada de propósito.
+
+  - id: comp:tributacao/split-payment
+    titulo: Split payment — o recolhimento na liquidação e a conciliação que ele muda
+    rev: 1
+    status: ativo
+    descricao: >
+      O recolhimento segregado de IBS e CBS no momento da liquidação financeira: quem
+      participa (contribuinte, adquirente ou instituição de pagamento, plataforma
+      pública), em que ponto do fluxo o tributo se separa do valor e o que isso faz com
+      a conciliação do lojista e do adquirente.
+    verificacao: >
+      Para uma venda no cartão liquidada por um adquirente, desenhar o fluxo do split
+      payment da autorização à liquidação, nomeando o papel da plataforma pública
+      segundo o manual de integração vigente, e escrever a regra de conciliação que
+      bate o valor recebido pelo lojista contra a nota fiscal e o extrato do
+      adquirente.
+
+  - id: comp:tributacao/motor-tributario
+    titulo: Motor tributário de produto — como um ERP decide o imposto de uma linha
+    rev: 1
+    status: ativo
+    descricao: >
+      A peça que as vagas de fiscal de ERP pedem pelo nome: regime, tributo, jurisdição,
+      status, alíquota e regra de aplicabilidade parametrizados num motor (o E-Business
+      Tax e o Tax da Oracle como caso documentado), e o lugar dele no fluxo pedido →
+      fatura → contas a receber.
+    verificacao: >
+      Descrever, com os termos do motor estudado, a ordem em que ele decide o imposto
+      de uma linha de fatura, e parametrizar no papel um cenário de CBS e IBS para um
+      serviço — regime, tributo, alíquota e uma regra de aplicabilidade —, dizendo em
+      que passo do fluxo pedido → fatura → contas a receber cada decisão é tomada.
+
+  - id: comp:tributacao/batimento-entre-regimes
+    titulo: Batimento entre regimes — a mesma fatura calculada e conferida nos dois mundos
+    rev: 1
+    status: ativo
+    descricao: >
+      O ofício de quem migra billing: provar, com código e teste, que a fatura calculada
+      no regime de ICMS e a calculada no regime de IBS/CBS fecham — ou dizer onde e por
+      quanto não fecham — no total (sintético) e item a item (analítico), durante os anos
+      em que os dois convivem.
+    verificacao: >
+      Entregar código testado, em repositório público, que calcula uma fatura de
+      telecomunicação nos dois regimes com os percentuais de cada ano da transição como
+      parâmetro versionado, gera o XML de NFCom validado contra o esquema e produz o
+      batimento sintético e analítico entre os regimes, com os casos de borda escritos
+      antes da implementação.

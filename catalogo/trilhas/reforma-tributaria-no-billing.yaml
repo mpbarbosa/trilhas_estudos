@@ -1,0 +1,155 @@
+versao_schema: 1
+trilha:
+  id: trilha:tributacao/reforma-tributaria-no-billing
+  titulo: Reforma tributária no billing — do IVA dual ao batimento entre regimes
+  rev: 1
+  status: ativo
+  objetivo_declarado:
+    - competencia: comp:tributacao/iva-dual-ibs-cbs
+      nivel: intermediario
+    - competencia: comp:tributacao/documento-fiscal-eletronico
+      nivel: intermediario
+    - competencia: comp:tributacao/split-payment
+      nivel: intermediario
+    - competencia: comp:tributacao/motor-tributario
+      nivel: iniciante
+    - competencia: comp:tributacao/batimento-entre-regimes
+      nivel: intermediario
+
+  # Nasce em 2026-12-03 da análise de carreira do estudante, no repositório `carreira`
+  # (analise-2026-12-02.md, §6, eixo 2): a reforma tributária do consumo é a onda de
+  # demanda mais longa (2026–2033) que passa pelo domínio dele — billing de telecom,
+  # apuração de ICMS e conciliação fiscal, contábil e financeira —, e o motivo pelo
+  # qual o repositório `linkedin` encerrou o "eixo fiscal" em 2026-09-30 foi uma lacuna
+  # de ofício que se estuda: as vagas pediam motor tributário de produto, não
+  # conciliação. Esta trilha fecha essa lacuna e termina num artefato público.
+  #
+  # **O corte é de engenharia, não de direito.** A lei se lê onde ela toca o sistema
+  # que calcula, emite e concilia. Regime específico (financeiro, imobiliário,
+  # combustíveis), planejamento tributário e alíquota de referência ficam de fora, de
+  # propósito: são terreno de especialista e citar número de cabeça é o erro mais caro
+  # numa conversa com um.
+  #
+  # **A forma do grafo: uma raiz, dois ramos paralelos e um fecho.** O desenho do IVA
+  # dual abre sozinho. Dele saem, sem depender um do outro, o documento fiscal e o
+  # split payment. O motor tributário exige ter visto o documento, porque é ele que o
+  # motor preenche. O fecho é o artefato, que cobra o desenho, o documento e o motor;
+  # o split payment fica fora do `requires` do fecho porque a fatura de telecom do
+  # artefato não passa por liquidação de cartão — é competência-alvo da trilha, mas
+  # não pré-requisito do projeto.
+  #
+  # LIMITE DE VERIFICAÇÃO. URLs conferidas por `curl` em 2026-12-03, com duas
+  # exceções: o Planalto e o Portal da NF-e derrubam a conexão de cliente automatizado
+  # ("connection reset"). Por isso a EC 132 aponta para o Senado, a LC 214 para o texto
+  # atualizado da Câmara, e a NT 2025.002 para a cópia da v1.53 publicada por
+  # reformatributaria.com — confira a versão vigente no Portal da NF-e antes de usá-la
+  # como fonte em entrevista. As durações são estimativa de leitura, não medida. As
+  # notas técnicas mudam de versão várias vezes por ano: a etapa ensina a ler o leiaute
+  # e a regra de validação, e o recurso aponta para onde a versão vigente se publica.
+  etapas:
+    # --- Raiz: o desenho ------------------------------------------------------
+    - id: etapa:tributacao/desenho-do-iva-dual
+      titulo: O desenho do IVA dual — EC 132/2023 e LC 214/2025 onde tocam o billing
+      rev: 1
+      status: ativo
+      descricao: >
+        A emenda inteira, que é curta, e da lei complementar só as normas gerais do IBS
+        e da CBS — fato gerador, base de cálculo "por fora", alíquota, não cumulatividade
+        com crédito financeiro, local da operação no destino — mais as disposições de
+        transição. O corte é sair capaz de refazer uma fatura de telecom no regime novo
+        com o dispositivo legal ao lado de cada passo, sem citar alíquota de referência
+        de cabeça.
+      esforco_estimado_min: 600
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:tributacao/iva-dual-ibs-cbs
+          nivel_resultante: intermediario
+
+    # --- Ramo 1: o documento --------------------------------------------------
+    - id: etapa:tributacao/documento-fiscal-na-transicao
+      titulo: O documento fiscal na transição — NFCom, NF-e e os grupos de IBS/CBS
+      rev: 1
+      status: ativo
+      descricao: >
+        Do regime do Convênio ICMS 115/03 à NFCom (modelo 62, instituída pelo Ajuste
+        SINIEF 07/22), e dos dois leiautes aos grupos de IBS, CBS e IS que as notas
+        técnicas da reforma acrescentam por item e no totalizador. O corte é prático:
+        baixar o pacote de esquemas da nota técnica vigente, validar um XML contra ele e
+        ler uma rejeição pela regra de validação que a produziu.
+      esforco_estimado_min: 720
+      opcional: false
+      requires:
+        - competencia: comp:tributacao/iva-dual-ibs-cbs
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:tributacao/documento-fiscal-eletronico
+          nivel_resultante: intermediario
+
+    # --- Ramo 2: a liquidação -------------------------------------------------
+    - id: etapa:tributacao/split-payment-e-conciliacao
+      titulo: Split payment — a plataforma pública e a conciliação do adquirente
+      rev: 1
+      status: ativo
+      descricao: >
+        A seção da LC 214/2025 sobre o recolhimento na liquidação financeira e o manual
+        de integração da Plataforma Pública do Split Payment (RFB e CGIBS), lido pelo
+        lado de quem concilia: em que ponto o tributo se separa do valor, quem informa o
+        quê e o que muda no batimento entre venda, nota e extrato de adquirente. A
+        plataforma não calcula tributo — o manual o diz —, e é isso que torna a
+        conciliação problema de quem a integra.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:tributacao/iva-dual-ibs-cbs
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:tributacao/split-payment
+          nivel_resultante: intermediario
+
+    # --- Do documento: o motor ------------------------------------------------
+    - id: etapa:tributacao/motor-tributario-de-produto
+      titulo: Motor tributário de produto — regime, regra e jurisdição num ERP
+      rev: 1
+      status: ativo
+      descricao: >
+        Como um motor tributário decide o imposto de uma linha, pelo caso mais bem
+        documentado em acesso aberto: o Oracle E-Business Tax (EBS 12.2), com o Tax do
+        Oracle Fusion Cloud como leitura da mesma ideia na versão de nuvem. O corte é o
+        vocabulário e a ordem de decisão — regime, tributo, status, alíquota, regras de
+        aplicabilidade e de base —, não a operação de uma instalação, que só se aprende
+        com acesso a uma.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:tributacao/documento-fiscal-eletronico
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:tributacao/motor-tributario
+          nivel_resultante: iniciante
+
+    # --- Fecho: o artefato ----------------------------------------------------
+    - id: etapa:tributacao/fatura-de-telecom-na-transicao
+      titulo: Projeto — a fatura de telecom na transição, com batimento entre regimes
+      rev: 1
+      status: ativo
+      descricao: >
+        Código testado e público que recebe uma fatura de telecomunicação, calcula ICMS
+        no regime atual e IBS/CBS no regime novo com os percentuais de cada ano da
+        transição como parâmetro versionado, gera o XML da NFCom e o valida contra o
+        esquema, e produz o batimento sintético (totais) e analítico (item a item) entre
+        os dois. O README declara o corte: engenharia sobre a regra, não consultoria
+        tributária. Um assistente de RAG sobre a lei que responda citando o dispositivo
+        é extensão bem-vinda, fora do critério da etapa.
+      esforco_estimado_min: 1200
+      opcional: false
+      requires:
+        - competencia: comp:tributacao/iva-dual-ibs-cbs
+          nivel_minimo: intermediario
+        - competencia: comp:tributacao/documento-fiscal-eletronico
+          nivel_minimo: intermediario
+        - competencia: comp:tributacao/motor-tributario
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:tributacao/batimento-entre-regimes
+          nivel_resultante: intermediario
