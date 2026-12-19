@@ -32,6 +32,9 @@ perfil:
 # desfaz voltando o `estado` a `em_andamento`. Qualquer valor diferente de
 # `em_andamento` tira a trilha do motor (web/percurso.py, `_matriculas`); o progresso e
 # as evidências já gravadas no log não mudam.
+#
+# Em 2026-12-19 o estudante passou o teto para quatro, ao se matricular em
+# trilha:ia/orquestracao-duravel-de-agentes sem pausar nenhuma das três ativas.
 matriculas:
   - trilha: trilha:ia/llm-transformer-rag
     rev: 1
@@ -118,6 +121,11 @@ matriculas:
   - trilha: trilha:linguas/ingles-geral-b2
     rev: 1
     iniciada_em: 2026-12-03
+    estado: em_andamento
+
+  - trilha: trilha:ia/orquestracao-duravel-de-agentes
+    rev: 1
+    iniciada_em: 2026-12-19
     estado: em_andamento
 
 progresso:
