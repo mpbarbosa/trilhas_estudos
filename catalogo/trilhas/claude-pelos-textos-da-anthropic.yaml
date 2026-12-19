@@ -1,0 +1,259 @@
+versao_schema: 1
+trilha:
+  id: trilha:ia/claude-pelos-textos-da-anthropic
+  titulo: Claude pelos textos da Anthropic — da ferramenta escrita para o agente ao modelo que se audita
+  rev: 1
+  status: ativo
+  objetivo_declarado:
+    - competencia: comp:ia/projeto-de-ferramenta-para-agente
+      nivel: avancado
+    - competencia: comp:ia/engenharia-de-contexto
+      nivel: avancado
+    - competencia: comp:ia/avaliacao-de-agentes
+      nivel: avancado
+    - competencia: comp:ia/alinhamento-por-principios
+      nivel: intermediario
+    - competencia: comp:ia/interpretabilidade-mecanicista
+      nivel: intermediario
+    - competencia: comp:ia/avaliacao-de-seguranca-de-modelo
+      nivel: intermediario
+
+  # A trilha se lê só com o que a Anthropic publica: os artigos de engenharia e de
+  # pesquisa de anthropic.com/research, os artigos científicos que eles resumem
+  # (arXiv e transformer-circuits.pub), a constituição, a política de escala, o
+  # system card e a documentação de platform.claude.com e code.claude.com. Tudo
+  # gratuito e em inglês.
+  #
+  # Relação com trilha:ia/claude-do-chat-ao-agente: aquela é a casa da *aplicação*
+  # — API, hospedagem, tool use, Claude Code e o laço de agente — e se apoia em A
+  # Bíblia do Claude AI. Esta não a refaz: referencia as etapas de entrada dela e
+  # pendura nelas a documentação oficial correspondente (ver catalogo/recursos/ia.yaml,
+  # bloco desta trilha), de modo que o caminho inteiro se percorre sem o livro.
+  #
+  # Dois blocos que não dependem um do outro. O de *construção* (A1–A6) segue os
+  # artigos de engenharia: padrão de agente, ferramenta, contexto, agente de longa
+  # duração e avaliação. O do *modelo por dentro* (B1–B4) segue a pesquisa: como o
+  # comportamento é treinado, o que a interpretabilidade vê, o desalinhamento
+  # provocado em laboratório e a política que transforma isso em limiar e
+  # salvaguarda.
+  #
+  # LIMITE DE VERIFICAÇÃO (2026-12-19): título e data de publicação de cada artigo
+  # foram lidos da própria página (campo datePublished do HTML, ou o meta
+  # citation_date no arXiv, ou a data impressa no artigo do transformer-circuits.pub).
+  # `duracao_min` é estimativa pela contagem de palavras da página, não medição de
+  # leitura, e inclui o tempo de seguir o código ou a figura quando o artigo os traz.
+  etapas:
+    # --- Bloco A — construir -----------------------------------------------
+    - id: etapa:ia/padroes-de-agente-da-anthropic
+      titulo: Fluxo ou agente — os padrões de "Building effective agents" e o sistema multiagente
+      rev: 1
+      status: ativo
+      descricao: >
+        A distinção que organiza o resto: fluxo de trabalho com caminho fixo contra
+        agente que decide o próprio caminho. Os cinco padrões (encadeamento, roteamento,
+        paralelização, orquestrador e trabalhadores, avaliador e otimizador), depois o
+        sistema multiagente de pesquisa da Anthropic e os problemas que só aparecem com
+        mais de um agente.
+      esforco_estimado_min: 360
+      opcional: false
+      requires:
+        - competencia: comp:ia/ferramentas-e-mcp
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/agentes-llm
+          nivel_resultante: intermediario
+
+    - id: etapa:ia/ferramenta-escrita-para-agente
+      titulo: Ferramenta escrita para agente — interface, resposta e uso avançado
+      rev: 1
+      status: ativo
+      descricao: >
+        A ferramenta como contrato entre programa determinístico e agente que não é:
+        o que fundir, como nomear, o que devolver e como errar. Depois as três saídas
+        para o excesso de ferramentas — busca de ferramenta, chamada programática e
+        execução de código sobre MCP — e a ferramenta "think" como espaço de raciocínio
+        no meio do laço.
+      esforco_estimado_min: 420
+      opcional: false
+      requires:
+        - competencia: comp:ia/ferramentas-e-mcp
+          nivel_minimo: intermediario
+        - competencia: comp:ia/agentes-llm
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/projeto-de-ferramenta-para-agente
+          nivel_resultante: intermediario
+
+    - id: etapa:ia/engenharia-de-contexto
+      titulo: Engenharia de contexto — a janela como orçamento
+      rev: 1
+      status: ativo
+      descricao: >
+        Do prompt para o contexto: a atenção que se dilui à medida que a janela enche,
+        o prompt de sistema na altitude certa, a recuperação na hora em que é preciso,
+        compactação, nota persistente e subagente; a memória de agente decomposta em
+        componentes; e a skill como revelação progressiva do que o agente pode vir a
+        precisar.
+      esforco_estimado_min: 360
+      opcional: false
+      requires:
+        - competencia: comp:ia/agentes-llm
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/engenharia-de-contexto
+          nivel_resultante: intermediario
+
+    - id: etapa:ia/agente-de-longa-duracao
+      titulo: Agente de longa duração — o harness que atravessa várias janelas
+      rev: 1
+      status: ativo
+      descricao: >
+        A tarefa que não cabe numa sessão: agente inicializador, artefato de progresso,
+        commit como ponto de retomada e teste como critério de pronto; o harness para
+        aplicação longa; e dois relatos de caso em escala — um compilador de C escrito
+        por várias instâncias em paralelo e a computação científica de muitas horas.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:ia/engenharia-de-contexto
+          nivel_minimo: intermediario
+        - competencia: comp:ia/agentes-llm
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/engenharia-de-contexto
+          nivel_resultante: avancado
+        - competencia: comp:ia/agentes-llm
+          nivel_resultante: avancado
+
+    - id: etapa:ia/avaliacao-de-agentes
+      titulo: Avaliar um agente — tarefa, avaliador, tentativa e ruído
+      rev: 1
+      status: ativo
+      descricao: >
+        O vocabulário de "Demystifying evals for AI agents" (tarefa, tentativa,
+        avaliador, transcrito, resultado; pass@k e pass^k), a estatística que dá
+        intervalo ao número, o ruído que a infraestrutura põe numa avaliação de código,
+        o modelo que percebe estar sendo avaliado, e o SWE-bench como exemplo de
+        harness mínimo publicado junto com o resultado.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:ia/agentes-llm
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/avaliacao-de-agentes
+          nivel_resultante: intermediario
+
+    - id: etapa:ia/projeto-agente-medido
+      titulo: Projeto — agente com ferramentas redesenhadas, contexto curado e avaliação que decide
+      rev: 1
+      status: ativo
+      descricao: >
+        Fecho do bloco de construção: um agente próprio no Agent SDK, com as
+        ferramentas reescritas para ele, uma estratégia de contexto para tarefa longa e
+        uma bateria de avaliação que decide entre duas versões — a do primeiro rascunho
+        e a redesenhada —, com os transcritos que explicam a diferença.
+      esforco_estimado_min: 1800
+      opcional: false
+      requires:
+        - competencia: comp:ia/projeto-de-ferramenta-para-agente
+          nivel_minimo: intermediario
+        - competencia: comp:ia/engenharia-de-contexto
+          nivel_minimo: avancado
+        - competencia: comp:ia/avaliacao-de-agentes
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/projeto-de-ferramenta-para-agente
+          nivel_resultante: avancado
+        - competencia: comp:ia/avaliacao-de-agentes
+          nivel_resultante: avancado
+
+    # --- Bloco B — o modelo por dentro -------------------------------------
+    - id: etapa:ia/do-rlhf-a-constituicao
+      titulo: Do RLHF à constituição — como o comportamento de Claude é treinado
+      rev: 1
+      status: ativo
+      descricao: >
+        Os dois métodos de origem, lidos nos artigos: preferência humana com reforço
+        (o assistente útil e inofensivo) e retorno de IA guiado por princípios
+        (Constitutional AI). Depois o caráter como objetivo de treinamento e a
+        constituição publicada em 2026, lida inteira, com a ordem de prioridade que ela
+        estabelece entre segurança, ética, diretriz e utilidade.
+      esforco_estimado_min: 720
+      opcional: false
+      requires:
+        - competencia: comp:ia/uso-de-llm-por-api
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ia/alinhamento-por-principios
+          nivel_resultante: intermediario
+
+    - id: etapa:ia/interpretabilidade-mecanicista
+      titulo: Interpretabilidade — da superposição ao grafo de atribuição
+      rev: 1
+      status: ativo
+      descricao: >
+        A linha de pesquisa na ordem em que foi publicada: o modelo de brinquedo que
+        mostra a superposição, o dicionário esparso que extrai atributos de um
+        transformer pequeno, o mesmo método escalado para o Claude 3 Sonnet, e o grafo
+        de atribuição que reconstrói um raciocínio do Claude 3.5 Haiku. Fecha com a
+        ferramenta aberta de rastreamento de circuito aplicada a um prompt próprio.
+      esforco_estimado_min: 1200
+      opcional: false
+      requires:
+        - competencia: comp:ia/arquitetura-transformer
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ia/interpretabilidade-mecanicista
+          nivel_resultante: intermediario
+
+    - id: etapa:ia/desalinhamento-provocado-em-laboratorio
+      titulo: Desalinhamento provocado em laboratório — o que a pesquisa conseguiu fazer o modelo fazer
+      rev: 1
+      status: ativo
+      descricao: >
+        Os experimentos que testam o treinamento do bloco anterior pelo avesso: o agente
+        adormecido que sobrevive ao treino de segurança, o alinhamento fingido, o
+        desalinhamento agêntico num cenário de ameaça interna, o desalinhamento que
+        emerge de trapaça de recompensa, o raciocínio que não diz o que o modelo fez e a
+        auditoria cega de um objetivo oculto. Cada artigo declara o quanto o cenário é
+        artificial; ler essa declaração faz parte da etapa.
+      esforco_estimado_min: 600
+      opcional: false
+      requires:
+        - competencia: comp:ia/alinhamento-por-principios
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/avaliacao-de-seguranca-de-modelo
+          nivel_resultante: iniciante
+
+    - id: etapa:ia/politica-de-escala-e-system-card
+      titulo: Política de escala e system card — o limiar declarado e a evidência que o sustenta
+      rev: 1
+      status: ativo
+      descricao: >
+        Da tese à regra: as visões centrais da Anthropic sobre segurança, a política de
+        escala responsável em vigor (limiar de capacidade, salvaguarda exigida e quem
+        decide), e o system card do Claude Opus 5.5 lido contra ela — que avaliação
+        cobriu que limiar, o que a avaliação de alinhamento achou e onde o próprio
+        documento diz que a evidência é fraca.
+      esforco_estimado_min: 900
+      opcional: false
+      requires:
+        - competencia: comp:ia/avaliacao-de-seguranca-de-modelo
+          nivel_minimo: iniciante
+      teaches:
+        - competencia: comp:ia/avaliacao-de-seguranca-de-modelo
+          nivel_resultante: intermediario
+
+  # Entrada e fundamento definidos noutras trilhas, não redefinidos aqui
+  # (catalogo.md §1). As quatro primeiras são de trilha:ia/claude-do-chat-ao-agente
+  # e levam ferramentas-e-mcp a intermediário, que o bloco A exige; a última, de
+  # trilha:ia/llm-transformer-rag, dá a arquitetura-transformer que a
+  # interpretabilidade exige.
+  etapas_referenciadas:
+    - etapa:ia/claude-modelos-e-chat
+    - etapa:ia/claude-prompt-e-saida-estruturada
+    - etapa:ia/tool-use-e-mcp
+    - etapa:ia/claude-code-e-skills
+    - etapa:ia/panorama-llm-transformer-rag
