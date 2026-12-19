@@ -1561,3 +1561,114 @@ recursos:
     url: https://www.nltk.org/book/ch06.html
     disponivel: true
     verificado_em: 2026-11-14
+
+  # === trilha:ia/orquestracao-duravel-de-agentes ===========================
+  # Durações de livro estimadas a ~3 min/página, ritmo de texto técnico denso lido
+  # com o exemplo acompanhado, sobre a média de páginas por capítulo — a loja da
+  # Novatec publica o sumário mas não a paginação de cada capítulo. Preços dos dois
+  # livros: impresso na loja da editora em 2026-12-18; o e-book está só na Amazon.
+
+  # --- etapa:ia/grafo-de-dependencia-e-invalidacao -------------------------
+  # Artigo e exercício avulso não são exemplares e não declaram `obra`.
+  # ICFP 2018, PACMPL vol. 2, art. 79, pp. 1-29 (Crossref), CC BY 4.0. A versão de
+  # revista (JFP vol. 30, 2020) amplia e acrescenta a seção sobre levar a teoria à
+  # prática; a de conferência basta à etapa. O código é Haskell, e a duração conta
+  # acompanhá-lo — não é preciso escrever Haskell, mas é preciso lê-lo.
+  - id: rec:ia/build-systems-a-la-carte
+    etapa: etapa:ia/grafo-de-dependencia-e-invalidacao
+    titulo: "Build Systems à la Carte (Mokhov, Mitchell & Peyton Jones, ICFP 2018) — o que é estar desatualizado, e como cada sistema decide o que refazer"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 300
+    url: https://doi.org/10.1145/3236774
+    disponivel: true
+    verificado_em: 2026-12-18
+
+  # --- etapa:ia/efeito-exatamente-uma-vez ----------------------------------
+  # ~5.400 palavras com o esquema SQL e o código da implementação de referência.
+  - id: rec:ia/brandur-chaves-de-idempotencia
+    etapa: etapa:ia/efeito-exatamente-uma-vez
+    titulo: "Implementing Stripe-like Idempotency Keys in Postgres (Brandur Leach, 2017) — chave, ponto de recuperação e transação atômica"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://brandur.org/idempotency-keys
+    disponivel: true
+    verificado_em: 2026-12-18
+
+  # Tradução da 2ª ed. (O'Reilly, 2026), 584 p. em 14 capítulos. O cap. 8 fecha com
+  # "Recapitulando o processamento de mensagens com semântica exatamente uma vez", que
+  # é o recorte da etapa; o que vem antes (ACID, isolamento, two-phase commit) é o que
+  # o torna legível.
+  - id: rec:ia/kleppmann-riccomini-cap-08-transacoes
+    etapa: etapa:ia/efeito-exatamente-uma-vez
+    titulo: "Projetando Aplicações com Uso Intensivo de Dados, 2ª ed. (Kleppmann & Riccomini, Novatec) — cap. 8: transações e semântica exatamente uma vez"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 179
+    obra: kleppmann-riccomini-projetando-aplicacoes-dados
+    duracao_min: 150
+    url: https://novatec.com.br/livros/projetando-aplicacoes-com-uso-intensivo-de-dados-2ed/
+    disponivel: true
+    verificado_em: 2026-12-18
+
+  # --- etapa:ia/execucao-duravel -------------------------------------------
+  # "Estimated time: 2 hours, Cost: Free" na página, atualizada pela última vez em
+  # 2023-11-06. Exige ambiente local com o SDK, e é por isso exercício e não texto.
+  - id: rec:ia/temporal-101
+    etapa: etapa:ia/execucao-duravel
+    titulo: "Temporal 101: Introducing the Temporal Platform — workflow, activity, histórico de eventos e recuperação de falha, com aplicação guiada"
+    rev: 1
+    status: ativo
+    formato: exercicio
+    idioma: en-US
+    custo: 0
+    duracao_min: 120
+    url: https://learn.temporal.io/courses/temporal_101/
+    disponivel: true
+    verificado_em: 2026-12-18
+
+  # Mesma obra e mesmo custo da fatia do cap. 8 (validação 12). O cap. 5 traz a seção
+  # "Execução durável e fluxos de trabalho" e, antes dela, a evolução de esquema — que
+  # é o pouco que a trilha tem sobre versionamento de artefato.
+  - id: rec:ia/kleppmann-riccomini-cap-05-codificacao-e-evolucao
+    etapa: etapa:ia/execucao-duravel
+    titulo: "Projetando Aplicações com Uso Intensivo de Dados, 2ª ed. (Kleppmann & Riccomini, Novatec) — cap. 5: codificação, evolução de esquema e execução durável"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 179
+    obra: kleppmann-riccomini-projetando-aplicacoes-dados
+    duracao_min: 130
+    url: https://novatec.com.br/livros/projetando-aplicacoes-com-uso-intensivo-de-dados-2ed/
+    disponivel: true
+    verificado_em: 2026-12-18
+
+  # --- etapa:ia/orquestracao-de-agentes-em-grafo ---------------------------
+  # Tradução de *Building Applications with AI Agents* (O'Reilly, 2025), 360 p. em 13
+  # capítulos. Cap. 5: tipos de agente, topologias (ferramenta única, paralelo, cadeia,
+  # grafo) e engenharia de contexto. Cap. 8: coordenação multiagente, mecanismos de
+  # orquestração e fluxo de trabalho, e estado e persistência. Os dois juntos são a
+  # fatia, porque um sem o outro deixa o grafo ou o multiagente de fora.
+  - id: rec:ia/albada-caps-05-e-08-orquestracao
+    etapa: etapa:ia/orquestracao-de-agentes-em-grafo
+    titulo: "Construindo Aplicações com Agentes de IA (Michael Albada, Novatec) — caps. 5 e 8: orquestração em grafo e coordenação multiagente"
+    rev: 1
+    status: ativo
+    formato: texto
+    idioma: pt-BR
+    custo: 139
+    obra: albada-construindo-aplicacoes-agentes-ia
+    duracao_min: 180
+    url: https://novatec.com.br/livros/construindo-aplicacoes-com-agentes-IA/
+    disponivel: true
+    verificado_em: 2026-12-18

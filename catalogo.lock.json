@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 86,
-  "gerado_em": "2026-12-03T22:38:48+00:00",
-  "hash": "sha256:313153aa2277d7b03b93802b012240b06faf89e6c5883dcf0c8c0d9cb362f68c",
+  "catalogo_versao": 87,
+  "gerado_em": "2026-12-18T19:54:03+00:00",
+  "hash": "sha256:db845be1aa46c30d0faf4272b7112d9c363b9026d788b06a394951ad2fb2a468",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -445,6 +445,22 @@
       "descricao": "Decidir onde cortar: granularidade de serviço, acoplamento aferente e eferente, coesão, limites transacionais e o custo de cada fronteira que se cria.\n"
     },
     {
+      "id": "comp:engenharia/efeito-idempotente",
+      "titulo": "Efeito idempotente sobre entrega pelo menos uma vez",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Implementar uma operação com efeito externo e um teste que interrompe o processo no meio e repete a chamada, mostrando que o efeito não se duplica nem se perde; e dizer qual parte da garantia vem da transação e qual depende do serviço externo.",
+      "descricao": "Fazer uma operação com efeito externo sobreviver à repetição: chave de idempotência que identifica a operação e não a tentativa, registro atômico do resultado, e a fronteira entre o que o banco garante e o que o serviço externo precisa garantir por conta própria.\n"
+    },
+    {
+      "id": "comp:engenharia/execucao-duravel",
+      "titulo": "Execução durável de fluxo de vários passos",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Entregar um fluxo de vários passos que, morto em qualquer passo, retoma sem refazer efeito já feito, e apontar no código o que precisa ser determinístico para o replay funcionar e o que quebraria se fosse lido do relógio ou do acaso.",
+      "descricao": "Escrever um fluxo de vários passos que retoma do ponto em que parou depois de uma falha do processo: histórico de eventos, replay, separação entre a decisão determinística e o efeito que se repete, e o que muda quando o código do fluxo muda com execuções em andamento.\n"
+    },
+    {
       "id": "comp:engenharia/integracao-e-entrega-continua",
       "titulo": "Integração e entrega contínua",
       "rev": 1,
@@ -459,6 +475,14 @@
       "status": "ativo",
       "verificacao": "Conduzir a análise de um incidente real ou simulado produzindo ações corretivas ligadas a causas sistêmicas, e justificar por que a análise não termina numa pessoa.",
       "descricao": "O que sustenta a entrega depois do primeiro deploy: observabilidade, resposta a incidente, análise de falha sem culpado, propriedade compartilhada entre quem constrói e quem opera, e as métricas que dizem se isso melhora.\n"
+    },
+    {
+      "id": "comp:engenharia/recomputacao-incremental",
+      "titulo": "Recomputação incremental sobre grafo de dependência",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Para um processamento de vários passos dado, desenhar o grafo de dependência e, diante de uma mudança numa entrada, listar exatamente os passos a refazer e os que ficam, justificando cada um; e apontar um caso em que o esquema de detecção escolhido refaz a mais ou a menos.",
+      "descricao": "Tratar um processamento de vários passos como grafo de dependência e, quando uma entrada muda, refazer só o que dependia dela: como o sistema sabe o que está desatualizado (marca de tempo, traço verificador, traço construtivo) e quando a dependência só se conhece depois de executar o passo.\n"
     },
     {
       "id": "comp:engenharia/requisitos",
@@ -691,6 +715,14 @@
       "status": "ativo",
       "verificacao": "Servir uma aplicação com LLM instrumentada e apresentar custo por requisição e latência p95 medidos, com a salvaguarda que impede a saída indevida demonstrada.",
       "descricao": "Colocar e manter uma aplicação com LLM em serviço: observabilidade de custo e latência, cache, limites de taxa, salvaguardas de entrada e saída, retrocesso.\n"
+    },
+    {
+      "id": "comp:ia/orquestracao-de-agentes",
+      "titulo": "Orquestração de agentes em grafo",
+      "rev": 1,
+      "status": "ativo",
+      "verificacao": "Para um fluxo de agentes com mais de um passo, entregar o grafo com o contrato de cada aresta, os passos que correm em paralelo e por quê, e o estado terminal de cada nó; e mostrar, numa execução com um artefato rejeitado e um processo morto no meio, que só o dependente foi refeito e nenhum efeito externo se duplicou.",
+      "descricao": "Compor agentes e ferramentas num grafo que termina o trabalho: aresta como contrato tipado entre passos, paralelismo só onde as entradas são independentes, estado terminal explícito em cada nó, e o artefato rejeitado invalidando só o que dependia dele. Pressupõe o laço de um agente só (comp:ia/agentes-llm).\n"
     },
     {
       "id": "comp:ia/preprocessamento-de-texto",
@@ -4007,6 +4039,22 @@
       ]
     },
     {
+      "id": "etapa:ia/efeito-exatamente-uma-vez",
+      "titulo": "Repetir sem duplicar — chave de idempotência e transação",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 360,
+      "descricao": "A chamada que falha no meio e se repete: chave de idempotência que nomeia a operação, registro atômico do resultado, ponto de recuperação, e o limite do \"exatamente uma vez\" quando o efeito sai do banco.\n",
+      "trilha": "trilha:ia/orquestracao-duravel-de-agentes",
+      "opcional": false,
+      "teaches": [
+        {
+          "competencia": "comp:engenharia/efeito-idempotente",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
       "id": "etapa:ia/embeddings-e-busca-semantica",
       "titulo": "Embeddings e busca semântica",
       "rev": 1,
@@ -4077,6 +4125,28 @@
       ]
     },
     {
+      "id": "etapa:ia/execucao-duravel",
+      "titulo": "Retomar de onde parou — workflow, activity e replay",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 480,
+      "descricao": "O fluxo que sobrevive à morte do processo: histórico de eventos, replay determinístico, o efeito isolado em passo que se repete, e o que acontece com execuções em andamento quando o código do fluxo muda.\n",
+      "trilha": "trilha:ia/orquestracao-duravel-de-agentes",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:engenharia/efeito-idempotente",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:engenharia/execucao-duravel",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
       "id": "etapa:ia/fine-tuning-e-adaptacao",
       "titulo": "Fine-tuning e adaptação de modelo aberto",
       "rev": 1,
@@ -4142,6 +4212,22 @@
       "teaches": [
         {
           "competencia": "comp:ia/geracao-por-cadeia-de-markov",
+          "nivel_resultante": "intermediario"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/grafo-de-dependencia-e-invalidacao",
+      "titulo": "Refazer só o que dependia — o sistema de build como modelo de grafo",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 360,
+      "descricao": "O sistema de build lido como teoria: o que é estar desatualizado, como Make, Shake, Bazel e Excel decidem o que refazer, e por que a dependência que só se descobre executando muda o algoritmo. É o vocabulário da invalidação seletiva que o agente em grafo precisa.\n",
+      "trilha": "trilha:ia/orquestracao-duravel-de-agentes",
+      "opcional": false,
+      "teaches": [
+        {
+          "competencia": "comp:engenharia/recomputacao-incremental",
           "nivel_resultante": "intermediario"
         }
       ]
@@ -4315,6 +4401,36 @@
         {
           "competencia": "comp:ia/problema-de-analise-de-sentimento",
           "nivel_resultante": "avancado"
+        }
+      ]
+    },
+    {
+      "id": "etapa:ia/orquestracao-de-agentes-em-grafo",
+      "titulo": "Agentes em grafo — contrato na aresta, paralelismo e estado terminal",
+      "rev": 1,
+      "status": "ativo",
+      "esforco_estimado_min": 600,
+      "descricao": "As três peças aplicadas ao agente: topologias de orquestração (cadeia, grafo, paralelo), coordenação entre vários agentes, o estado que persiste entre passos, e o artefato rejeitado que invalida só o dependente.\n",
+      "trilha": "trilha:ia/orquestracao-duravel-de-agentes",
+      "opcional": false,
+      "requires": [
+        {
+          "competencia": "comp:ia/agentes-llm",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:engenharia/recomputacao-incremental",
+          "nivel_minimo": "intermediario"
+        },
+        {
+          "competencia": "comp:engenharia/execucao-duravel",
+          "nivel_minimo": "intermediario"
+        }
+      ],
+      "teaches": [
+        {
+          "competencia": "comp:ia/orquestracao-de-agentes",
+          "nivel_resultante": "intermediario"
         }
       ]
     },
@@ -9800,6 +9916,48 @@
       ]
     },
     {
+      "id": "trilha:ia/orquestracao-duravel-de-agentes",
+      "titulo": "Agente que termina o trabalho — dependência, idempotência e execução durável",
+      "rev": 1,
+      "status": "ativo",
+      "objetivo_declarado": [
+        {
+          "competencia": "comp:engenharia/recomputacao-incremental",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:engenharia/efeito-idempotente",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:engenharia/execucao-duravel",
+          "nivel": "intermediario"
+        },
+        {
+          "competencia": "comp:ia/orquestracao-de-agentes",
+          "nivel": "intermediario"
+        }
+      ],
+      "etapas": [
+        "etapa:ia/grafo-de-dependencia-e-invalidacao",
+        "etapa:ia/efeito-exatamente-uma-vez",
+        "etapa:ia/execucao-duravel",
+        "etapa:ia/orquestracao-de-agentes-em-grafo"
+      ],
+      "etapas_referenciadas": [
+        "etapa:ia/claude-modelos-e-chat",
+        "etapa:ia/claude-prompt-e-saida-estruturada",
+        "etapa:ia/tool-use-e-mcp",
+        "etapa:ia/agentes-com-claude"
+      ],
+      "relacionadas": [
+        {
+          "trilha": "trilha:engenharia/arquitetura-e-entrega",
+          "nota": "Arquitetura e entrega trata o dado que atravessa a fronteira entre serviços — saga, outbox, contrato — como decisão de desenho; a orquestração durável de agentes trata o passo que falha no meio e se repete como problema de execução — chave de idempotência, replay, invalidação do dependente. Uma pergunta como dividir o sistema, a outra como fazê-lo terminar, e nenhuma exige a outra."
+        }
+      ]
+    },
+    {
       "id": "trilha:ihc/automacao-e-supervisao",
       "titulo": "Automação e supervisão humana — das ironias da automação ao agente de código",
       "rev": 1,
@@ -12886,6 +13044,21 @@
       "verificado_em": "2026-10-08"
     },
     {
+      "id": "rec:ia/albada-caps-05-e-08-orquestracao",
+      "titulo": "Construindo Aplicações com Agentes de IA (Michael Albada, Novatec) — caps. 5 e 8: orquestração em grafo e coordenação multiagente",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/orquestracao-de-agentes-em-grafo",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 139.0,
+      "duracao_min": 180,
+      "url": "https://novatec.com.br/livros/construindo-aplicacoes-com-agentes-IA/",
+      "disponivel": true,
+      "obra": "albada-construindo-aplicacoes-agentes-ia",
+      "verificado_em": "2026-12-18"
+    },
+    {
       "id": "rec:ia/anthropic-cookbook-agentes",
       "titulo": "anthropic-cookbook — padrões de agente, uso de ferramentas e orquestração",
       "rev": 1,
@@ -13019,6 +13192,20 @@
       "verificado_em": "2026-10-08"
     },
     {
+      "id": "rec:ia/brandur-chaves-de-idempotencia",
+      "titulo": "Implementing Stripe-like Idempotency Keys in Postgres (Brandur Leach, 2017) — chave, ponto de recuperação e transação atômica",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/efeito-exatamente-uma-vez",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 120,
+      "url": "https://brandur.org/idempotency-keys",
+      "disponivel": true,
+      "verificado_em": "2026-12-18"
+    },
+    {
       "id": "rec:ia/build-llm-from-scratch",
       "titulo": "Build a Large Language Model (From Scratch) (Sebastian Raschka, Manning)",
       "rev": 2,
@@ -13032,6 +13219,20 @@
       "disponivel": true,
       "obra": "raschka-build-llm-from-scratch",
       "verificado_em": "2026-10-08"
+    },
+    {
+      "id": "rec:ia/build-systems-a-la-carte",
+      "titulo": "Build Systems à la Carte (Mokhov, Mitchell & Peyton Jones, ICFP 2018) — o que é estar desatualizado, e como cada sistema decide o que refazer",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/grafo-de-dependencia-e-invalidacao",
+      "formato": "texto",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 300,
+      "url": "https://doi.org/10.1145/3236774",
+      "disponivel": true,
+      "verificado_em": "2026-12-18"
     },
     {
       "id": "rec:ia/claude-code-docs",
@@ -13482,6 +13683,36 @@
       "url": "https://www.cs.princeton.edu/~bwk/tpop.webpage/code.html",
       "disponivel": true,
       "verificado_em": "2026-10-17"
+    },
+    {
+      "id": "rec:ia/kleppmann-riccomini-cap-05-codificacao-e-evolucao",
+      "titulo": "Projetando Aplicações com Uso Intensivo de Dados, 2ª ed. (Kleppmann & Riccomini, Novatec) — cap. 5: codificação, evolução de esquema e execução durável",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/execucao-duravel",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 179.0,
+      "duracao_min": 130,
+      "url": "https://novatec.com.br/livros/projetando-aplicacoes-com-uso-intensivo-de-dados-2ed/",
+      "disponivel": true,
+      "obra": "kleppmann-riccomini-projetando-aplicacoes-dados",
+      "verificado_em": "2026-12-18"
+    },
+    {
+      "id": "rec:ia/kleppmann-riccomini-cap-08-transacoes",
+      "titulo": "Projetando Aplicações com Uso Intensivo de Dados, 2ª ed. (Kleppmann & Riccomini, Novatec) — cap. 8: transações e semântica exatamente uma vez",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/efeito-exatamente-uma-vez",
+      "formato": "texto",
+      "idioma": "pt-BR",
+      "custo": 179.0,
+      "duracao_min": 150,
+      "url": "https://novatec.com.br/livros/projetando-aplicacoes-com-uso-intensivo-de-dados-2ed/",
+      "disponivel": true,
+      "obra": "kleppmann-riccomini-projetando-aplicacoes-dados",
+      "verificado_em": "2026-12-18"
     },
     {
       "id": "rec:ia/kodel-spec-driven-development",
@@ -14231,6 +14462,20 @@
       "disponivel": true,
       "obra": "souza-engenharia-de-prompts",
       "verificado_em": "2026-10-17"
+    },
+    {
+      "id": "rec:ia/temporal-101",
+      "titulo": "Temporal 101: Introducing the Temporal Platform — workflow, activity, histórico de eventos e recuperação de falha, com aplicação guiada",
+      "rev": 1,
+      "status": "ativo",
+      "etapa": "etapa:ia/execucao-duravel",
+      "formato": "exercicio",
+      "idioma": "en-US",
+      "custo": 0.0,
+      "duracao_min": 120,
+      "url": "https://learn.temporal.io/courses/temporal_101/",
+      "disponivel": true,
+      "verificado_em": "2026-12-18"
     },
     {
       "id": "rec:ihc/alter-irresistivel",

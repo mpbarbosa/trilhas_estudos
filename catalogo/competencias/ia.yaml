@@ -328,3 +328,18 @@ competencias:
       sinônimos, atribuir orientação por aspecto e entregar o resumo de opinião
       por aspecto, com dois casos em que a orientação depende do aspecto e não da
       palavra.
+
+  - id: comp:ia/orquestracao-de-agentes
+    titulo: Orquestração de agentes em grafo
+    rev: 1
+    status: ativo
+    descricao: >
+      Compor agentes e ferramentas num grafo que termina o trabalho: aresta como
+      contrato tipado entre passos, paralelismo só onde as entradas são independentes,
+      estado terminal explícito em cada nó, e o artefato rejeitado invalidando só o que
+      dependia dele. Pressupõe o laço de um agente só (comp:ia/agentes-llm).
+    verificacao: >
+      Para um fluxo de agentes com mais de um passo, entregar o grafo com o contrato de
+      cada aresta, os passos que correm em paralelo e por quê, e o estado terminal de
+      cada nó; e mostrar, numa execução com um artefato rejeitado e um processo morto no
+      meio, que só o dependente foi refeito e nenhum efeito externo se duplicou.

@@ -87,3 +87,49 @@ competencias:
       Conduzir a análise de um incidente real ou simulado produzindo ações corretivas
       ligadas a causas sistêmicas, e justificar por que a análise não termina numa
       pessoa.
+
+  # As três seguintes nascem de trilha:ia/orquestracao-duravel-de-agentes, mas são
+  # gerais de propósito: um sistema de build, um endpoint de pagamento e um motor de
+  # workflow as cobram do mesmo jeito, e é dessas três literaturas que vem o material.
+  - id: comp:engenharia/recomputacao-incremental
+    titulo: Recomputação incremental sobre grafo de dependência
+    rev: 1
+    status: ativo
+    descricao: >
+      Tratar um processamento de vários passos como grafo de dependência e, quando uma
+      entrada muda, refazer só o que dependia dela: como o sistema sabe o que está
+      desatualizado (marca de tempo, traço verificador, traço construtivo) e quando a
+      dependência só se conhece depois de executar o passo.
+    verificacao: >
+      Para um processamento de vários passos dado, desenhar o grafo de dependência e,
+      diante de uma mudança numa entrada, listar exatamente os passos a refazer e os que
+      ficam, justificando cada um; e apontar um caso em que o esquema de detecção
+      escolhido refaz a mais ou a menos.
+
+  - id: comp:engenharia/efeito-idempotente
+    titulo: Efeito idempotente sobre entrega pelo menos uma vez
+    rev: 1
+    status: ativo
+    descricao: >
+      Fazer uma operação com efeito externo sobreviver à repetição: chave de
+      idempotência que identifica a operação e não a tentativa, registro atômico do
+      resultado, e a fronteira entre o que o banco garante e o que o serviço externo
+      precisa garantir por conta própria.
+    verificacao: >
+      Implementar uma operação com efeito externo e um teste que interrompe o processo
+      no meio e repete a chamada, mostrando que o efeito não se duplica nem se perde; e
+      dizer qual parte da garantia vem da transação e qual depende do serviço externo.
+
+  - id: comp:engenharia/execucao-duravel
+    titulo: Execução durável de fluxo de vários passos
+    rev: 1
+    status: ativo
+    descricao: >
+      Escrever um fluxo de vários passos que retoma do ponto em que parou depois de uma
+      falha do processo: histórico de eventos, replay, separação entre a decisão
+      determinística e o efeito que se repete, e o que muda quando o código do fluxo
+      muda com execuções em andamento.
+    verificacao: >
+      Entregar um fluxo de vários passos que, morto em qualquer passo, retoma sem
+      refazer efeito já feito, e apontar no código o que precisa ser determinístico para
+      o replay funcionar e o que quebraria se fosse lido do relógio ou do acaso.

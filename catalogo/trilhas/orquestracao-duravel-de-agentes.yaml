@@ -1,0 +1,141 @@
+versao_schema: 1
+trilha:
+  id: trilha:ia/orquestracao-duravel-de-agentes
+  titulo: Agente que termina o trabalho — dependência, idempotência e execução durável
+  rev: 1
+  status: ativo
+  objetivo_declarado:
+    - competencia: comp:engenharia/recomputacao-incremental
+      nivel: intermediario
+    - competencia: comp:engenharia/efeito-idempotente
+      nivel: intermediario
+    - competencia: comp:engenharia/execucao-duravel
+      nivel: intermediario
+    - competencia: comp:ia/orquestracao-de-agentes
+      nivel: intermediario
+  relacionadas:
+    - trilha: trilha:engenharia/arquitetura-e-entrega
+      nota: >
+        Arquitetura e entrega trata o dado que atravessa a fronteira entre serviços —
+        saga, outbox, contrato — como decisão de desenho; a orquestração durável de
+        agentes trata o passo que falha no meio e se repete como problema de execução —
+        chave de idempotência, replay, invalidação do dependente. Uma pergunta como
+        dividir o sistema, a outra como fazê-lo terminar, e nenhuma exige a outra.
+
+  # Nasce em 2026-12-18 de uma lacuna, não de uma bibliografia. O post "Harness,
+  # Loops and Graphs" (@thedelost no X, 9 dez 2026), que ficou como comentário em
+  # catalogo/recursos/ia.yaml acima dos recursos de etapa:ia/agentes-com-claude, diz
+  # que o agente confiável depende de três coisas da orquestração em grafo —
+  # invalidar só o que dependia do artefato ruim, repetir sem efeito duplicado,
+  # retomar de onde parou — e nenhuma delas tinha competência no catálogo. O post não
+  # entra como recurso: não cita fonte e vende um curso.
+  #
+  # **De onde vem o material.** Os três problemas têm solução madura fora da
+  # literatura de agentes, e a trilha os estuda onde nasceram: invalidação no estudo
+  # de sistemas de build (Mokhov, Mitchell e Peyton Jones), idempotência na API de
+  # pagamento (a chave de idempotência à moda da Stripe, de Brandur Leach) e no
+  # Kleppmann, execução durável no Temporal. A literatura de agentes entra só no
+  # fecho, com o Albada, que tem a orquestração e o multiagente como capítulos.
+  #
+  # **A forma do grafo.** Invalidação e idempotência abrem em paralelo, com
+  # `requires` vazio, porque nenhuma pressupõe a outra nem pressupõe agente. A
+  # execução durável exige a idempotência: o motor de workflow repete o passo com
+  # efeito pelo menos uma vez, e o passo que não é idempotente duplica. O fecho exige
+  # as três e o laço de um agente só (comp:ia/agentes-llm), que vem emprestado da
+  # trilha do Claude pela cadeia mínima de quatro etapas listada em
+  # `etapas_referenciadas`.
+  #
+  # **Fica de fora, de propósito.** Versionamento de artefato tem só o que o cap. 5 do
+  # Kleppmann diz sobre evolução de esquema — não se achou texto que o trate para
+  # artefato de agente. A página de execução durável do LangGraph, que a busca ainda
+  # indexava, redirecionava em 2026-12-18 para a de persistência (~600 palavras, sem
+  # idempotência) e não sustenta etapa. *Agentic Design Patterns* (Gullí,
+  # Springer, 2025) é en-US e cobriria o mesmo fecho que o Albada cobre em pt-BR;
+  # *Agent Design Patterns* (Belcak, Manning) só sai em 2027.
+  #
+  # LIMITE DE VERIFICAÇÃO. Fichas, preços e sumários dos dois livros da Novatec
+  # conferidos na loja da editora em 2026-12-18; o fatiamento é por número de
+  # capítulo do sumário publicado, mas a loja não dá a paginação de cada capítulo, e
+  # as durações são estimativa por média de páginas por capítulo. Páginas do artigo
+  # de build systems pelo Crossref (pp. 1-29). Tamanho dos textos abertos medido em
+  # palavras na página, em 2026-12-18.
+  etapas:
+    # --- Entrada: duas raízes em paralelo -----------------------------------
+    - id: etapa:ia/grafo-de-dependencia-e-invalidacao
+      titulo: Refazer só o que dependia — o sistema de build como modelo de grafo
+      rev: 1
+      status: ativo
+      descricao: >
+        O sistema de build lido como teoria: o que é estar desatualizado, como Make,
+        Shake, Bazel e Excel decidem o que refazer, e por que a dependência que só se
+        descobre executando muda o algoritmo. É o vocabulário da invalidação seletiva
+        que o agente em grafo precisa.
+      esforco_estimado_min: 360
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:engenharia/recomputacao-incremental
+          nivel_resultante: intermediario
+
+    - id: etapa:ia/efeito-exatamente-uma-vez
+      titulo: Repetir sem duplicar — chave de idempotência e transação
+      rev: 1
+      status: ativo
+      descricao: >
+        A chamada que falha no meio e se repete: chave de idempotência que nomeia a
+        operação, registro atômico do resultado, ponto de recuperação, e o limite do
+        "exatamente uma vez" quando o efeito sai do banco.
+      esforco_estimado_min: 360
+      opcional: false
+      requires: []
+      teaches:
+        - competencia: comp:engenharia/efeito-idempotente
+          nivel_resultante: intermediario
+
+    # --- Execução durável ---------------------------------------------------
+    - id: etapa:ia/execucao-duravel
+      titulo: Retomar de onde parou — workflow, activity e replay
+      rev: 1
+      status: ativo
+      descricao: >
+        O fluxo que sobrevive à morte do processo: histórico de eventos, replay
+        determinístico, o efeito isolado em passo que se repete, e o que acontece com
+        execuções em andamento quando o código do fluxo muda.
+      esforco_estimado_min: 480
+      opcional: false
+      requires:
+        - competencia: comp:engenharia/efeito-idempotente
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:engenharia/execucao-duravel
+          nivel_resultante: intermediario
+
+    # --- Fecho --------------------------------------------------------------
+    - id: etapa:ia/orquestracao-de-agentes-em-grafo
+      titulo: Agentes em grafo — contrato na aresta, paralelismo e estado terminal
+      rev: 1
+      status: ativo
+      descricao: >
+        As três peças aplicadas ao agente: topologias de orquestração (cadeia, grafo,
+        paralelo), coordenação entre vários agentes, o estado que persiste entre passos,
+        e o artefato rejeitado que invalida só o dependente.
+      esforco_estimado_min: 600
+      opcional: false
+      requires:
+        - competencia: comp:ia/agentes-llm
+          nivel_minimo: intermediario
+        - competencia: comp:engenharia/recomputacao-incremental
+          nivel_minimo: intermediario
+        - competencia: comp:engenharia/execucao-duravel
+          nivel_minimo: intermediario
+      teaches:
+        - competencia: comp:ia/orquestracao-de-agentes
+          nivel_resultante: intermediario
+
+  # Cadeia mínima até comp:ia/agentes-llm em nível intermediário, definida em
+  # trilha:ia/claude-do-chat-ao-agente. Não é redefinida aqui (catalogo.md §1).
+  etapas_referenciadas:
+    - etapa:ia/claude-modelos-e-chat
+    - etapa:ia/claude-prompt-e-saida-estruturada
+    - etapa:ia/tool-use-e-mcp
+    - etapa:ia/agentes-com-claude
