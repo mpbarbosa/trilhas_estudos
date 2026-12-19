@@ -1043,8 +1043,9 @@ recursos:
   # defeitos dão nome ao critério de parada que a etapa chama de "o mais fácil de
   # errar". A lacuna que aponta: a orquestração em grafo — invalidação seletiva,
   # versão de artefato, idempotência — fica fora do que a etapa descreve (laço,
-  # memória, subagentes, parada), e nenhuma competência do catálogo a tem como
-  # assunto. Fica anotada aqui, não decidida.
+  # memória, subagentes, parada), e em 2026-12-18 nenhuma competência do catálogo a
+  # tinha como assunto. Quem a trata é trilha:ia/orquestracao-duravel-de-agentes,
+  # proposta no PR #96.
   - id: rec:ia/biblia-claude-agentes
     etapa: etapa:ia/agentes-com-claude
     titulo: "A Bíblia do Claude AI — do primeiro chat ao agente"
