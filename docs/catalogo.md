@@ -167,6 +167,12 @@ das fatias. No **motor** continua não havendo agregação monetária alguma —
 `custo_maximo` é por recurso, nunca por caminho
 ([motor §2.2](motor-de-sugestao.md)).
 
+Obra com **todas** as fatias depreciadas fica fora das agregações: segue endereçável
+(§6) e a linha dela continua mostrando o preço que tinha, esmaecida e marcada como
+depreciada, mas ela saiu de circulação e não é algo que ainda falte adquirir. Por isso
+um total pode ser menor que a soma das linhas visíveis — a diferença são as linhas
+esmaecidas. Primeiro caso: `ettucode-llm-transformer-rag`, em 2026-12-11.
+
 `parte_de` é campo **opcional** do recurso e marca um capítulo de outro recurso da
 mesma etapa ([ADR-0021](adr/0021-capitulo-como-parte-de-recurso.md)). Os recursos de
 uma etapa são alternativas — cada um a atende sozinho —, e um capítulo não é. A parte

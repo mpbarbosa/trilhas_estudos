@@ -187,8 +187,11 @@ def custo_das_obras(reunidas: Iterable[Obra]) -> float:
     Recurso sem `obra` não entra: ele é obra de si mesmo (docs/catalogo.md §2), mas
     não é fatia de exemplar algum, e esta soma responde "quanto custam os exemplares
     fatiados", não "quanto custa o catálogo".
+
+    Obra com todas as fatias depreciadas também não entra: segue endereçável (§6),
+    mas saiu de circulação, e o preço dela não é algo que ainda falte adquirir.
     """
-    return sum(uma.custo for uma in reunidas)
+    return sum(uma.custo for uma in reunidas if not uma.toda_depreciada)
 
 
 def obra(catalogo: Catalogo, slug: str) -> Obra | None:
