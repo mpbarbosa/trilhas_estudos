@@ -840,6 +840,36 @@ mora. Os testes em `tests/test_web_publico.py` percorrem o site a partir da raiz
 um visitante, e exigem que todo `href`, `src` e `action` iniciado por `/` comece pela
 `raiz`.
 
+### 8.2 Geração do site em disco
+
+```bash
+uv run trilhas-web gerar --saida site --raiz /trilhas_estudos [--hoje AAAA-MM-DD]
+```
+
+`web/gerar_site.py` renderiza cada página com o modo público e grava um diretório
+que qualquer servidor estático serve. As decisões são puras, em `web/apresentar/site.py`:
+
+- **Quais páginas.** Saem do snapshot, e não seguindo links: as fixas, toda trilha,
+  etapa e competência (depreciada inclusive, ADR-0005) e cada obra com a exportação.
+  Recurso não tem página; mora na da etapa.
+- **Em que arquivo.** `/etapa/x` vira `etapa/x/index.html`, que é o que GitHub Pages
+  entrega para a URL sem extensão. A exportação é a exceção: no site ela é
+  `/obra/{slug}/exportar.md`, porque um arquivo em disco não leva `Content-Type`, e o
+  servidor estático o deduz pela extensão. Por isso a rota pública da exportação tem
+  `.md` e a local não.
+- **Que link quebra.** É todo link interno fora da `raiz` ou sem arquivo gerado.
+
+Três garantias. A primeira: **nada é gravado se algo falhou**, porque o site inteiro é
+montado em memória e conferido antes de ir ao disco. Página sem 200 ou link quebrado
+recusam a geração, e o site anterior fica. A segunda: **só se apaga o que foi gerado**,
+porque a saída é substituída apenas se tiver o manifesto `site.json`. A terceira: **a
+mesma entrada dá os mesmos bytes**, porque `hoje` é parâmetro, e não relógio. O
+manifesto leva a `catalogo_versao`, o `hash`, o dia da geração e a `raiz`, que é o que
+se consulta no site publicado para saber o que está no ar.
+
+O app é chamado pela interface ASGI, sem cliente HTTP: o `TestClient` do Starlette pede
+`httpx2`, que é dependência de teste, e a geração roda só com o extra `web`.
+
 ---
 
 ## 9. Escrita de percurso: dívida paga por ADR-0008

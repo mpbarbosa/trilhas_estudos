@@ -500,6 +500,8 @@ ROTAS_PUBLICAS = [
     Route("/etapa/{ident:path}", etapa),
     Route("/competencia/{ident:path}", competencia),
     Route("/obras", obras),
-    Route("/obra/{slug}/exportar", obra_exportada),
+    # `.md` no site: o servidor estático entrega Markdown pela extensão do arquivo,
+    # já que um arquivo em disco não carrega o `Content-Type` desta rota.
+    Route("/obra/{slug}/exportar.md", obra_exportada),
     Route("/obra/{slug}", obra),
 ]

@@ -21,7 +21,8 @@
 </p>
 
 <div class="acao">
-  <a href="{{ v.exportar_href|url }}" download="{{ v.nome_do_arquivo }}">Exportar em Markdown</a>
+  {# No site publicado a exportação é arquivo `.md` (ADR-0023, rotas.ROTAS_PUBLICAS). #}
+  <a href="{{ (v.exportar_href ~ ('.md' if publico else ''))|url }}" download="{{ v.nome_do_arquivo }}">Exportar em Markdown</a>
   <span class="fraco">{{ v.nome_do_arquivo }} · catálogo v{{ v.catalogo_versao }} · snapshot {{ v.snapshot }}</span>
 </div>
 

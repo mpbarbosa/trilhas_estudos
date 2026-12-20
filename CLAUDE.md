@@ -79,7 +79,7 @@ docs/                CONTEXT, especificações e ADRs
    (só em `carregar(raiz)` — `do_snapshot(dados)` é puro), `percurso/repositorio.py`
    abre o SQLite (ADR-0008), e a camada `web/` lê lock, percurso e ambiente (ADR-0007).
    A fronteira real se confere, não se recita:
-   `grep -rln 'read_text\|write_text\|sqlite3\.connect\|yaml\.safe_load\|Path\.cwd\|os\.kill\|uvicorn\.run' src/trilhas/ --include='*.py'`
+   `grep -rln 'read_text\|write_text\|read_bytes\|write_bytes\|shutil\.rmtree\|sqlite3\.connect\|yaml\.safe_load\|Path\.cwd\|os\.kill\|uvicorn\.run' src/trilhas/ --include='*.py'`
 5. **Sugestão é explicável por construção** — nenhuma sugestão sem os fatores que a
    produziram, e a explicação nunca cita fator ausente de `fatores` (ADR-0003,
    motor §2.5).
