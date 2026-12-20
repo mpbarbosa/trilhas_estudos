@@ -130,10 +130,18 @@ jobs:
           fi
           echo "site.json no ar: catálogo v${VERSAO}, ${HASH}"
 
+          # A página vai inteira para um arquivo antes do grep. Com `curl | grep -m 1`,
+          # o grep sai no primeiro link, o curl ainda escrevendo recebe o pipe fechado
+          # (`curl: (23)`) e, com pipefail, o pipeline falha com o link encontrado —
+          # foi o falso negativo do primeiro deploy, com o site certo no ar.
+          pagina=$(mktemp)
+          if ! curl -fsS -o "$pagina" "${base}?h=${HASH}"; then
+            echo "página inicial não servida: ${base}"
+            exit 1
+          fi
           # O href é caminho absoluto (/trilhas_estudos/trilha/…); urljoin o põe
           # sobre a origem do site.
-          href=$(curl -fsS "${base}?h=${HASH}" \
-            | grep -o -m 1 'href="[^"]*/trilha/trilha:[^"]*"' | cut -d'"' -f2) || href=""
+          href=$(grep -o -m 1 'href="[^"]*/trilha/trilha:[^"]*"' "$pagina" | cut -d'"' -f2) || href=""
           if [ -z "$href" ]; then
             echo "nenhum link de trilha na página inicial do site no ar"
             exit 1
