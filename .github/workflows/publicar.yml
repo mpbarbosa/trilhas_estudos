@@ -1,0 +1,140 @@
+# Publica o catálogo como site estático no GitHub Pages (ADR-0023).
+#
+# Gera com `trilhas-web gerar`, que recusa sem gravar nada se uma página falha ou um
+# link interno quebra, envia o diretório como artefato do Pages e, depois do deploy,
+# confere no site no ar que o que está servindo é o que foi gerado: o código de saída
+# do deploy diz que o passo rodou, não o que o site entrega.
+#
+# Pré-requisito, uma vez, do dono do repositório: Settings → Pages → Source:
+# "GitHub Actions". Sem isso `configure-pages` falha no primeiro passo, e nada mais
+# roda — não há o que publicar num site que não existe.
+name: publicar
+
+on:
+  push:
+    branches: [main]
+    # Só o que muda o site. Documentação, autoria em YAML sem lock e percurso não
+    # mudam página nenhuma; o lock é o que o site lê (ADR-0004).
+    paths:
+      - catalogo.lock.json
+      - src/trilhas/**
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/publicar.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um deploy de Pages por vez, e o que está rodando termina: cancelar no meio deixaria
+# o ambiente com um deploy abortado.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    outputs:
+      hash: ${{ steps.manifesto.outputs.hash }}
+      catalogo_versao: ${{ steps.manifesto.outputs.catalogo_versao }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Versão exata: setup-uv não mantém tag flutuante de major desde a v7.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.14"
+
+      # Só o extra `web`: a geração chama o app pela interface ASGI e não precisa do
+      # cliente de teste (web/gerar_site.py).
+      - name: ambiente a partir do lock
+        run: uv sync --locked --extra web
+
+      # O site publica o lock; lock defasado do YAML não vai para a rede.
+      - name: catálogo compilado e em dia
+        run: uv run --no-sync trilhas compilar --conferir
+
+      # `base_path` é "/trilhas_estudos" num site de projeto e "" com domínio
+      # próprio: a raiz dos links vem do Pages, não de um valor escrito aqui.
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: gerar o site
+        env:
+          RAIZ: ${{ steps.pages.outputs.base_path }}
+        run: uv run --no-sync trilhas-web gerar --saida site --raiz "$RAIZ" --hoje "$(date -u +%F)"
+
+      - id: manifesto
+        name: ler o manifesto gerado
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          m = json.load(open("site/site.json", encoding="utf-8"))
+          print(f"hash={m['hash']}")
+          print(f"catalogo_versao={m['catalogo_versao']}")
+          PY
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+      # O deploy pode terminar antes de o CDN servir a versão nova, então tenta por
+      # alguns minutos. A consulta `?h=` foge do cache do `site.json` anterior. Confere
+      # também uma página de trilha, cujo caminho tem o `:` dos ids, que o servidor
+      # estático tem de entregar como está.
+      - name: conferir que o site no ar é o gerado
+        shell: bash
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+          HASH: ${{ needs.gerar.outputs.hash }}
+          VERSAO: ${{ needs.gerar.outputs.catalogo_versao }}
+        run: |
+          # Com ou sem barra final em `page_url`, o mesmo endereço-base.
+          base="${URL%/}/"
+          no_ar=""
+          for tentativa in $(seq 1 10); do
+            no_ar=$(curl -fsS "${base}site.json?h=${HASH}" \
+              | python3 -c 'import json,sys; print(json.load(sys.stdin)["hash"])') || no_ar=""
+            if [ "$no_ar" = "$HASH" ]; then
+              break
+            fi
+            echo "tentativa ${tentativa}: no ar '${no_ar}', esperado '${HASH}'"
+            if [ "$tentativa" -lt 10 ]; then
+              sleep 30
+            fi
+          done
+          if [ "$no_ar" != "$HASH" ]; then
+            echo "o site no ar não é o gerado neste workflow"
+            exit 1
+          fi
+          echo "site.json no ar: catálogo v${VERSAO}, ${HASH}"
+
+          # O href é caminho absoluto (/trilhas_estudos/trilha/…); urljoin o põe
+          # sobre a origem do site.
+          href=$(curl -fsS "${base}?h=${HASH}" \
+            | grep -o -m 1 'href="[^"]*/trilha/trilha:[^"]*"' | cut -d'"' -f2) || href=""
+          if [ -z "$href" ]; then
+            echo "nenhum link de trilha na página inicial do site no ar"
+            exit 1
+          fi
+          trilha=$(python3 -c 'import sys, urllib.parse as u; print(u.urljoin(*sys.argv[1:]))' "$base" "$href")
+          if ! curl -fsS -o /dev/null "$trilha"; then
+            echo "página de trilha não servida: ${trilha}"
+            exit 1
+          fi
+          echo "página de trilha no ar: ${trilha}"
