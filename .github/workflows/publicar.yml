@@ -35,6 +35,12 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
+    # `configure-pages` lê o site do Pages pela API, e só com `contents: read` ela
+    # responde 404 em vez de 403 — foi assim que o primeiro deploy falhou, com o
+    # Pages já ativado. Leitura só; quem escreve no Pages é o job `publicar`.
+    permissions:
+      contents: read
+      pages: read
     outputs:
       hash: ${{ steps.manifesto.outputs.hash }}
       catalogo_versao: ${{ steps.manifesto.outputs.catalogo_versao }}
