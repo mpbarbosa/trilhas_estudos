@@ -77,4 +77,8 @@ roda em CI, em [.github/workflows/verificar.yml](../.github/workflows/verificar.
    - ~~Geração do site em disco~~ — feita, com `trilhas-web gerar`
      ([interface.md §8.2](interface.md)): páginas enumeradas pelo snapshot, nada gravado
      se uma página falha ou um link quebra, duas gerações iguais byte a byte.
-   - O workflow do Pages. Ativar o Pages no repositório é passo do dono.
+   - ~~Workflow do Pages~~ — feito, em `.github/workflows/publicar.yml`
+     ([interface.md §8.3](interface.md)): gera, publica e confere no site no ar que o
+     `site.json` servido é o gerado. **Falta o passo do dono:** ativar o Pages no
+     repositório (Settings → Pages → Source: "GitHub Actions"). Até lá, o workflow
+     falha no primeiro passo.

@@ -870,6 +870,31 @@ se consulta no site publicado para saber o que está no ar.
 O app é chamado pela interface ASGI, sem cliente HTTP: o `TestClient` do Starlette pede
 `httpx2`, que é dependência de teste, e a geração roda só com o extra `web`.
 
+### 8.3 Publicação pelo workflow do Pages
+
+[.github/workflows/publicar.yml](../.github/workflows/publicar.yml) roda a cada push
+em `main` que mude o que o site lê (`catalogo.lock.json`, `src/trilhas/`, as
+dependências ou o próprio workflow), e também à mão (`workflow_dispatch`).
+
+1. **Job `gerar`.** Roda `compilar --conferir`, porque lock defasado não vai para a
+   rede. Depois lê de `configure-pages` o caminho-base do site, gera com
+   `trilhas-web gerar` e envia o diretório como artefato do Pages. A `raiz` vem do
+   próprio Pages: `/trilhas_estudos` num site de projeto, vazio com domínio próprio.
+2. **Job `publicar`.** Faz o deploy e **confere o site no ar**: o `site.json` servido
+   tem de trazer o `hash` que o job anterior gerou, e uma página de trilha, com o `:`
+   dos ids no caminho, tem de responder. São até dez tentativas, porque o CDN pode
+   servir a versão anterior por alguns minutos. O sucesso do deploy diz que o passo
+   rodou; só o site no ar diz o que está publicado.
+
+**Pré-requisito do dono, uma vez:** Settings → Pages → Source: "GitHub Actions". Sem
+isso `configure-pages` falha no primeiro passo e nada é publicado.
+
+O deploy não roda em pull request, então um PR verde não prova nada sobre esses
+passos. A shell deles foi exercitada fora do runner: o texto extraído do YAML rodou
+contra um servidor local no papel do Pages, em cada ramo — site certo, outra versão no
+ar, `site.json` ausente, página de trilha não servida, página inicial sem link, site
+fora do ar e domínio próprio.
+
 ---
 
 ## 9. Escrita de percurso: dívida paga por ADR-0008
