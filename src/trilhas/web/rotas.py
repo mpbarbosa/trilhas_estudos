@@ -7,6 +7,7 @@ errado (docs/interface.md §3.3).
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -53,7 +54,13 @@ def _arquivo_de_percurso(request: Request) -> Path | None:
     Mesma escolha em todas as telas — se a home mostra o percurso de alguém, a página
     da etapa tem de mostrar o progresso **dessa mesma pessoa**, ou as duas se
     contradizem sem dizer por quê.
+
+    No modo público não há percurso nenhum, nem mesmo o que estiver no disco: o site
+    publica o catálogo, e o histórico de estudo de alguém fica de fora (ADR-0023).
+    Recusar aqui, e não em cada tela, é o que garante que nenhuma tela o leia.
     """
+    if _ctx(request).publico:
+        return None
     arquivos = percursos_em(_ctx(request).fonte.percursos)
     escolhido = request.query_params.get("estudante", "").strip()
     return arquivos.get(escolhido) or (next(iter(arquivos.values()), None))
@@ -68,7 +75,10 @@ def _responder(
         "cabecalho": acervo.cabecalho,
         "problemas_do_acervo": acervo.problemas,
         "caminho": request.url.path,
-        "estudante_atual": request.query_params.get("estudante", "").strip(),
+        "estudante_atual": (
+            "" if ctx.publico else request.query_params.get("estudante", "").strip()
+        ),
+        "hoje": ctx.hoje(),
     }
     return ctx.templates.TemplateResponse(request, modelo, {**base, **contexto}, status_code=status)
 
@@ -130,12 +140,18 @@ def _inteiro(bruto: str | None) -> int | None:
 
 
 async def lista(request: Request) -> Response:
+    """O explorador. No modo público, sempre a lista inteira (ADR-0023).
+
+    Uma página estática não tem servidor para ler `?q=`: o filtro que funcionasse no
+    app e não no site publicado faria a mesma URL dizer duas coisas.
+    """
     ctx = _ctx(request)
+    params: Mapping[str, str] = {} if ctx.publico else request.query_params
     filtro = apresentar_acervo.Filtro(
-        q=request.query_params.get("q", "").strip(),
-        tipo=request.query_params.get("tipo", "").strip(),
-        area=request.query_params.get("area", "").strip(),
-        status=request.query_params.get("status", "").strip(),
+        q=params.get("q", "").strip(),
+        tipo=params.get("tipo", "").strip(),
+        area=params.get("area", "").strip(),
+        status=params.get("status", "").strip(),
     )
     visao = apresentar_acervo.listar(ctx.fonte.acervo(), filtro)
     return _responder(request, "lista.html", {"v": visao, "titulo": "Catálogo"})
@@ -469,4 +485,21 @@ ROTAS = [
     Route("/obra/{slug}/exportar", obra_exportada),
     Route("/obra/{slug}", obra),
     Route("/desligar", desligar, methods=["POST"]),
+]
+
+# O site publicado (ADR-0023): só leitura do catálogo. Nenhuma destas aceita `POST` —
+# `Route` sem `methods` responde GET e HEAD —, e as que escrevem nem estão registradas,
+# de modo que uma escrita no modo público é 405 ou 404 antes de chegar a um handler.
+# Fora: `/` como *Agora* (pede percurso), o diagnóstico (lê a autoria em YAML) e
+# `/desligar`. A raiz do site é o acervo.
+ROTAS_PUBLICAS = [
+    Route("/", inicio),
+    Route("/acervo", inicio),
+    Route("/catalogo", lista),
+    Route("/trilha/{ident:path}", trilha),
+    Route("/etapa/{ident:path}", etapa),
+    Route("/competencia/{ident:path}", competencia),
+    Route("/obras", obras),
+    Route("/obra/{slug}/exportar", obra_exportada),
+    Route("/obra/{slug}", obra),
 ]

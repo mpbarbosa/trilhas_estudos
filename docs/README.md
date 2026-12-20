@@ -70,7 +70,11 @@ roda em CI, em [.github/workflows/verificar.yml](../.github/workflows/verificar.
    `/perfil` (§5.5), `/catalogo/autoria` como gerador de diff de YAML (§5.7) e
    `/sugestao/{id}` com os candidatos eliminados e o motivo de cada eliminação (§5.8).
 7. **Publicação estática do catálogo** ([ADR-0023](adr/0023-publicacao-estatica-do-catalogo.md)),
-   independente de 6. Na ordem: modo público do app com caminho-base nos templates; a
-   geração do site, enumerada pelo snapshot; os testes de que nenhuma página gerada
-   tem `POST` e de que todo link interno resolve; o workflow do Pages. Ativar o Pages
-   no repositório é passo do dono.
+   independente de 6.
+   - ~~Modo público do app com caminho-base~~ — feito
+     ([interface.md §8.1](interface.md)): rotas só de leitura, nenhuma leitura de
+     percurso, todo link interno sob `raiz`, conferido percorrendo o site a partir da raiz.
+   - A geração do site em disco, enumerada pelo snapshot, com os testes sobre os
+     arquivos gerados: nenhum `POST`, todo link interno resolve, duas gerações iguais
+     byte a byte.
+   - O workflow do Pages. Ativar o Pages no repositório é passo do dono.

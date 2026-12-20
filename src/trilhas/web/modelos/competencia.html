@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block conteudo %}
-<nav class="migalhas" aria-label="Onde estou"><a href="/">Acervo</a> › competência</nav>
+<nav class="migalhas" aria-label="Onde estou"><a href="{{ raiz }}/acervo">Acervo</a> › competência</nav>
 
 <h1>{{ v.competencia.titulo }}</h1>
 <p class="meta">
@@ -29,7 +29,8 @@
   </p>
 </section>
 
-{% set destino = caminho ~ ('?estudante=' ~ estudante_atual|urlencode if estudante_atual else '') %}
+{% set destino = raiz ~ caminho ~ ('?estudante=' ~ estudante_atual|urlencode if estudante_atual else '') %}
+{% if not publico %}
 <section class="evidencias">
   <h2>Evidências no percurso</h2>
   {% if not v.tem_percurso %}
@@ -65,7 +66,7 @@
         <td><span class="nivel nivel-{{ e.nivel_rotulo }}">{{ e.nivel_rotulo }}</span></td>
         <td>
           {{ e.origem_rotulo }}
-          {% if e.etapa %}<br><a href="{{ e.etapa.href }}">{{ e.etapa.titulo }}</a>
+          {% if e.etapa %}<br><a href="{{ e.etapa.href|url }}">{{ e.etapa.titulo }}</a>
           {% if e.etapa_rev %}<span class="fraco">rev {{ e.etapa_rev }}</span>{% endif %}
           {% endif %}
         </td>
@@ -155,6 +156,7 @@
   </p>
   {% endif %}
 </section>
+{% endif %}
 
 {% if v.competencia.descricao %}
 <section>
@@ -169,7 +171,7 @@
     {% if v.ensinada_por %}
     <ul class="ligacoes">
       {% for r, nivel in v.ensinada_por %}
-      <li><a href="{{ r.href }}">{{ r.titulo }}</a>
+      <li><a href="{{ r.href|url }}">{{ r.titulo }}</a>
         <span class="nivel nivel-{{ nivel }}">{{ nivel }}</span></li>
       {% endfor %}
     </ul>
@@ -183,7 +185,7 @@
     {% if v.exigida_por %}
     <ul class="ligacoes">
       {% for r, nivel in v.exigida_por %}
-      <li><a href="{{ r.href }}">{{ r.titulo }}</a>
+      <li><a href="{{ r.href|url }}">{{ r.titulo }}</a>
         <span class="nivel nivel-{{ nivel }}">mínimo {{ nivel }}</span></li>
       {% endfor %}
     </ul>
@@ -198,7 +200,7 @@
   <h2>Objetivo declarado de</h2>
   <ul class="ligacoes">
     {% for r in v.objetivo_de %}
-    <li><a href="{{ r.href }}">{{ r.titulo }}</a>
+    <li><a href="{{ r.href|url }}">{{ r.titulo }}</a>
       <span class="nivel nivel-{{ r.nota }}">{{ r.nota }}</span></li>
     {% endfor %}
   </ul>

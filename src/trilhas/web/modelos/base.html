@@ -4,27 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ titulo }} — trilhas de estudo</title>
-  <link rel="stylesheet" href="/estatico/estilo.css">
+  <link rel="stylesheet" href="{{ raiz }}/estatico/estilo.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <nav aria-label="Seções">
-      <a class="marca" href="/">trilhas<span>de estudo</span></a>
-      <a href="/" {% if caminho == '/' %}aria-current="page"{% endif %}>Agora</a>
-      <a href="/acervo" {% if caminho == '/acervo' %}aria-current="page"{% endif %}>Acervo</a>
-      <a href="/catalogo" {% if caminho == '/catalogo' %}aria-current="page"{% endif %}>Catálogo</a>
-      <a href="/obras" {% if caminho == '/obras' %}aria-current="page"{% endif %}>Obras</a>
-      <a href="/catalogo/diagnostico" {% if caminho == '/catalogo/diagnostico' %}aria-current="page"{% endif %}>Diagnóstico</a>
+      <a class="marca" href="{{ raiz }}/">trilhas<span>de estudo</span></a>
+      {% if not publico %}
+      <a href="{{ raiz }}/" {% if caminho == '/' %}aria-current="page"{% endif %}>Agora</a>
+      {% endif %}
+      <a href="{{ raiz }}/acervo" {% if caminho == '/acervo' or (publico and caminho == '/') %}aria-current="page"{% endif %}>Acervo</a>
+      <a href="{{ raiz }}/catalogo" {% if caminho == '/catalogo' %}aria-current="page"{% endif %}>Catálogo</a>
+      <a href="{{ raiz }}/obras" {% if caminho == '/obras' %}aria-current="page"{% endif %}>Obras</a>
+      {% if not publico %}
+      <a href="{{ raiz }}/catalogo/diagnostico" {% if caminho == '/catalogo/diagnostico' %}aria-current="page"{% endif %}>Diagnóstico</a>
+      {% endif %}
     </nav>
     <div class="topo-fim">
       <p class="versao" title="versão do snapshot compilado">
         catálogo v{{ cabecalho.catalogo_versao }}
       </p>
-      <form class="desligar" method="post" action="/desligar"
+      {% if not publico %}
+      <form class="desligar" method="post" action="{{ raiz }}/desligar"
             onsubmit="return confirm('Desligar o servidor? A interface deixa de responder.')">
         <button type="submit" title="encerra o servidor local">Desligar</button>
       </form>
+      {% endif %}
     </div>
   </header>
 
@@ -40,6 +46,18 @@
   </main>
 
   <footer class="pe">
+    {% if publico %}
+    {# ADR-0023: a página diz de que versão saiu e em que dia foi gerada. `hoje` é o
+       dia da geração, e é contra ele que o aviso de recurso vencido se calculou. #}
+    <p>
+      Catálogo de leitura, gerado do snapshot compilado. O percurso de estudo não é
+      publicado (<code>docs/adr/0023</code>).
+    </p>
+    <p class="fraco">
+      catálogo v{{ cabecalho.catalogo_versao }} · snapshot {{ cabecalho.hash[7:19] }}
+      · página gerada em {{ hoje.isoformat() }}
+    </p>
+    {% else %}
     <p>
       O catálogo é só de leitura (<code>trilhas compilar</code> é quem o muda). O
       percurso se escreve pela tela da etapa e se corrige pela da competência, em log
@@ -48,7 +66,8 @@
     <p class="fraco">
       snapshot {{ cabecalho.hash[7:19] }} · gerado em {{ cabecalho.gerado_em[:10] }}
     </p>
+    {% endif %}
   </footer>
-  <script src="/estatico/pan-zoom.js" defer></script>
+  <script src="{{ raiz }}/estatico/pan-zoom.js" defer></script>
 </body>
 </html>

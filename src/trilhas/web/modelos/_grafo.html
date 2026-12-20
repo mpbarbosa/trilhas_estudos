@@ -46,7 +46,7 @@
 
       <g class="nos">
         {% for n in d.nos %}
-        <a href="/etapa/{{ n.etapa_id }}" class="no{% if n.opcional %} no-opcional{% endif %}{% if n.emprestada %} no-emprestada{% endif %}{% if n.entrada %} no-entrada{% endif %}{% if n.status.value != 'ativo' %} no-{{ n.status.value }}{% endif %}{% if n.estado.value != 'nao_iniciada' %} no-estado-{{ n.estado.value }}{% endif %}">
+        <a href="{{ raiz }}/etapa/{{ n.etapa_id }}" class="no{% if n.opcional %} no-opcional{% endif %}{% if n.emprestada %} no-emprestada{% endif %}{% if n.entrada %} no-entrada{% endif %}{% if n.status.value != 'ativo' %} no-{{ n.status.value }}{% endif %}{% if n.estado.value != 'nao_iniciada' %} no-estado-{{ n.estado.value }}{% endif %}">
           <title>{{ n.titulo }} — onda {{ n.onda }}, {{ n.esforco }}{% if n.destrava %}, destrava {{ n.destrava }}{% endif %}{% if n.estado.value != 'nao_iniciada' %}, {{ n.estado.value.replace('_', ' ') }}{% endif %}</title>
           <rect x="{{ n.x }}" y="{{ n.y }}" width="{{ n.largura }}" height="{{ n.altura }}" rx="6" />
           {% for linha in n.linhas %}
@@ -99,8 +99,8 @@
     <tbody>
       {% for a in d.arestas %}
       <tr>
-        <td><a href="/etapa/{{ a.origem }}">{{ a.origem }}</a></td>
-        <td><a href="/etapa/{{ a.destino }}">{{ a.destino }}</a></td>
+        <td><a href="{{ raiz }}/etapa/{{ a.origem }}">{{ a.origem }}</a></td>
+        <td><a href="{{ raiz }}/etapa/{{ a.destino }}">{{ a.destino }}</a></td>
         <td>{{ a.rotulo }}{% if a.retorno %} <span class="etiqueta">sem avanço de onda</span>{% endif %}</td>
       </tr>
       {% endfor %}

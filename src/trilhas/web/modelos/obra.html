@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block conteudo %}
 <nav class="migalhas" aria-label="Onde estou">
-  <a href="/acervo">Acervo</a> › obra
+  <a href="{{ raiz }}/acervo">Acervo</a> › obra
 </nav>
 
 <h1>{{ v.nome }}</h1>
@@ -21,7 +21,7 @@
 </p>
 
 <div class="acao">
-  <a href="{{ v.exportar_href }}" download="{{ v.nome_do_arquivo }}">Exportar em Markdown</a>
+  <a href="{{ v.exportar_href|url }}" download="{{ v.nome_do_arquivo }}">Exportar em Markdown</a>
   <span class="fraco">{{ v.nome_do_arquivo }} · catálogo v{{ v.catalogo_versao }} · snapshot {{ v.snapshot }}</span>
 </div>
 
@@ -48,7 +48,7 @@
         <td>{{ f.formato }}</td>
         <td class="num">{{ f.duracao }}</td>
         <td>
-          <a href="{{ f.etapa_href }}">{{ f.etapa_titulo }}</a>
+          <a href="{{ f.etapa_href|url }}">{{ f.etapa_titulo }}</a>
           {% if not f.etapa_ativa %}<span class="etiqueta aviso">etapa não ativa</span>{% endif %}
         </td>
       </tr>

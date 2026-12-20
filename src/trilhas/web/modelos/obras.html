@@ -28,7 +28,7 @@
     {% for o in v.obras %}
     <tr id="{{ o.slug }}" class="{% if o.toda_depreciada %}esmaecido{% endif %}">
       <td>
-        <a href="{{ o.href }}">{{ o.nome }}</a>
+        <a href="{{ o.href|url }}">{{ o.nome }}</a>
         {% if o.toda_depreciada %}<span class="etiqueta aviso">todas as fatias depreciadas</span>{% endif %}
         <br><code class="fraco">{{ o.slug }}</code>
       </td>
