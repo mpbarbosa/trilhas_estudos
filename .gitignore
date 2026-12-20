@@ -15,3 +15,6 @@ claude-project/conhecimento/
 # é a exportação em texto (`trilhas-percurso exportar`), que vai para o git.
 percurso/*.sqlite3
 percurso/*.sqlite3-journal
+
+# Site publicado (ADR-0023): derivado do lock por `trilhas-web gerar`, nunca versionado.
+/site/

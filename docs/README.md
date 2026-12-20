@@ -74,7 +74,7 @@ roda em CI, em [.github/workflows/verificar.yml](../.github/workflows/verificar.
    - ~~Modo público do app com caminho-base~~ — feito
      ([interface.md §8.1](interface.md)): rotas só de leitura, nenhuma leitura de
      percurso, todo link interno sob `raiz`, conferido percorrendo o site a partir da raiz.
-   - A geração do site em disco, enumerada pelo snapshot, com os testes sobre os
-     arquivos gerados: nenhum `POST`, todo link interno resolve, duas gerações iguais
-     byte a byte.
+   - ~~Geração do site em disco~~ — feita, com `trilhas-web gerar`
+     ([interface.md §8.2](interface.md)): páginas enumeradas pelo snapshot, nada gravado
+     se uma página falha ou um link quebra, duas gerações iguais byte a byte.
    - O workflow do Pages. Ativar o Pages no repositório é passo do dono.

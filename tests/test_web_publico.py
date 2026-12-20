@@ -113,7 +113,7 @@ def site(publico: TestClient) -> dict[str, str]:
             if not valor.startswith(RAIZ + "/"):
                 continue
             alvo = valor.removeprefix(RAIZ).split("#")[0]
-            if alvo.startswith("/estatico/") or alvo.endswith("/exportar"):
+            if alvo.startswith("/estatico/") or alvo.endswith("/exportar.md"):
                 continue
             fila.append(alvo)
     return paginas
@@ -221,9 +221,9 @@ def test_exportacao_da_obra_continua_no_site(tmp_path: Path) -> None:
     exportacoes = {
         valor.removeprefix(RAIZ)
         for valor in _atributos(publico.get("/obra/livro-de-teste").text).caminhos
-        if valor.endswith("/exportar")
+        if valor.endswith("/exportar.md")
     }
-    assert exportacoes == {"/obra/livro-de-teste/exportar"}
+    assert exportacoes == {"/obra/livro-de-teste/exportar.md"}
     for caminho in exportacoes:
         resposta = publico.get(caminho)
         assert resposta.status_code == 200
