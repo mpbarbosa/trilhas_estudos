@@ -813,6 +813,33 @@ script — exceto `/desligar`, que responde uma página inteira, porque depois d
 servidor para atender fragmento nenhum. Todo POST é idempotente por `(estudante, entidade, data, tipo)` — clique duplo não
 cria duas evidências.
 
+### 8.1 Modo público — o app que renderiza o site publicado
+
+[ADR-0023](adr/0023-publicacao-estatica-do-catalogo.md) publica o catálogo como site
+estático, e quem o renderiza é este mesmo app com `criar_app(publico=True, raiz=…)`
+(para conferir à mão: `trilhas-web --publico`). O que muda:
+
+- **Rotas registradas:** só as de leitura do catálogo (`rotas.ROTAS_PUBLICAS`).
+  `/` responde o acervo, porque o *Agora* pede percurso, e `/acervo` continua sendo o
+  endereço dele. Ficam fora `/catalogo/diagnostico` e `/desligar`. Nenhuma rota
+  aceita `POST`, então uma escrita é 405 ou 404 antes de chegar a um handler.
+- **Percurso:** nunca é lido, nem o que estiver no disco, nem o de `?estudante=`. A
+  recusa mora em `_arquivo_de_percurso`, por onde toda tela passa. Os templates
+  escondem também as seções que só fazem sentido com estudante: registro de progresso,
+  evidências, autoavaliação e a coluna Estado do grafo.
+- **`/catalogo`:** ignora `?q=`, `?tipo=`, `?area=` e `?status=` e sai sem o
+  formulário. Uma página estática não lê a consulta, e a mesma URL não pode dizer duas
+  coisas.
+- **Rodapé:** mostra a `catalogo_versao`, o snapshot e o dia em que a página foi gerada.
+
+**Caminho-base.** `raiz` vale também fora do modo público. Todo link interno passa
+por ela: os links fixos dos templates escrevem `{{ raiz }}/…`, e os `href` montados em
+`apresentar/` passam pelo filtro `|url`, que prefixa só caminho interno. Link externo
+de recurso e âncora passam intactos. `apresentar/` continua sem saber onde o site
+mora. Os testes em `tests/test_web_publico.py` percorrem o site a partir da raiz, como
+um visitante, e exigem que todo `href`, `src` e `action` iniciado por `/` comece pela
+`raiz`.
+
 ---
 
 ## 9. Escrita de percurso: dívida paga por ADR-0008

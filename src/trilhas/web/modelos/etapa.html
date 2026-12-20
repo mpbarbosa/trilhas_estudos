@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block conteudo %}
 <nav class="migalhas" aria-label="Onde estou">
-  <a href="/">Acervo</a> ›
-  {% if v.trilha %}<a href="{{ v.trilha.href }}">{{ v.trilha.titulo }}</a> ›{% endif %}
+  <a href="{{ raiz }}/acervo">Acervo</a> ›
+  {% if v.trilha %}<a href="{{ v.trilha.href|url }}">{{ v.trilha.titulo }}</a> ›{% endif %}
   etapa
 </nav>
 
@@ -26,7 +26,8 @@
 <p class="alerta" role="alert">{{ alerta }}</p>
 {% endfor %}
 
-{% set destino = caminho ~ ('?estudante=' ~ estudante_atual|urlencode if estudante_atual else '') %}
+{% set destino = raiz ~ caminho ~ ('?estudante=' ~ estudante_atual|urlencode if estudante_atual else '') %}
+{% if not publico %}
 <section class="registrar">
   <h2>Registrar progresso</h2>
   {% if v.acoes %}
@@ -62,6 +63,7 @@
   </p>
   {% endif %}
 </section>
+{% endif %}
 
 <div class="colunas">
   <section>
@@ -70,11 +72,11 @@
     <ul class="exigencias">
       {% for e in v.requisitos %}
       <li>
-        <a href="/competencia/{{ e.competencia_id }}">{{ e.titulo }}</a>
+        <a href="{{ raiz }}/competencia/{{ e.competencia_id }}">{{ e.titulo }}</a>
         <span class="nivel nivel-{{ e.nivel_rotulo }}">{{ e.nivel_rotulo }}</span>
         {% if e.ensinada_por %}
         <p class="fraco">Chega a este nível por:
-          {% for r in e.ensinada_por %}<a href="{{ r.href }}">{{ r.titulo }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+          {% for r in e.ensinada_por %}<a href="{{ r.href|url }}">{{ r.titulo }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
         </p>
         {% else %}
         <p class="alerta">Nenhuma etapa ativa leva a este nível (CAT-040).</p>
@@ -93,7 +95,7 @@
     <ul class="exigencias">
       {% for d in v.desenvolve %}
       <li>
-        <a href="/competencia/{{ d.competencia_id }}">{{ d.titulo }}</a>
+        <a href="{{ raiz }}/competencia/{{ d.competencia_id }}">{{ d.titulo }}</a>
         <span class="nivel nivel-{{ d.nivel_rotulo }}">{{ d.nivel_rotulo }}</span>
         <span class="fraco">exigida por {{ d.exigida_por }} etapa(s)</span>
       </li>
@@ -110,7 +112,7 @@
   <p class="fraco">
     Alternativas que realizam esta etapa. A escolha é do estudante: o filtro por idioma,
     custo e formato entra com o perfil, na fase 2.
-    {% if not v.tem_percurso %}
+    {% if not v.tem_percurso and not publico %}
     Nenhum percurso para consultar — a tela não sabe o que já foi estudado.
     {% endif %}
   </p>
@@ -135,7 +137,7 @@
           {% if r.status.value != 'ativo' %}<span class="etiqueta aviso">{{ r.status.value }}</span>{% endif %}
           <br><code class="fraco">{{ r.id }}</code>
           {% if r.obra %}
-          <a class="fraco" href="/obra/{{ r.obra }}">· fatia de um livro</a>
+          <a class="fraco" href="{{ raiz }}/obra/{{ r.obra }}">· fatia de um livro</a>
           {% endif %}
         </td>
         <td>{{ r.formato }}</td>
@@ -161,7 +163,7 @@
     {% if v.destravada_por %}
     <ul class="ligacoes">
       {% for r in v.destravada_por %}
-      <li><a href="{{ r.href }}">{{ r.titulo }}</a><span class="fraco">{{ r.nota }}</span></li>
+      <li><a href="{{ r.href|url }}">{{ r.titulo }}</a><span class="fraco">{{ r.nota }}</span></li>
       {% endfor %}
     </ul>
     {% else %}
@@ -174,7 +176,7 @@
     {% if v.destrava %}
     <ul class="ligacoes">
       {% for r in v.destrava %}
-      <li><a href="{{ r.href }}">{{ r.titulo }}</a><span class="fraco">{{ r.nota }}</span></li>
+      <li><a href="{{ r.href|url }}">{{ r.titulo }}</a><span class="fraco">{{ r.nota }}</span></li>
       {% endfor %}
     </ul>
     {% else %}
@@ -186,7 +188,7 @@
 {% if v.tambem_em %}
 <p class="nota">
   Também referenciada por:
-  {% for r in v.tambem_em %}<a href="{{ r.href }}">{{ r.titulo }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
+  {% for r in v.tambem_em %}<a href="{{ r.href|url }}">{{ r.titulo }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
 </p>
 {% endif %}
 {% endblock %}

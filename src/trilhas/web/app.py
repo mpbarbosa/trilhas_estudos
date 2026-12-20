@@ -50,6 +50,36 @@ class Contexto:
     templates: Jinja2Templates
     hoje: Callable[[], date] = field(default=date.today)
     desligar: Callable[[], None] = field(default=encerrar_processo)
+    publico: bool = False
+
+
+def validar_raiz(raiz: str) -> str:
+    """O caminho-base do site publicado: vazio, ou `/algo` sem barra no fim (ADR-0023).
+
+    A forma é exigida em vez de normalizada. `raiz` entra colada na frente de caminhos
+    que já começam por `/`, então `/x/` produziria `//etapa/…`, que o navegador lê como
+    outro **host**, e `x` sem barra produziria `x/etapa/…`, relativo à página. Nenhum
+    dos dois quebra a renderização; os dois quebram o link em silêncio.
+    """
+    if raiz and (not raiz.startswith("/") or raiz.endswith("/") or "//" in raiz):
+        raise ValueError(f"caminho-base inválido: {raiz!r} — use '' ou '/algo', sem '/' final")
+    return raiz
+
+
+def _com_raiz(raiz: str) -> Callable[[str], str]:
+    """Filtro `|url`: prefixa caminho interno, e deixa intacto o resto.
+
+    Os `href` que `apresentar/` monta são caminhos do app (`/etapa/…`), e a camada pura
+    não sabe onde o site vai morar — quem sabe é a borda. Link externo de recurso,
+    âncora (`#…`) e protocolo-relativo (`//…`) passam como vieram.
+    """
+
+    def url(caminho: str) -> str:
+        if caminho.startswith("/") and not caminho.startswith("//"):
+            return raiz + caminho
+        return caminho
+
+    return url
 
 
 def criar_app(
@@ -57,15 +87,27 @@ def criar_app(
     lock: Path | None = None,
     hoje: Callable[[], date] | None = None,
     desligar: Callable[[], None] | None = None,
+    publico: bool = False,
+    raiz: str = "",
 ) -> Starlette:
+    """Monta o app local (padrão) ou o **modo público** de ADR-0023.
+
+    `publico=True` é o app que renderiza o site publicado: só as rotas de leitura do
+    catálogo, nenhuma rota que aceite `POST`, e nenhuma leitura de `percurso/`. Não é
+    um segundo app: são as mesmas rotas e os mesmos templates, com menos rotas
+    registradas. `raiz` é o caminho-base dos links, independente do modo.
+    """
     caminho = lock or Path.cwd() / NOME_DO_LOCK
     templates = Jinja2Templates(directory=str(AQUI / "modelos"))
     templates.env.trim_blocks = True
     templates.env.lstrip_blocks = True
+    templates.env.globals["raiz"] = validar_raiz(raiz)
+    templates.env.globals["publico"] = publico
+    templates.env.filters["url"] = _com_raiz(raiz)
 
     app = Starlette(
         routes=[
-            *rotas.ROTAS,
+            *(rotas.ROTAS_PUBLICAS if publico else rotas.ROTAS),
             Mount(
                 "/estatico",
                 EstaticosRevalidados(directory=str(AQUI / "estatico")),
@@ -79,5 +121,6 @@ def criar_app(
         templates=templates,
         hoje=hoje or date.today,
         desligar=desligar or encerrar_processo,
+        publico=publico,
     )
     return app

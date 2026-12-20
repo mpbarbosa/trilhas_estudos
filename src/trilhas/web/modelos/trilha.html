@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block conteudo %}
-<nav class="migalhas" aria-label="Onde estou"><a href="/">Acervo</a> › trilha</nav>
+<nav class="migalhas" aria-label="Onde estou"><a href="{{ raiz }}/acervo">Acervo</a> › trilha</nav>
 
 <h1>{{ v.trilha.titulo }}</h1>
 <p class="meta">
@@ -21,7 +21,7 @@
   <ul class="exigencias">
     {% for e in v.objetivo %}
     <li>
-      <a href="/competencia/{{ e.competencia_id }}">{{ e.titulo }}</a>
+      <a href="{{ raiz }}/competencia/{{ e.competencia_id }}">{{ e.titulo }}</a>
       <span class="nivel nivel-{{ e.nivel_rotulo }}">{{ e.nivel_rotulo }}</span>
       <span class="fraco">{{ e.ensinada_por | length }} etapa(s) levam a este nível</span>
     </li>
@@ -47,7 +47,7 @@
     <caption class="oculto">Etapas da trilha, em ordem de profundidade de pré-requisito</caption>
     <thead>
       <tr>
-        <th scope="col">Onda</th><th scope="col">Etapa</th><th scope="col">Estado</th>
+        <th scope="col">Onda</th><th scope="col">Etapa</th>{% if not publico %}<th scope="col">Estado</th>{% endif %}
         <th scope="col">Esforço</th>
         <th scope="col">Exige</th><th scope="col">Destrava</th><th scope="col">Recursos</th>
       </tr>
@@ -57,11 +57,12 @@
       <tr>
         <td class="num">{{ e.onda }}</td>
         <td>
-          <a href="{{ e.href }}">{{ e.titulo }}</a>
+          <a href="{{ e.href|url }}">{{ e.titulo }}</a>
           {% if e.opcional %}<span class="etiqueta">opcional</span>{% endif %}
           {% if e.emprestada %}<span class="etiqueta">emprestada</span>{% endif %}
           {% if e.status.value != 'ativo' %}<span class="etiqueta aviso">{{ e.status.value }}</span>{% endif %}
         </td>
+        {% if not publico %}
         <td>
           {% if e.estado.value != 'nao_iniciada' %}
           <span class="etiqueta estado estado-{{ e.estado.value }}">{{ e.estado_rotulo }}</span>
@@ -72,6 +73,7 @@
           <span class="fraco" title="Nenhum percurso para consultar">sem percurso</span>
           {% endif %}
         </td>
+        {% endif %}
         <td class="num">{{ e.esforco }}</td>
         <td class="num">{{ e.requisitos }}</td>
         <td class="num">{{ e.destrava }}</td>
@@ -113,14 +115,14 @@
       {% for l in v.livros %}
       <tr class="{% if l.ja_tenho %}recurso-em-uso{% endif %} {% if l.toda_depreciada %}esmaecido{% endif %}">
         <td>
-          <a href="{{ l.href }}">{{ l.nome }}</a>
+          <a href="{{ l.href|url }}">{{ l.nome }}</a>
           {% if l.ja_tenho %}<span class="etiqueta estado">na sua estante</span>{% endif %}
           {% if l.toda_depreciada %}<span class="etiqueta aviso">depreciado</span>{% endif %}
           <br><code class="fraco">{{ l.slug }}</code>
         </td>
         <td>{{ l.idiomas }}</td>
         <td>
-          {% for e in l.etapas %}<a href="{{ e.href }}">{{ e.titulo }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}
+          {% for e in l.etapas %}<a href="{{ e.href|url }}">{{ e.titulo }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}
         </td>
         <td class="num">
           {{ l.duracao }}
@@ -174,7 +176,7 @@
       <tr class="grupo">
         <th scope="rowgroup" colspan="6">
           <span class="fraco">onda {{ g.onda }}</span>
-          <a href="{{ g.etapa.href }}">{{ g.etapa.titulo }}</a>
+          <a href="{{ g.etapa.href|url }}">{{ g.etapa.titulo }}</a>
           {% if g.opcional %}<span class="etiqueta">opcional</span>{% endif %}
           {% if g.emprestada %}<span class="etiqueta">emprestada</span>{% endif %}
           <span class="fraco">{{ g.recursos | length }} recurso(s)</span>
@@ -191,7 +193,7 @@
           {% if r.status.value != 'ativo' %}<span class="etiqueta aviso">{{ r.status.value }}</span>{% endif %}
           <br><code class="fraco">{{ r.id }}</code>
           {% if r.obra %}
-          <a class="fraco" href="/obra/{{ r.obra }}">· fatia de um livro</a>
+          <a class="fraco" href="{{ raiz }}/obra/{{ r.obra }}">· fatia de um livro</a>
           {% endif %}
         </td>
         <td>{{ r.formato }}</td>
@@ -225,7 +227,7 @@
   </p>
   <ul>
     {% for r in v.emprestadas %}
-    <li><a href="{{ r.href }}">{{ r.titulo }}</a>{% if r.nota %} <span class="fraco">de {{ r.nota }}</span>{% endif %}</li>
+    <li><a href="{{ r.href|url }}">{{ r.titulo }}</a>{% if r.nota %} <span class="fraco">de {{ r.nota }}</span>{% endif %}</li>
     {% endfor %}
   </ul>
 </section>
@@ -243,7 +245,7 @@
   <ul class="trilhas-vizinhas">
     {% for r in v.vizinhas %}
     <li>
-      <a href="{{ r.href }}">{{ r.titulo }}</a>
+      <a href="{{ r.href|url }}">{{ r.titulo }}</a>
       {% if r.nota %}<p class="fraco">{{ r.nota }}</p>{% endif %}
     </li>
     {% endfor %}

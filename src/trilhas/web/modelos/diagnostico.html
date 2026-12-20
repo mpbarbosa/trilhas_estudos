@@ -40,7 +40,7 @@
         <td><code>{{ linha.codigo }}</code></td>
         <td>{{ linha.regra }} <span class="fraco">{{ linha.secao }}</span></td>
         <td>
-          {% if linha.href %}<a href="{{ linha.href }}"><code>{{ linha.entidade }}</code></a>
+          {% if linha.href %}<a href="{{ linha.href|url }}"><code>{{ linha.entidade }}</code></a>
           {% else %}<code>{{ linha.entidade }}</code>{% endif %}
           {% if linha.local %}<br><span class="fraco">{{ linha.local }}</span>{% endif %}
         </td>

@@ -2,7 +2,9 @@
 {% block conteudo %}
 <h1>Catálogo</h1>
 
-<form class="filtro" method="get" action="/catalogo">
+{% if not publico %}
+{# Sem formulário no site publicado: página estática não lê `?q=` (ADR-0023). #}
+<form class="filtro" method="get" action="{{ raiz }}/catalogo">
   <label>Busca
     <input type="search" name="q" value="{{ v.filtro.q }}" placeholder="título ou id">
   </label>
@@ -31,8 +33,9 @@
     </select>
   </label>
   <button type="submit">Filtrar</button>
-  {% if v.filtro.ativo %}<a class="limpar" href="/catalogo">limpar</a>{% endif %}
+  {% if v.filtro.ativo %}<a class="limpar" href="{{ raiz }}/catalogo">limpar</a>{% endif %}
 </form>
+{% endif %}
 
 <p class="contagem">
   {{ v.linhas | length }} de {{ v.total }} entidades{% for c in v.tipos %} · {{ c.quantidade }} {{ c.rotulo }}{% endfor %}
@@ -48,7 +51,7 @@
     {% for linha in v.linhas %}
     <tr>
       <td><span class="etiqueta tipo-{{ linha.tipo }}">{{ linha.tipo_rotulo }}</span></td>
-      <td><a href="{{ linha.href }}">{{ linha.titulo }}</a>
+      <td><a href="{{ linha.href|url }}">{{ linha.titulo }}</a>
         {% if linha.status.value != 'ativo' %}<span class="etiqueta aviso">{{ linha.status.value }}</span>{% endif %}
       </td>
       <td><code>{{ linha.id }}</code></td>

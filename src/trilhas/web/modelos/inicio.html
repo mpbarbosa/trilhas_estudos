@@ -2,8 +2,8 @@
 {% block conteudo %}
 <h1>Acervo</h1>
 <p class="chamada">
-  O que existe hoje no catálogo. Para a pergunta <em>“o que eu estudo agora?”</em>,
-  veja <a href="/">Agora</a>.
+  O que existe hoje no catálogo.{% if not publico %} Para a pergunta
+  <em>“o que eu estudo agora?”</em>, veja <a href="{{ raiz }}/">Agora</a>.{% endif %}
 </p>
 
 {% if v.sem_snapshot %}
@@ -50,7 +50,7 @@
         <ul class="livros">
           {% for t in p.trilhas %}
           <li class="livro livro-{{ t.status.value }}">
-            <h5><a href="/trilha/{{ t.id }}">{{ t.titulo }}</a></h5>
+            <h5><a href="{{ raiz }}/trilha/{{ t.id }}">{{ t.titulo }}</a></h5>
             <p class="meta">
               {% if t.status.value != 'ativo' %}
               <span class="etiqueta aviso">{{ t.status.value }}</span><br>
@@ -62,7 +62,7 @@
             <p class="rotulo-campo">Objetivo declarado</p>
             <ul class="alvos">
               {% for a in t.objetivo %}
-              <li><a href="/competencia/{{ a.competencia_id }}">{{ a.titulo }}</a>
+              <li><a href="{{ raiz }}/competencia/{{ a.competencia_id }}">{{ a.titulo }}</a>
                 <span class="nivel nivel-{{ a.nivel }}">{{ a.nivel }}</span></li>
               {% endfor %}
             </ul>

@@ -13,7 +13,7 @@
 </section>
 {% else %}
 
-<form class="filtro" method="get" action="/">
+<form class="filtro" method="get" action="{{ raiz }}/">
   {% if v.estudantes | length > 1 %}
   <label>Estudante
     <select name="estudante">
@@ -31,7 +31,7 @@
     <input type="number" name="quantidade" min="1" max="10" value="{{ v.quantidade }}">
   </label>
   <button type="submit">Sugerir</button>
-  {% if v.tempo_disponivel_min %}<a class="limpar" href="/">sem limite de tempo</a>{% endif %}
+  {% if v.tempo_disponivel_min %}<a class="limpar" href="{{ raiz }}/">sem limite de tempo</a>{% endif %}
 </form>
 
 {% if v.tempo_disponivel_min %}
@@ -52,7 +52,7 @@
     descartados.
   </p>
   {% if v.tempo_disponivel_min and v.bloqueio_principal.motivo_chave == 'nao_cabe_no_tempo' %}
-  <p><a href="/?quantidade={{ v.quantidade }}">Ver sem limite de tempo</a> — neste
+  <p><a href="{{ raiz }}/?quantidade={{ v.quantidade }}">Ver sem limite de tempo</a> — neste
     catálogo os recursos são longos, e {{ v.tempo_disponivel_min }} min não alcançam
     nenhum deles.</p>
   {% endif %}
@@ -64,7 +64,7 @@
   <p class="rotulo-campo">Competências-alvo que o catálogo não alcança</p>
   <ul class="ligacoes">
     {% for ident, titulo, nivel in v.lacunas %}
-    <li><a href="/competencia/{{ ident }}">{{ titulo }}</a>
+    <li><a href="{{ raiz }}/competencia/{{ ident }}">{{ titulo }}</a>
       <span class="nivel nivel-{{ nivel }}">{{ nivel }}</span></li>
     {% endfor %}
   </ul>
@@ -74,7 +74,7 @@
   {% endif %}
 
   {% if v.motivo_vazio == 'perfil_insuficiente' %}
-  <p><a href="/acervo">Escolher uma trilha</a> é o primeiro passo.</p>
+  <p><a href="{{ raiz }}/acervo">Escolher uma trilha</a> é o primeiro passo.</p>
   {% endif %}
 </section>
 {% endif %}
@@ -84,11 +84,11 @@
   <header>
     <span class="posicao">{{ c.posicao }}</span>
     <div>
-      <h2><a href="{{ c.href }}">{{ c.titulo }}</a></h2>
+      <h2><a href="{{ c.href|url }}">{{ c.titulo }}</a></h2>
       <p class="meta">
         <span class="etiqueta tipo-{{ c.tipo_chave }}">{{ c.tipo }}</span>
         {% if c.trilha_titulo %}
-        <a href="/trilha/{{ c.trilha_id }}">{{ c.trilha_titulo }}</a> ·
+        <a href="{{ raiz }}/trilha/{{ c.trilha_id }}">{{ c.trilha_titulo }}</a> ·
         {% endif %}
         {{ c.esforco }}
       </p>
@@ -145,7 +145,7 @@
     <h3>{{ g.motivo }} <span class="fraco">({{ g.quantidade }})</span></h3>
     <ul class="ligacoes">
       {% for ident, titulo, detalhe in g.etapas %}
-      <li><a href="/etapa/{{ ident }}">{{ titulo }}</a>
+      <li><a href="{{ raiz }}/etapa/{{ ident }}">{{ titulo }}</a>
         {% if detalhe %}<span class="fraco">{{ detalhe }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
