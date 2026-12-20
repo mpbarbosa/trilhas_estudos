@@ -36,6 +36,7 @@
 | [0020](adr/0020-obra-declarada-tambem-em-exemplar-nao-fatiado.md) | `obra` declarada também em exemplar não fatiado | aceito |
 | [0021](adr/0021-capitulo-como-parte-de-recurso.md) | Capítulo como parte de recurso, fora das vias de estudo da etapa | aceito |
 | [0022](adr/0022-vizinhanca-entre-trilhas.md) | Vizinhança entre trilhas, declarada onde não há pré-requisito | aceito |
+| [0023](adr/0023-publicacao-estatica-do-catalogo.md) | Publicação estática do catálogo na web, sem percurso | aceito |
 
 ## Pendente
 
@@ -68,3 +69,8 @@ roda em CI, em [.github/workflows/verificar.yml](../.github/workflows/verificar.
 6. O que falta da interface, na ordem em que [interface.md §5](interface.md) as descreve:
    `/perfil` (§5.5), `/catalogo/autoria` como gerador de diff de YAML (§5.7) e
    `/sugestao/{id}` com os candidatos eliminados e o motivo de cada eliminação (§5.8).
+7. **Publicação estática do catálogo** ([ADR-0023](adr/0023-publicacao-estatica-do-catalogo.md)),
+   independente de 6. Na ordem: modo público do app com caminho-base nos templates; a
+   geração do site, enumerada pelo snapshot; os testes de que nenhuma página gerada
+   tem `POST` e de que todo link interno resolve; o workflow do Pages. Ativar o Pages
+   no repositório é passo do dono.
