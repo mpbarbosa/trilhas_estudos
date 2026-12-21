@@ -65,11 +65,34 @@ trilha:
       titulo: Refazer só o que dependia — o sistema de build como modelo de grafo
       rev: 1
       status: ativo
+      # Mais longa que as outras de propósito: o único recurso é um artigo que não fala
+      # de agentes, e sem a ligação escrita na página ele parece estar na trilha errada.
+      # Duas linhas em branco entre parágrafos: o `>` dobra uma, e a tela mostra a outra.
       descricao: >
         O sistema de build lido como teoria: o que é estar desatualizado, como Make,
         Shake, Bazel e Excel decidem o que refazer, e por que a dependência que só se
         descobre executando muda o algoritmo. É o vocabulário da invalidação seletiva
         que o agente em grafo precisa.
+
+
+        O que um artigo sobre build faz numa trilha de agentes: ele não fala de agentes,
+        mas responde a uma pergunta que o agente de vários passos também tem. Quando um
+        resultado intermediário muda ou é rejeitado, o que precisa ser refeito e o que
+        pode ficar?
+
+
+        No build, se um arquivo-fonte muda, recompila-se só o que depende dele. Num
+        agente que pesquisa, resume, escreve o código e o testa, se o resumo é rejeitado,
+        refazem-se o resumo e o que veio dele, mas não a pesquisa. Refazer tudo
+        desperdiça tempo e tokens; refazer de menos deixa resultado velho no meio do
+        trabalho. E a dependência que só se descobre executando é comum no agente, que
+        muitas vezes escolhe o próximo passo pelo resultado do anterior.
+
+
+        Na leitura, concentre-se em como cada sistema detecta o que está desatualizado e
+        na diferença entre dependência estática e dinâmica. O código é Haskell: é preciso
+        lê-lo, não escrevê-lo. A aplicação a agentes vem na etapa final da trilha,
+        "Agentes em grafo", que exige a competência desenvolvida aqui.
       esforco_estimado_min: 360
       opcional: false
       requires: []

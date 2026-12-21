@@ -1616,7 +1616,7 @@ recursos:
   # acompanhá-lo — não é preciso escrever Haskell, mas é preciso lê-lo.
   - id: rec:ia/build-systems-a-la-carte
     etapa: etapa:ia/grafo-de-dependencia-e-invalidacao
-    titulo: "Build Systems à la Carte (Mokhov, Mitchell & Peyton Jones, ICFP 2018) — o que é estar desatualizado, e como cada sistema decide o que refazer"
+    titulo: "Build Systems à la Carte (Mokhov, Mitchell & Peyton Jones, ICFP 2018) — a teoria de build por trás do agente que refaz só o que dependia do passo rejeitado"
     rev: 1
     status: ativo
     formato: texto
