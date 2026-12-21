@@ -1,8 +1,8 @@
 {
   "versao_snapshot": 1,
-  "catalogo_versao": 91,
-  "gerado_em": "2026-12-19T16:18:17+00:00",
-  "hash": "sha256:c9ee10c31477be4f638146ace2eb3c7e02edafb6f5bd9a62168d270ff19304cf",
+  "catalogo_versao": 92,
+  "gerado_em": "2026-12-21T13:01:06+00:00",
+  "hash": "sha256:17fe1e1e24def579aaad7863db2326099ddfd35a42154dd021f8f87128d5e2dd",
   "competencias": [
     {
       "id": "comp:arquitetura/computador-pessoal",
@@ -4414,7 +4414,7 @@
       "rev": 1,
       "status": "ativo",
       "esforco_estimado_min": 360,
-      "descricao": "O sistema de build lido como teoria: o que é estar desatualizado, como Make, Shake, Bazel e Excel decidem o que refazer, e por que a dependência que só se descobre executando muda o algoritmo. É o vocabulário da invalidação seletiva que o agente em grafo precisa.\n",
+      "descricao": "O sistema de build lido como teoria: o que é estar desatualizado, como Make, Shake, Bazel e Excel decidem o que refazer, e por que a dependência que só se descobre executando muda o algoritmo. É o vocabulário da invalidação seletiva que o agente em grafo precisa.\n\nO que um artigo sobre build faz numa trilha de agentes: ele não fala de agentes, mas responde a uma pergunta que o agente de vários passos também tem. Quando um resultado intermediário muda ou é rejeitado, o que precisa ser refeito e o que pode ficar?\n\nNo build, se um arquivo-fonte muda, recompila-se só o que depende dele. Num agente que pesquisa, resume, escreve o código e o testa, se o resumo é rejeitado, refazem-se o resumo e o que veio dele, mas não a pesquisa. Refazer tudo desperdiça tempo e tokens; refazer de menos deixa resultado velho no meio do trabalho. E a dependência que só se descobre executando é comum no agente, que muitas vezes escolhe o próximo passo pelo resultado do anterior.\n\nNa leitura, concentre-se em como cada sistema detecta o que está desatualizado e na diferença entre dependência estática e dinâmica. O código é Haskell: é preciso lê-lo, não escrevê-lo. A aplicação a agentes vem na etapa final da trilha, \"Agentes em grafo\", que exige a competência desenvolvida aqui.\n",
       "trilha": "trilha:ia/orquestracao-duravel-de-agentes",
       "opcional": false,
       "teaches": [
@@ -14112,7 +14112,7 @@
     },
     {
       "id": "rec:ia/build-systems-a-la-carte",
-      "titulo": "Build Systems à la Carte (Mokhov, Mitchell & Peyton Jones, ICFP 2018) — o que é estar desatualizado, e como cada sistema decide o que refazer",
+      "titulo": "Build Systems à la Carte (Mokhov, Mitchell & Peyton Jones, ICFP 2018) — a teoria de build por trás do agente que refaz só o que dependia do passo rejeitado",
       "rev": 1,
       "status": "ativo",
       "etapa": "etapa:ia/grafo-de-dependencia-e-invalidacao",
