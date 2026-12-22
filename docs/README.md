@@ -79,6 +79,5 @@ roda em CI, em [.github/workflows/verificar.yml](../.github/workflows/verificar.
      se uma página falha ou um link quebra, duas gerações iguais byte a byte.
    - ~~Workflow do Pages~~ — feito, em `.github/workflows/publicar.yml`
      ([interface.md §8.3](interface.md)): gera, publica e confere no site no ar que o
-     `site.json` servido é o gerado. **Falta o passo do dono:** ativar o Pages no
-     repositório (Settings → Pages → Source: "GitHub Actions"). Até lá, o workflow
-     falha no primeiro passo.
+     `site.json` servido é o gerado. No ar em
+     <https://mpbarbosa.github.io/trilhas_estudos/>.
