@@ -1614,6 +1614,8 @@ recursos:
   # revista (JFP vol. 30, 2020) amplia e acrescenta a seção sobre levar a teoria à
   # prática; a de conferência basta à etapa. O código é Haskell, e a duração conta
   # acompanhá-lo — não é preciso escrever Haskell, mas é preciso lê-lo.
+  # A URL é o leitor do ACM, que abre o texto inteiro sem cadastro; o DOI
+  # (10.1145/3236774) cai na página do artigo, a um clique do texto.
   - id: rec:ia/build-systems-a-la-carte
     etapa: etapa:ia/grafo-de-dependencia-e-invalidacao
     titulo: "Build Systems à la Carte (Mokhov, Mitchell & Peyton Jones, ICFP 2018) — a teoria de build por trás do agente que refaz só o que dependia do passo rejeitado"
@@ -1623,9 +1625,9 @@ recursos:
     idioma: en-US
     custo: 0
     duracao_min: 300
-    url: https://doi.org/10.1145/3236774
+    url: https://dl.acm.org/doi/epdf/10.1145/3236774
     disponivel: true
-    verificado_em: 2026-12-18
+    verificado_em: 2026-12-22
 
   # --- etapa:ia/efeito-exatamente-uma-vez ----------------------------------
   # ~5.400 palavras com o esquema SQL e o código da implementação de referência.
